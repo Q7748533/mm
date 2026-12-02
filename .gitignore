@@ -12,3 +12,6 @@ Thumbs.db
 
 # 内部工作记录，不对外
 .workbuddy-ai/
+
+# wrangler 本地缓存
+.wrangler/

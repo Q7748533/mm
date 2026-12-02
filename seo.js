@@ -37,6 +37,21 @@ function unescapeHtml(s) {
     .replace(/&#39;/g, "'");
 }
 
+// 站内链接（无扩展名）→ 磁盘上的文件名
+function resolvePage(dir, clean) {
+  const t = path.posix.normalize(path.posix.join(dir, clean));
+  if (t === '.' || t === './' || t === '') return 'index.html';
+  if (t.endsWith('/')) return t + 'index.html';
+  if (/\.html$/i.test(t)) return t;
+  return t + '.html';
+}
+
+// 文件名 → 线上对外 URL（无 .html，首页为根）
+function prettyUrlOf(file) {
+  if (file === 'index.html') return '';
+  return file.replace(/\.html$/, '');
+}
+
 function checkSeo(pages, opts) {
   const site = (opts && opts.site) || '';
   const sitemapUrls = (opts && opts.sitemapUrls) || [];
@@ -90,6 +105,11 @@ function checkSeo(pages, opts) {
       if (!canon) err(at, '缺少 canonical');
       else if (!/^https:\/\/[^\s]+$/.test(canon)) err(at, `canonical 必须是绝对 https URL：${canon}`);
       else if (canon !== site + '/' && canon.endsWith('/')) err(at, `canonical 结尾不应带斜杠：${canon}`);
+      else {
+        const expect = site + '/' + prettyUrlOf(at);
+        if (canon !== expect) err(at, `canonical 与本页 URL 不一致：${canon}，应为 ${expect}`);
+      }
+      if (/\.html$/.test(canon || '')) err(at, `canonical 带 .html 后缀，线上会 308 重定向：${canon}`);
     }
 
     if (!/<html lang="[a-z]{2}(-[A-Za-z]+)?"/.test(html)) err(at, 'html 标签缺少合法的 lang 属性');
@@ -123,16 +143,21 @@ function checkSeo(pages, opts) {
       if (external.test(h)) return;
       const clean = h.split('#')[0].split('?')[0];
       if (!clean) return;
-      const target = path.posix.normalize(path.posix.join(dir, clean));
 
       if (/\.(css|js|svg|jpe?g|png|webp|xml|txt|ico|woff2?)$/i.test(clean)) {
+        const target = path.posix.normalize(path.posix.join(dir, clean));
         if (!known.has(target)) err(at, `引用的资源不存在：${h}`);
         return;
       }
-      if (!/\.html$/i.test(clean)) return;
 
+      // Cloudflare Pages 会把 /x.html 308 到 /x，带后缀的站内链接多一跳
+      if (/\.html$/i.test(clean)) {
+        err(at, `站内链接带 .html 后缀，线上会被 308 重定向：${h}`);
+      }
+
+      const target = resolvePage(dir, clean);
       pageLinks.push(h);
-      if (!files.has(target)) err(at, `站内链接指向不存在的页面：${h}`);
+      if (!files.has(target)) err(at, `站内链接指向不存在的页面：${h}（解析为 ${target}）`);
     });
 
     if (pageLinks.length < 3) warn(at, `站内页面链接仅 ${pageLinks.length} 个，不利于爬虫发现页面`);
@@ -142,12 +167,12 @@ function checkSeo(pages, opts) {
 
   const sitemapSet = new Set(sitemapUrls);
   indexable.forEach((p) => {
-    const expected = site + '/' + (p.file === 'index.html' ? '' : p.file);
+    const expected = site + '/' + prettyUrlOf(p.file);
     if (!sitemapSet.has(expected)) err(p.file, `可索引页面未出现在 sitemap 中：${expected}`);
   });
   sitemapUrls.forEach((u) => {
-    const rel = u.replace(site + '/', '');
-    const file = rel === '' ? 'index.html' : rel;
+    const rel = u.startsWith(site + '/') ? u.slice(site.length + 1) : u;
+    const file = rel === '' ? 'index.html' : rel + '.html';
     if (!files.has(file)) err('sitemap.xml', `sitemap 中的 URL 没有对应文件：${u}`);
   });
 

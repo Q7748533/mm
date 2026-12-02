@@ -1,0 +1,19 @@
+# Cloudflare Pages response headers.
+# Default is max-age=0, must-revalidate for every file, so each asset
+# revalidates on every visit. Filenames are not hashed, so no immutable.
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+
+/assets/share/*
+  Cache-Control: public, max-age=2592000
+
+/assets/css/*
+  Cache-Control: public, max-age=86400
+
+/assets/js/*
+  Cache-Control: public, max-age=86400

@@ -66,7 +66,7 @@ const cases = [
     return p;
   }, true],
   ['内链指向不存在页面', (p) => {
-    at(p, 'index.html').html = at(p, 'index.html').html.replace('species/snow-leopard.html', 'species/ghost.html');
+    at(p, 'index.html').html = at(p, 'index.html').html.replace('href="species/snow-leopard"', 'href="species/ghost"');
     return p;
   }, true],
   ['资源路径错误', (p) => {
@@ -81,7 +81,18 @@ const cases = [
     at(p, 'index.html').html = at(p, 'index.html').html.replace(/property="og:image" content="[^"]*"/, 'property="og:image" content="hero-orca.jpg"');
     return p;
   }, true],
-  ['从 sitemap 移除页面', (p) => p, true, { dropSitemap: 'species/orca.html' }],
+  ['从 sitemap 移除页面', (p) => p, true, { dropSitemap: 'species/orca' }],
+  ['站内链接带 .html 后缀', (p) => {
+    at(p, 'index.html').html = at(p, 'index.html').html.replace('href="species/snow-leopard"', 'href="species/snow-leopard.html"');
+    return p;
+  }, true],
+  ['canonical 与本页 URL 不一致', (p) => {
+    at(p, 'taxonomy.html').html = at(p, 'taxonomy.html').html.replace(
+      /<link rel="canonical" href="[^"]*">/,
+      '<link rel="canonical" href="https://worldmammals.com/about">'
+    );
+    return p;
+  }, true],
   ['title 过长', (p) => {
     at(p, 'taxonomy.html').html = at(p, 'taxonomy.html').html.replace(/<title>[^<]*<\/title>/, '<title>' + 'A'.repeat(80) + '</title>');
     return p;

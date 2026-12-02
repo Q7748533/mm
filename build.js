@@ -749,6 +749,20 @@ function cleanDir(dir) {
   }
 }
 
+// 把 .html 后缀从所有对外 URL 里去掉。
+// Cloudflare Pages 对 /x.html 一律 308 到 /x，站内链接和 canonical 若带后缀
+// 会多一跳，且 canonical 指向重定向会被 Google 忽略。
+function prettyUrls(html) {
+  return html
+    // index.html → 所在目录
+    .replace(/href="([^"]*?)index\.html"/g, (m, p) => `href="${p || './'}"`)
+    // 相对与绝对链接、og:url、data-url
+    .replace(/\b(href|content)="([^"]*?)\.html"/g, (m, a, p) => `${a}="${p}"`)
+    .replace(/\b(href|content)="([^"]*?)\.html#/g, (m, a, p) => `${a}="${p}#`)
+    // JSON-LD 里的绝对 URL
+    .replace(/"https:\/\/worldmammals\.com\/([^"]*?)\.html"/g, (m, p) => `"https://worldmammals.com/${p}"`);
+}
+
 const outputs = [
   { file: 'index.html', html: home },
   { file: 'taxonomy.html', html: taxonomy },
@@ -760,8 +774,13 @@ data.species.forEach((s) => {
   outputs.push({ file: 'species/' + s.slug + '.html', html: speciesPage(s) });
 });
 
+// 必须在闸门之前转换：闸门校验的应当是真正上线的那份 HTML
+outputs.forEach((o) => {
+  o.html = prettyUrls(o.html);
+});
+
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'taxonomy.html', 'about.html', 'privacy.html'].concat(data.species.map((s) => 'species/' + s.slug + '.html'));
+const urls = ['', 'taxonomy', 'about', 'privacy'].concat(data.species.map((s) => 'species/' + s.slug));
 
 const seo = checkSeo(outputs, {
   site: SITE,
@@ -781,6 +800,11 @@ if (merged.errors.length) {
 cleanDir(DIST);
 fs.mkdirSync(path.join(DIST, 'species'), { recursive: true });
 copyDir(path.join(ROOT, 'public', 'assets'), path.join(DIST, 'assets'));
+// Cloudflare Pages 的 _headers 必须是产物根目录下的文件，不会对外提供
+['_headers', '_redirects'].forEach((f) => {
+  const src = path.join(ROOT, 'public', f);
+  if (fs.existsSync(src)) fs.copyFileSync(src, path.join(DIST, f));
+});
 outputs.forEach((o) => fs.writeFileSync(path.join(DIST, o.file), o.html));
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
