@@ -216,6 +216,16 @@ npm run build
 npx wrangler pages deploy dist --project-name=worldmammals --branch=main
 ```
 
+### 上线后巡检
+
+```bash
+npm run audit
+```
+
+爬一遍线上站点，检查本地闸门查不到的东西：每页是否 200（不是重定向）、canonical 是否指向自己、JSON-LD 能否解析、所有站内链接是否可达、`og:image` 和分享卡片的 URL 是否真的能抓、404 是否真的返回 404。
+
+**线上特有的坑**：Cloudflare 的「电子邮件混淆」（Scrape Shield）会把页面里的邮箱地址——包括 `mailto:` 链接和正文里的裸地址——改写成 `/cdn-cgi/l/email-protection#...`，而该路径在 Pages 自定义域名下返回 404，链接直接死掉。修法是把地址包在 `<!--email_off-->` 和 `<!--/email_off-->` 之间。新增带邮箱的页面时别忘了这一层。
+
 ### 几个线上才成立的约束
 
 - **URL 不带 `.html`**。`/species/tiger` 而不是 `/species/tiger.html`。构建时会统一改写，闸门里也有两条检查（站内链接带 `.html` 直接拦截、canonical 必须与本页 URL 一致）。
