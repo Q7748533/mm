@@ -9,6 +9,9 @@
 /assets/img/*
   Cache-Control: public, max-age=2592000
 
+/assets/og/*
+  Cache-Control: public, max-age=2592000
+
 /assets/share/*
   Cache-Control: public, max-age=2592000
 

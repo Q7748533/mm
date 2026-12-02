@@ -68,6 +68,8 @@ const HUMAN_MARKUP = `
   <rect x="0.02" y="0" width="0.115" height="0.93" rx="0.02"/>`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// 属性值用：esc 不处理引号，标题里一旦出现 " 就会把属性截断
+const escA = (s) => esc(s).replace(/"/g, '&quot;');
 
 function fmtDate(iso) {
   const d = new Date(iso + 'T00:00:00Z');
@@ -162,10 +164,13 @@ function footer(base) {
 </footer>`;
 }
 
-function page({ title, description, base, body, canonical, ogImage, jsonld, noindex, preload }) {
-  const imgName = ogImage || 'hero-orca.jpg';
-  const img = `${SITE}/assets/img/${imgName}`;
-  const dims = images[imgName] || { w: 1920, h: 1280 };
+function page({ title, description, base, body, canonical, ogImage, ogType, ogAlt, jsonld, noindex, preload }) {
+  // OG 图单独出，不复用文章头图：X / Facebook 按 1.91:1 裁，
+  // 头图比例从 1.00 到 1.60 不等，直接复用会把象头和象尾切掉。
+  const imgName = ogImage || 'home.jpg';
+  const img = `${SITE}/assets/og/${imgName}`;
+  const ogKind = ogType || 'article';
+  const alt = escA(ogAlt || title);
   const hasCanon = canonical !== null && canonical !== undefined;
   const urlPath = hasCanon ? canonical : '404.html';
   const canonTag = hasCanon ? `<link rel="canonical" href="${SITE}/${canonical}">` : '';
@@ -179,15 +184,20 @@ function page({ title, description, base, body, canonical, ogImage, jsonld, noin
 <meta name="description" content="${esc(description)}">
 ${canonTag}${robotsTag}
 ${preload || ''}
-<meta property="og:type" content="article">
+<meta property="og:type" content="${ogKind}">
 <meta property="og:site_name" content="World Mammals">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${escA(title)}">
+<meta property="og:description" content="${escA(description)}">
 <meta property="og:image" content="${img}">
-<meta property="og:image:width" content="${dims.w}">
-<meta property="og:image:height" content="${dims.h}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${alt}">
 <meta property="og:url" content="${SITE}/${urlPath}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escA(title)}">
+<meta name="twitter:description" content="${escA(description)}">
+<meta name="twitter:image" content="${img}">
+<meta name="twitter:image:alt" content="${alt}">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23c19a4b' text-anchor='middle'>W</text></svg>">
 <link rel="stylesheet" href="${base}assets/css/main.css">
@@ -232,7 +242,8 @@ const home = page({
   description: data.site.description,
   base: '',
   canonical: '',
-  ogImage: 'hero-orca.jpg',
+  ogImage: 'home.jpg',
+  ogType: 'website',
   preload: preloadTag('hero-orca.jpg', '100vw', ''),
   jsonld: {
     '@context': 'https://schema.org',
@@ -358,6 +369,8 @@ const taxonomy = page({
   description: 'Browse every mammal species account and the 27 living orders of the class Mammalia.',
   base: '',
   canonical: 'taxonomy.html',
+  ogImage: 'taxonomy.jpg',
+  ogType: 'website',
   jsonld: {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -564,7 +577,9 @@ function speciesPage(s) {
     description: s.summary,
     base: '../',
     canonical: 'species/' + s.slug + '.html',
-    ogImage: s.hero,
+    ogImage: s.slug + '.jpg',
+    ogType: 'article',
+    ogAlt: s.heroAlt,
     preload: preloadTag(s.hero, '(max-width: 980px) 100vw, 55vw', '../'),
     jsonld,
     body: `
@@ -681,6 +696,8 @@ const about = page({
   description: 'World Mammals is an independent reference project on the class Mammalia: how the accounts are built, where the data comes from, and how to report an error.',
   base: '',
   canonical: 'about.html',
+  ogImage: 'about.jpg',
+  ogType: 'website',
   jsonld: {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -727,6 +744,8 @@ const privacy = page({
   description: 'How worldmammals.com handles data: cookies, server logs, third-party services and advertising.',
   base: '',
   canonical: 'privacy.html',
+  ogImage: 'privacy.jpg',
+  ogType: 'website',
   jsonld: {
     '@context': 'https://schema.org',
     '@type': 'WebPage',

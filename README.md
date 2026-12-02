@@ -61,6 +61,27 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 
 其余 `data/*.json` 都是仓库内文件——`mdd.json`、`mdd-syn.json` 是从 CSV 抽取后的小体积结果，已提交，跑构建不需要 CSV。
 
+## OG 分享卡（1200×630）
+
+`npm run og` → `public/assets/og/<key>.jpg`
+
+**为什么不复用文章头图**：X、Facebook、LinkedIn 的卡片按 **1.91:1** 裁。我们头图比例从 1.00（非洲象）到 1.60（雪豹）不等，直接复用会把象头象尾各切掉约四分之一。自己裁到 1.905:1 才能控制构图。
+
+版式：照片铺满 + 底部与左侧压暗 + 品牌名 / 物种名 / 学名 / IUCN 徽章。纯色卡用于非物种页（分类、关于、隐私），避免多页共用同一张图。
+
+每页一张，命名规则：
+
+| 页面 | 文件 |
+|---|---|
+| 物种页 | `<slug>.jpg` |
+| 首页 | `home.jpg` |
+| 分类页 | `taxonomy.jpg` |
+| 关于 / 隐私 | `about.jpg` / `privacy.jpg` |
+
+`FOCUS` 字典控制每张图的垂直取景（0=顶部，1=底部）。象和黑猩猩是竖构图、主体偏上，取 0.28 / 0.30 才保住头。换头图后要重跑并肉眼确认。
+
+闸门会检查：`og:image` 必须是绝对 URL 且文件真实存在、必须带 1200×630、`twitter:title/description/image` 三件套齐全。
+
 ## 分享卡片
 
 每个物种页在 References 之后有一个分享区块，三个按钮：

@@ -117,7 +117,23 @@ function checkSeo(pages, opts) {
 
     const ogImage = one(html, /property="og:image" content="([^"]*)"/);
     if (!ogImage) err(at, '缺少 og:image');
-    else if (!/^https:\/\//.test(ogImage)) err(at, `og:image 必须是绝对 URL：${ogImage}`);
+    else if (!/^https:\/\/[^\s]+$/.test(ogImage)) err(at, `og:image 必须是绝对 URL：${ogImage}`);
+    else if (ogImage.startsWith(site + '/')) {
+      const rel = ogImage.slice(site.length + 1);
+      if (!known.has(rel)) err(at, `og:image 指向不存在的文件：${rel}`);
+    }
+
+    const ogW = one(html, /property="og:image:width" content="([^"]*)"/);
+    const ogH = one(html, /property="og:image:height" content="([^"]*)"/);
+    if (!ogW || !ogH) err(at, 'og:image 缺少 width/height，部分平台会延迟加载或裁错');
+    else if (ogW !== '1200' || ogH !== '630') {
+      warn(at, `og:image 尺寸 ${ogW}×${ogH}，卡片按 1200×630 出图`);
+    }
+
+    const twTitle = one(html, /name="twitter:title" content="([^"]*)"/);
+    const twDesc = one(html, /name="twitter:description" content="([^"]*)"/);
+    const twImg = one(html, /name="twitter:image" content="([^"]*)"/);
+    if (!twTitle || !twDesc || !twImg) err(at, '缺少 twitter:title / description / image，X 只能回退到 og:*');
 
     const ld = one(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     if (ld) {

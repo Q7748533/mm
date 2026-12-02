@@ -82,6 +82,17 @@ const cases = [
     return p;
   }, true],
   ['从 sitemap 移除页面', (p) => p, true, { dropSitemap: 'species/orca' }],
+  ['og:image 指向不存在的文件', (p) => {
+    at(p, 'index.html').html = at(p, 'index.html').html.replace(
+      /property="og:image" content="[^"]*"/,
+      'property="og:image" content="https://worldmammals.com/assets/og/ghost.jpg"'
+    );
+    return p;
+  }, true],
+  ['缺 twitter:image', (p) => {
+    at(p, 'index.html').html = at(p, 'index.html').html.replace(/<meta name="twitter:image"[^>]*>/, '');
+    return p;
+  }, true],
   ['站内链接带 .html 后缀', (p) => {
     at(p, 'index.html').html = at(p, 'index.html').html.replace('href="species/snow-leopard"', 'href="species/snow-leopard.html"');
     return p;
