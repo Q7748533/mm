@@ -1,0 +1,794 @@
+const fs = require('fs');
+const path = require('path');
+const { validate, report } = require('./validate');
+const { checkSeo } = require('./seo');
+const { checkContent } = require('./content');
+const { checkIucn } = require('./tools/verify-iucn');
+const { buildFaq } = require('./faq');
+
+const ROOT = __dirname;
+const DIST = path.join(ROOT, 'dist');
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'species.json'), 'utf8'));
+const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'images.json'), 'utf8'));
+const iucnData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'iucn.json'), 'utf8'));
+const compareSizes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'compare.json'), 'utf8'));
+
+const check = validate(data, { imgDir: path.join(ROOT, 'public', 'assets', 'img') });
+const contentCheck = checkContent(data);
+const iucnCheck = checkIucn(data.species, { quiet: true });
+if (check.errors.length || contentCheck.errors.length || iucnCheck.errors.length) {
+  report({
+    errors: check.errors.concat(contentCheck.errors, iucnCheck.errors),
+    warnings: []
+  });
+  console.error('\n构建终止：未写入任何文件。修复上述错误后重试。');
+  process.exit(1);
+}
+
+const IUCN_COLOR = { CR: '#A63A32', EN: '#C0553F', VU: '#C19A4B', NT: '#8A9A5B', LC: '#6E8B5A', DD: '#7E7A72' };
+const SITE = 'https://worldmammals.com';
+const AUTHOR = data.site.author || { name: 'World Mammals Editorial Team', email: 'hello@worldmammals.com' };
+const HUMAN_HEIGHT = 1.75;
+
+const COMPARE = {
+  'snow-leopard': {
+    file: 'cmp-snow-leopard.png',
+    alt: 'A 1.75 m adult man standing beside a snow leopard, both drawn to scale'
+  },
+  'african-bush-elephant': {
+    file: 'cmp-elephant.png',
+    alt: 'A 1.75 m adult man standing beside an African bush elephant, both drawn to scale'
+  },
+  orca: {
+    file: 'cmp-orca.png',
+    alt: 'A 1.75 m adult man standing beside an orca, both drawn to scale'
+  },
+  'polar-bear': {
+    file: 'cmp-polar-bear.png',
+    alt: 'A 1.75 m adult man standing beside a polar bear, both drawn to scale'
+  },
+  'giant-panda': {
+    file: 'cmp-giant-panda.png',
+    alt: 'A 1.75 m adult man standing beside a giant panda, both drawn to scale'
+  },
+  tiger: {
+    file: 'cmp-tiger.png',
+    alt: 'A 1.75 m adult man standing beside a tiger, both drawn to scale'
+  },
+  chimpanzee: {
+    file: 'cmp-chimpanzee.png',
+    alt: 'A 1.75 m adult man standing beside a chimpanzee, both drawn to scale'
+  }
+};
+
+const HUMAN_MARKUP = `
+  <circle cx="0" cy="1.63" r="0.10"/>
+  <path d="M-0.19 1.50 L0.19 1.50 L0.15 0.92 L-0.15 0.92 Z"/>
+  <rect x="-0.135" y="0" width="0.115" height="0.93" rx="0.02"/>
+  <rect x="0.02" y="0" width="0.115" height="0.93" rx="0.02"/>`;
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function fmtDate(iso) {
+  const d = new Date(iso + 'T00:00:00Z');
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+function pic(name, opts) {
+  const o = opts || {};
+  const m = images[name] || { w: 1600, h: 1000, variants: [] };
+  const base = o.base || '';
+  const sizes = o.sizes || '100vw';
+  const variants = (m.variants || []).filter((v) => v.file.endsWith('.webp'));
+  const srcset = variants.map((v) => `${base}assets/img/${v.file} ${v.w}w`).join(', ');
+  const source = srcset ? `<source type="image/webp" srcset="${srcset}" sizes="${sizes}">` : '';
+  const attrs = o.priority
+    ? ' fetchpriority="high" decoding="sync"'
+    : o.lazy
+      ? ' loading="lazy" decoding="async"'
+      : ' decoding="async"';
+  return `<picture>${source}<img src="${base}assets/img/${name}" width="${m.w}" height="${m.h}" alt="${esc(o.alt || '')}"${attrs}></picture>`;
+}
+
+function sizeChart(s, base) {
+  const c = COMPARE[s.slug];
+  if (!c) return '';
+  const b0 = base || '';
+  const dims = compareSizes[c.file.replace(/\.png$/, '')] || { w: 1400, h: 600 };
+
+  const facts = s.facts || [];
+  const dim = facts.find((f) => /shoulder/i.test(f.label)) || facts.find((f) => /^length|head.*body/i.test(f.label));
+  const cap = dim ? ` ${s.name} ${dim.label.toLowerCase()}: ${dim.value}.` : '';
+
+  return `
+      <figure class="size-chart">
+        <img src="${b0}assets/img/${c.file}" width="${dims.w}" height="${dims.h}" alt="${esc(c.alt)}" loading="lazy" decoding="async">
+        <figcaption>Adult human 1.75 m, for scale.${esc(cap)}</figcaption>
+      </figure>`;
+}
+
+function preloadTag(name, sizes, base) {
+  const m = images[name];
+  if (!m || !Array.isArray(m.variants) || !m.variants.length) return '';
+  const srcset = m.variants.map((v) => `${base}assets/img/${v.file} ${v.w}w`).join(', ');
+  return `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset}" imagesizes="${sizes}">`;
+}
+
+function nav(base) {
+  return `<header class="nav">
+  <a class="brand" href="${base}index.html">World Mammals <span>field guide</span></a>
+  <nav class="nav-links">
+    <a href="${base}taxonomy.html">Species</a>
+    <a href="${base}taxonomy.html#orders">Taxonomy</a>
+    <a href="${base}about.html">About</a>
+  </nav>
+</header>`;
+}
+
+function footer(base) {
+  return `<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">World Mammals</div>
+        <p class="footer-note">An independent field guide to the class Mammalia. Taxonomy from the Mammal Diversity Database v2.5 (CC BY 4.0); conservation status and distribution from the IUCN Red List; measurements from PanTHERIA; basemap from Natural Earth.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Browse</h4>
+          <a href="${base}taxonomy.html">All species</a>
+          <a href="${base}taxonomy.html#orders">Orders</a>
+          <a href="${base}about.html">About</a>
+        </div>
+        <div class="footer-col">
+          <h4>Sources</h4>
+          <a href="https://www.mammaldiversity.org" target="_blank" rel="noopener">Mammal Diversity Database</a>
+          <a href="https://www.iucnredlist.org" target="_blank" rel="noopener">IUCN Red List</a>
+          <a href="https://esapubs.org/archive/ecol/E090/184/" target="_blank" rel="noopener">PanTHERIA</a>
+          <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>
+        </div>
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="${base}privacy.html">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>&copy; ${new Date().getFullYear()} worldmammals.com</span>
+      <span>Photography via Pexels. Text is original.</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+function page({ title, description, base, body, canonical, ogImage, jsonld, noindex, preload }) {
+  const imgName = ogImage || 'hero-orca.jpg';
+  const img = `${SITE}/assets/img/${imgName}`;
+  const dims = images[imgName] || { w: 1920, h: 1280 };
+  const hasCanon = canonical !== null && canonical !== undefined;
+  const urlPath = hasCanon ? canonical : '404.html';
+  const canonTag = hasCanon ? `<link rel="canonical" href="${SITE}/${canonical}">` : '';
+  const robotsTag = noindex ? '<meta name="robots" content="noindex">' : '';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${canonTag}${robotsTag}
+${preload || ''}
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="World Mammals">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="${dims.w}">
+<meta property="og:image:height" content="${dims.h}">
+<meta property="og:url" content="${SITE}/${urlPath}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0b'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23c19a4b' text-anchor='middle'>W</text></svg>">
+<link rel="stylesheet" href="${base}assets/css/main.css">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+</head>
+<body>
+${nav(base)}
+${body}
+${footer(base)}
+<script src="${base}assets/js/main.js"></script>
+</body>
+</html>`;
+}
+
+/* ---------------- home ---------------- */
+
+const featured = data.species.map((s) => `
+    <a class="card reveal" href="species/${s.slug}.html">
+      <div class="card-media">
+        ${pic(s.card || s.hero, { alt: s.name, lazy: true, sizes: '(max-width: 720px) 100vw, (max-width: 980px) 50vw, 33vw' })}
+        <span class="card-badge" style="color:${IUCN_COLOR[s.iucn]};border-color:${IUCN_COLOR[s.iucn]}">${s.iucnLabel}</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <h3>${esc(s.name)}</h3>
+          <div class="sci">${esc(s.scientific)}</div>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </div>
+    </a>`).join('');
+
+const orderItems = data.orders.map((o) => `
+    <a class="order-item" href="taxonomy.html#${o.latin.toLowerCase()}">
+      <b>${o.latin}</b><span>${esc(o.common)}</span>
+    </a>`).join('');
+
+const stats = data.site.stats.map((s) => `
+      <div class="stat"><b>${s.value}</b><span>${s.label}</span></div>`).join('');
+
+const home = page({
+  title: 'World Mammals — a field guide to the world\'s mammals',
+  description: data.site.description,
+  base: '',
+  canonical: '',
+  ogImage: 'hero-orca.jpg',
+  preload: preloadTag('hero-orca.jpg', '100vw', ''),
+  body: `
+<main>
+  <section class="hero">
+    <div class="hero-media">
+      ${pic('hero-orca.jpg', { alt: 'An orca surfacing in calm water beneath snow-covered mountains', sizes: '100vw', priority: true })}
+    </div>
+    <div class="hero-inner wrap">
+      <p class="eyebrow">A field guide to the class Mammalia</p>
+      <h1 class="display">The mammals<br>of the world.</h1>
+      <p class="lede">6,904 species across 27 orders. Each account here is built around one question: where does this animal still live, and how much room is left.</p>
+      <div class="hero-foot">
+        <form class="search" data-search-form data-base="">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <input type="search" placeholder="Search a species, e.g. snow leopard" aria-label="Search species">
+        </form>
+        <span class="credit">Orca, Norwegian Sea — photograph via Pexels</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats">${stats}</div>
+  </div>
+
+  <section class="section" id="species">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selected accounts</p>
+          <h2 class="section-title">Three species, three pressures.</h2>
+        </div>
+        <p>One lives where the air is thin, one where the space is running out, one in every ocean at once. All three are losing ground for different reasons.</p>
+      </div>
+      <div class="cards">${featured}
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    ${pic('banner-quiet-sea.jpg', { alt: 'Two orcas travelling through still water', lazy: true, sizes: '100vw' })}
+    <div class="wrap">
+      <p class="eyebrow">Why this site exists</p>
+      <h2 class="section-title">A description tells you what an animal is. A map tells you whether it still exists.</h2>
+      <p class="lede">Most species pages stop at appearance and diet. We start there and end with range — country by country, elevation band by elevation band, and what has been lost inside it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="orders">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Taxonomy</p>
+          <h2 class="section-title">The 27 living orders.</h2>
+        </div>
+        <p>Following the Mammal Diversity Database v2.5. Cetaceans sit inside Artiodactyla, not beside it — the whales are hooved animals that went back to sea.</p>
+      </div>
+      <div class="orders">${orderItems}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head start">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">How the<br>accounts are built.</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:26px">
+            <span class="tag">MDD v2.5</span>
+            <span class="tag">IUCN Red List</span>
+            <span class="tag">PanTHERIA</span>
+            <span class="tag">Natural Earth</span>
+          </div>
+        </div>
+        <div>
+          <p style="max-width:46ch;font-size:14.5px;color:var(--dim);line-height:1.85">Every account is assembled from four sources: taxonomy and the species count from the Mammal Diversity Database v2.5 (CC BY 4.0); conservation status and national distribution from the IUCN Red List, captured at the date shown on each page; life-history measurements from PanTHERIA (Jones et al. 2009); and the distribution basemap from Natural Earth (public domain).</p>
+          <p style="max-width:46ch;font-size:14.5px;color:var(--dim);line-height:1.85;margin-top:20px">Each account carries its own reference list, so a number can be traced back to the paper or assessment it came from. Photography is licensed through Pexels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>`
+});
+
+/* ---------------- taxonomy ---------------- */
+
+const speciesRows = data.species.map((s) => `
+      <a class="rel" href="species/${s.slug}.html" data-name="${esc(s.name)} ${esc(s.scientific)} ${esc(s.order)}">
+        ${pic(s.card || s.hero, { alt: '', lazy: true, sizes: '160px' })}
+        <div>
+          <b>${esc(s.name)}</b>
+          <span>${esc(s.scientific)}</span>
+          <div style="margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${IUCN_COLOR[s.iucn]}">${s.iucnLabel}</div>
+          <p class="rel-sum">${esc(s.summary)}</p>
+        </div>
+      </a>`).join('');
+
+const taxonomy = page({
+  title: 'Species and taxonomy — World Mammals',
+  description: 'Browse every mammal species account and the 27 living orders of the class Mammalia.',
+  base: '',
+  canonical: 'taxonomy.html',
+  body: `
+<main>
+  <section style="padding-top:140px;padding-bottom:clamp(40px,6vw,70px)">
+    <div class="wrap">
+      <p class="eyebrow">Index</p>
+      <h1 class="display" style="font-size:clamp(2.2rem,5vw,4rem);margin:16px 0 22px">Species &amp; taxonomy</h1>
+      <p class="lede">Accounts are added order by order. Three are complete; the rest of the class is in preparation.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(40px,6vw,70px)">
+    <form class="search" data-search-form data-base="" style="max-width:520px">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input type="search" data-filter placeholder="Filter by name, genus or order" aria-label="Filter species">
+    </form>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(50px,7vw,90px)">
+    <div class="side-title" style="margin-bottom:18px"><span data-count>3</span> accounts</div>
+    <div class="related-grid" style="grid-template-columns:repeat(2,1fr);margin-top:0">${speciesRows}
+    </div>
+    <p data-empty style="display:none;color:var(--dim);font-size:14px;padding:30px 0">No account matches that name yet.</p>
+  </section>
+
+  <section class="section" id="orders" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Classification</p>
+          <h2 class="section-title">The 27 living orders.</h2>
+        </div>
+        <p>Mammalia is divided into 27 orders that still have living representatives. Rodentia alone holds roughly 40 per cent of all mammal species.</p>
+      </div>
+      <div class="orders">${data.orders.map((o) => `
+        <div class="order-item" id="${o.latin.toLowerCase()}"><b>${o.latin}</b><span>${esc(o.common)}</span></div>`).join('')}
+      </div>
+    </div>
+  </section>
+</main>`
+});
+
+/* ---------------- species ---------------- */
+
+function rangeMap(s, base) {
+  if (!s.range.points || !s.range.points.length) return '';
+  const dots = s.range.points.map((p) => {
+    const x = ((p.lon + 180) * 2).toFixed(1);
+    const y = ((90 - p.lat) * 2).toFixed(1);
+    return `<circle cx="${x}" cy="${y}" r="20" opacity="0.10"/><circle cx="${x}" cy="${y}" r="10" opacity="0.22"/><circle cx="${x}" cy="${y}" r="3" opacity="1"/>`;
+  }).join('');
+  return `<figure class="range-map">
+      <div class="map-wrap">
+        <img src="${base}assets/img/world-land.svg" width="720" height="312" alt="Schematic world map marking recorded range regions" loading="lazy">
+        <svg class="map-dots" viewBox="0 0 720 312" aria-hidden="true" fill="#d9b26a">${dots}</svg>
+      </div>
+      <figcaption>Schematic distribution. Land outlines show physical coastlines only; no political boundaries are drawn. Each marker indicates a region of recorded occurrence, not the exact limit of the range.</figcaption>
+    </figure>`;
+}
+
+function speciesPage(s) {
+  const color = IUCN_COLOR[s.iucn] || '#7E7A72';
+  const url = `${SITE}/species/${s.slug}.html`;
+  const updated = s.updated || '2026-12-02';
+  const iucnRef = iucnData.species[s.slug];
+  const iucnUrl = iucnRef && iucnRef.url ? iucnRef.url : null;
+  const trend = iucnRef && iucnRef.trend;
+  const trendMark =
+    trend === 'Decreasing' ? '<span class="trend down" title="Population trend: decreasing">&#8595;</span>'
+      : trend === 'Increasing' ? '<span class="trend up" title="Population trend: increasing">&#8593;</span>'
+        : trend === 'Stable' ? '<span class="trend flat" title="Population trend: stable">&#8594;</span>'
+          : '';
+  const facts = s.facts.map((f) => {
+    const hasSrc = typeof f.src === 'number' && Array.isArray(s.references) && s.references[f.src];
+    const cite = hasSrc ? ` <a class="cite" href="#ref-${f.src}" title="See reference ${f.src + 1}">${f.src + 1}</a>` : '';
+    return `<div class="fact"><dt>${esc(f.label)}</dt><dd>${esc(f.value)}${cite}</dd></div>`;
+  }).join('');
+  const faq = buildFaq(s);
+  const shareFacts = ['Body mass', 'Head-body length', 'Lifespan', 'Population']
+    .map((l) => (s.facts || []).find((f) => f.label === l))
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((f) => ({ label: f.label, value: f.value }));
+  const toc = s.sections.map((sec) => `<a href="#${sec.id}">${esc(sec.title)}</a>`).join('')
+    + (s.similar ? `<a href="#similar">Similar species</a>` : '')
+    + (faq.length ? `<a href="#questions">Questions</a>` : '')
+    + (s.references ? `<a href="#references">References</a>` : '');
+
+  const prose = s.sections.map((sec) => `
+      <section id="${sec.id}">
+        <h2>${esc(sec.title)}</h2>
+        ${sec.paras.map((p) => `<p>${esc(p)}</p>`).join('')}
+      </section>${sec.id === 'identification' ? sizeChart(s, '../') : ''}`).join('');
+
+  const similar = s.similar ? `
+      <section id="similar">
+        <h2>${esc(s.similar.title)}</h2>
+        <p>${esc(s.similar.intro)}</p>
+        <table class="cmp">
+          <thead><tr><th>Species</th><th>Key differences</th></tr></thead>
+          <tbody>
+            ${s.similar.rows.map((r) => `<tr><td><b>${esc(r.name)}</b><i>${esc(r.sci)}</i></td><td>${esc(r.key)}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </section>` : '';
+
+  const faqHtml = faq.length ? `
+      <section id="questions">
+        <h2>Questions</h2>
+        <div class="faq">
+          ${faq.map((f) => {
+            const cites = (f.src || []).map((i) => `<a class="cite" href="#ref-${i}" title="See reference ${i + 1}">${i + 1}</a>`).join(' ');
+            return `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}${cites ? ' ' + cites : ''}</p></details>`;
+          }).join('\n          ')}
+        </div>
+      </section>` : '';
+
+  const refs = s.references ? `
+      <section id="references">
+        <h2>References</h2>
+        <ol class="refs">
+          ${s.references.map((r, i) => `<li id="ref-${i}">${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${esc(r.text)}</a>` : esc(r.text)}</li>`).join('')}
+        </ol>
+        <p class="reviewed">Written and reviewed by the <a href="../about.html">${esc(AUTHOR.name)}</a>. Last updated ${fmtDate(updated)}. Figures on this page were checked against the sources above.</p>
+      </section>` : '';
+
+  const tags = s.range.countries.map((c) => `<span class="tag">${esc(c)}</span>`).join('');
+  const related = s.related.map((slug) => {
+    const r = data.species.find((x) => x.slug === slug);
+    if (!r) return '';
+    return `<a class="rel" href="${r.slug}.html">
+        ${pic(r.card || r.hero, { alt: '', lazy: true, base: '../', sizes: '120px' })}
+        <div><b>${esc(r.name)}</b><span>${esc(r.scientific)}</span></div>
+      </a>`;
+  }).join('');
+
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': url + '#article',
+        headline: `${s.name} (${s.scientific})`,
+        description: s.summary,
+        image: `${SITE}/assets/img/${s.hero}`,
+        datePublished: updated,
+        dateModified: updated,
+        inLanguage: 'en',
+        author: { '@type': 'Organization', name: AUTHOR.name, url: SITE + '/about.html' },
+        publisher: { '@type': 'Organization', name: AUTHOR.name, url: SITE + '/about.html' },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        about: { '@id': url + '#taxon' }
+      },
+      {
+        '@type': 'Taxon',
+        '@id': url + '#taxon',
+        name: s.name,
+        alternateName: s.scientific,
+        parentTaxon: { '@type': 'Taxon', name: s.family },
+        conservationStatus: s.iucnLabel,
+        url
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+          { '@type': 'ListItem', position: 2, name: 'Species', item: SITE + '/taxonomy.html' },
+          { '@type': 'ListItem', position: 3, name: s.order, item: `${SITE}/taxonomy.html#${s.order.toLowerCase()}` },
+          { '@type': 'ListItem', position: 4, name: s.name, item: url }
+        ]
+      }
+    ].concat(faq.length ? [{
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a }
+      }))
+    }] : [])
+  };
+
+  const titleFull = `${s.name}: Facts, Habitat & Status | World Mammals`;
+  const pageTitle = titleFull.length <= 65 ? titleFull : `${s.name}: Facts & Status | World Mammals`;
+
+  return page({
+    title: pageTitle,
+    description: s.summary,
+    base: '../',
+    canonical: 'species/' + s.slug + '.html',
+    ogImage: s.hero,
+    preload: preloadTag(s.hero, '(max-width: 980px) 100vw, 55vw', '../'),
+    jsonld,
+    body: `
+<main>
+  <section class="species-hero">
+    <div class="sh-text">
+      <div class="sh-inner">
+        <div class="crumbs"><a href="../index.html">World Mammals</a><i>/</i><a href="../taxonomy.html">Species</a><i>/</i><span>${esc(s.order)}</span></div>
+        <h1>${esc(s.name)}</h1>
+        <div class="sci-line">${esc(s.scientific)}<small>${esc(s.authority)}</small></div>
+        <div class="iucn" style="color:${color};border-color:${color}">${s.iucn} &middot; ${s.iucnLabel}</div>
+      </div>
+    </div>
+    <div class="sh-img" style="--pos: ${s.heroPos || '50% 45%'}">${pic(s.hero, { alt: s.heroAlt || s.name, base: '../', sizes: '(max-width: 980px) 100vw, 55vw', priority: true })}</div>
+  </section>
+
+  <div class="wrap">
+    <div class="species-body">
+      <aside class="side">
+        <div class="side-block">
+          <div class="side-title">At a glance</div>
+          <dl>${facts}</dl>
+        </div>
+        <div class="side-block">
+          <div class="side-title">Classification</div>
+          <dl>
+            <div class="fact"><dt>Order</dt><dd><a class="fact-link" href="../taxonomy.html#${s.order.toLowerCase()}">${esc(s.order)}</a></dd></div>
+            <div class="fact"><dt>Family</dt><dd>${esc(s.family)}</dd></div>
+            <div class="fact"><dt>Genus</dt><dd><i>${esc(s.genus)}</i></dd></div>
+            <div class="fact"><dt>Red List</dt><dd>${iucnUrl ? `<a class="fact-link" href="${iucnUrl}" target="_blank" rel="noopener">${s.iucnLabel} (${s.iucnYear})</a>` : `${s.iucnLabel} (${s.iucnYear})`}${trendMark}</dd></div>
+          </dl>
+        </div>
+        <div class="side-block toc">
+          <div class="side-title">Contents</div>
+          ${toc}
+        </div>
+      </aside>
+
+      <article class="prose">
+        <p style="font-size:1.35rem;line-height:1.5;color:var(--text);font-family:var(--serif);margin-bottom:clamp(34px,4vw,50px)">${esc(s.tagline)}</p>
+        ${prose}
+        ${similar}
+        ${faqHtml}
+
+        <div class="range-box">
+          <p class="sub">Range</p>
+          <h3>${esc(s.range.headline)}</h3>
+          <div class="tags">${tags}</div>
+          <p>${esc(s.range.note)}</p>
+        </div>
+
+        ${rangeMap(s, '../')}
+        ${refs}
+      </article>
+    </div>
+  </div>
+
+  <section class="share-block" data-share
+    data-name="${esc(s.name)}"
+    data-sci="${esc(s.scientific)}"
+    data-iucn="${s.iucn}"
+    data-iucn-label="${esc(s.iucnLabel)}"
+    data-img="../assets/img/${s.hero}"
+    data-url="${url}"
+    data-facts="${esc(JSON.stringify(shareFacts))}">
+    <div class="wrap">
+      <p class="eyebrow">Share</p>
+      <h2 class="section-title" style="margin-top:10px">Take it with you</h2>
+      <p class="share-note">Generate a card for this account, or send it straight to X and Pinterest.</p>
+      <div class="share-actions">
+        <button type="button" data-act="card">Download card</button>
+        <button type="button" data-act="x">Share on X</button>
+        <button type="button" data-act="pin">Pin it</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="wrap">
+      <p class="eyebrow">Continue</p>
+      <h2 class="section-title" style="margin-top:10px">Related accounts</h2>
+      <div class="related-grid">${related}</div>
+      <p class="related-more"><a href="../taxonomy.html#${s.order.toLowerCase()}">All ${esc(s.order)} accounts &rarr;</a></p>
+    </div>
+  </section>
+</main>
+<script src="../assets/js/share-card.js"></script>`
+  });
+}
+
+/* ---------------- static pages ---------------- */
+
+const notFound = page({
+  title: 'Page not found — World Mammals',
+  description: 'The page you were looking for does not exist. Browse the species index instead.',
+  base: '',
+  canonical: null,
+  noindex: true,
+  body: `
+<main>
+  <section style="min-height:70vh;display:flex;align-items:center;padding:140px 0 80px">
+    <div class="wrap" style="width:100%">
+      <p class="eyebrow">404</p>
+      <h1 class="display" style="font-size:clamp(2.2rem,5vw,4rem);margin:16px 0 20px">This page has moved on.</h1>
+      <p class="lede">The species you were looking for may not be described yet, or the address may be wrong.</p>
+      <p style="margin-top:32px"><a href="taxonomy.html" style="border-bottom:1px solid var(--gold);padding-bottom:2px;color:var(--gold)">Browse all accounts</a></p>
+    </div>
+  </section>
+</main>`
+});
+
+const about = page({
+  title: 'About — World Mammals',
+  description: 'World Mammals is an independent reference project on the class Mammalia: how the accounts are built, where the data comes from, and how to report an error.',
+  base: '',
+  canonical: 'about.html',
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: AUTHOR.name,
+    url: SITE + '/about.html',
+    email: AUTHOR.email,
+    description: 'An independent reference project covering the class Mammalia.',
+    parentOrganization: { '@type': 'Organization', name: 'World Mammals', url: SITE + '/' }
+  },
+  body: `
+<main>
+  <section style="padding:150px 0 110px">
+    <div class="wrap">
+      <div style="max-width:720px;margin:0 auto">
+        <p class="eyebrow">About</p>
+        <h1 class="display" style="font-size:clamp(2rem,4vw,3.2rem);margin:16px 0 20px">An independent reference to the class Mammalia.</h1>
+        <p class="lede">Every living species, one account at a time — and a record of where each one still survives.</p>
+
+        <div class="prose" style="margin-top:clamp(42px,6vw,68px)">
+          <h2>What this is</h2>
+          <p>World Mammals is not an encyclopedia in the traditional sense. Each account is built around three questions: what the animal is, where it still lives, and how much room is left. The first is well served elsewhere. The second and third are where most references stop short — a description tells you what an animal is, a map tells you whether it is still there.</p>
+
+          <h2 style="margin-top:48px">How accounts are built</h2>
+          <p>Taxonomy and the species count follow the Mammal Diversity Database v2.5 (CC BY 4.0), which currently recognises 6,904 species. Conservation status and national distribution come from the IUCN Red List, captured at the date shown on each page. Life-history figures — body mass, length, gestation, litter size, home range — are drawn from PanTHERIA (Jones et al. 2009) and checked against the literature cited at the foot of every account. The distribution basemap is Natural Earth, which is in the public domain.</p>
+          <p>Every number in the sidebar carries a citation. Where a figure is uncertain, the page gives a range and says so, rather than rounding it into false precision. Where two sources disagree, the page says that too.</p>
+
+          <h2 style="margin-top:48px">What is not here yet</h2>
+          <p>Five accounts are complete. The remaining 6,899 species are in preparation, and the template will not be extended to them until it has been tested against search results for the first five.</p>
+
+          <h2 style="margin-top:48px">Corrections</h2>
+          <p>If a figure on this site is wrong, we want to know. Write to <a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a> with the page and the source that contradicts it.</p>
+
+          <h2 style="margin-top:48px">Photography</h2>
+          <p>Photographs are licensed through Pexels. The size comparison illustrations were generated for this site and are drawn to scale against a 1.75 m adult human.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>`
+});
+
+const privacy = page({
+  title: 'Privacy — World Mammals',
+  description: 'How worldmammals.com handles data: cookies, server logs, third-party services and advertising.',
+  base: '',
+  canonical: 'privacy.html',
+  body: `
+<main>
+  <section style="padding-top:150px;padding-bottom:50px">
+    <div class="wrap">
+      <p class="eyebrow">Legal</p>
+      <h1 class="display" style="font-size:clamp(2rem,4vw,3.2rem);margin:16px 0 20px">Privacy</h1>
+      <p class="lede">Last updated 2 December 2026.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:100px">
+    <div class="wrap">
+      <div class="prose" style="max-width:66ch">
+      <p>This site does not set cookies, does not run analytics, and does not ask you for personal information. There is no account system and no contact form.</p>
+      <h2 style="margin-top:44px">Server logs</h2>
+      <p>Our hosting provider records standard access logs, including IP address, browser type and the page requested. These are retained for security and troubleshooting and are not combined with any other data.</p>
+      <h2 style="margin-top:44px">Third parties</h2>
+      <p>Photographs are served from Pexels. Links in reference lists point to publishers and to the IUCN Red List; those sites have their own privacy policies. We do not embed tracking pixels or third-party scripts.</p>
+      <h2 style="margin-top:44px">Advertising</h2>
+      <p>This site currently carries no advertising. If advertising is introduced, this page will be updated before any ad code is deployed, and the change will be described here.</p>
+      <h2 style="margin-top:44px">Contact</h2>
+      <p>Questions about this policy can be sent to hello@worldmammals.com.</p>
+      </div>
+    </div>
+  </section>
+</main>`
+});
+
+/* ---------------- write ---------------- */
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const src = path.join(from, entry.name);
+    const dst = path.join(to, entry.name);
+    if (entry.isDirectory()) copyDir(src, dst);
+    else fs.copyFileSync(src, dst);
+  }
+}
+
+function listRel(dir, prefix) {
+  let out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix + '/' + entry.name;
+    if (entry.isDirectory()) out = out.concat(listRel(path.join(dir, entry.name), rel));
+    else out.push(rel);
+  }
+  return out;
+}
+
+function cleanDir(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      cleanDir(p);
+      fs.rmdirSync(p);
+    } else {
+      fs.unlinkSync(p);
+    }
+  }
+}
+
+const outputs = [
+  { file: 'index.html', html: home },
+  { file: 'taxonomy.html', html: taxonomy },
+  { file: 'about.html', html: about },
+  { file: '404.html', html: notFound },
+  { file: 'privacy.html', html: privacy }
+];
+data.species.forEach((s) => {
+  outputs.push({ file: 'species/' + s.slug + '.html', html: speciesPage(s) });
+});
+
+const today = new Date().toISOString().slice(0, 10);
+const urls = ['', 'taxonomy.html', 'about.html', 'privacy.html'].concat(data.species.map((s) => 'species/' + s.slug + '.html'));
+
+const seo = checkSeo(outputs, {
+  site: SITE,
+  sitemapUrls: urls.map((u) => SITE + '/' + u),
+  assetFiles: listRel(path.join(ROOT, 'public', 'assets'), 'assets')
+});
+const merged = {
+  errors: seo.errors,
+  warnings: check.warnings.concat(contentCheck.warnings, iucnCheck.warnings, seo.warnings)
+};
+report(merged);
+if (merged.errors.length) {
+  console.error('\n构建终止：SEO 校验未通过，未写入任何文件。');
+  process.exit(1);
+}
+
+cleanDir(DIST);
+fs.mkdirSync(path.join(DIST, 'species'), { recursive: true });
+copyDir(path.join(ROOT, 'public', 'assets'), path.join(DIST, 'assets'));
+outputs.forEach((o) => fs.writeFileSync(path.join(DIST, o.file), o.html));
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod><priority>${u === '' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+</urlset>`;
+
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+console.log(`\nbuilt: ${outputs.length} pages`);

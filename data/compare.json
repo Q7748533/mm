@@ -1,0 +1,32 @@
+{
+  "cmp-elephant": {
+    "w": 1400,
+    "h": 489
+  },
+  "cmp-snow-leopard": {
+    "w": 1322,
+    "h": 812
+  },
+  "cmp-orca": {
+    "w": 1400,
+    "h": 446
+  },
+  "cmp-polar-bear": {
+    "w": 1400,
+    "h": 621
+  },
+  "cmp-giant-panda": {
+    "w": 1025,
+    "h": 776
+  },
+  "cmp-tiger": {
+    "w": 1347,
+    "h": 784,
+    "kb": 22
+  },
+  "cmp-chimpanzee": {
+    "w": 540,
+    "h": 918,
+    "kb": 13
+  }
+}

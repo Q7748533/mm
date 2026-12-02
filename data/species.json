@@ -1,0 +1,1212 @@
+{
+  "site": {
+    "name": "World Mammals",
+    "domain": "worldmammals.com",
+    "description": "A field guide to the world's 6,904 mammal species — where they live, what they eat, and how much time they have left.",
+    "author": {
+      "name": "World Mammals Editorial Team",
+      "email": "hello@worldmammals.com"
+    },
+    "stats": [
+      { "value": "6,904", "label": "Species recognised" },
+      { "value": "27", "label": "Living orders" },
+      { "value": "25%", "label": "Threatened with extinction" }
+    ]
+  },
+  "orders": [
+    { "latin": "Afrosoricida", "common": "Tenrecs and golden moles" },
+    { "latin": "Artiodactyla", "common": "Even-toed ungulates, including whales" },
+    { "latin": "Carnivora", "common": "Carnivorans" },
+    { "latin": "Chiroptera", "common": "Bats" },
+    { "latin": "Cingulata", "common": "Armadillos" },
+    { "latin": "Dasyuromorphia", "common": "Carnivorous marsupials" },
+    { "latin": "Dermoptera", "common": "Colugos" },
+    { "latin": "Didelphimorphia", "common": "Opossums" },
+    { "latin": "Diprotodontia", "common": "Kangaroos, koalas, wombats" },
+    { "latin": "Eulipotyphla", "common": "Shrews, moles, hedgehogs" },
+    { "latin": "Hyracoidea", "common": "Hyraxes" },
+    { "latin": "Lagomorpha", "common": "Rabbits, hares, pikas" },
+    { "latin": "Macroscelidea", "common": "Elephant shrews" },
+    { "latin": "Microbiotheria", "common": "Monito del monte" },
+    { "latin": "Monotremata", "common": "Platypus and echidnas" },
+    { "latin": "Notoryctemorphia", "common": "Marsupial moles" },
+    { "latin": "Paucituberculata", "common": "Shrew opossums" },
+    { "latin": "Peramelemorphia", "common": "Bandicoots and bilbies" },
+    { "latin": "Perissodactyla", "common": "Odd-toed ungulates" },
+    { "latin": "Pholidota", "common": "Pangolins" },
+    { "latin": "Pilosa", "common": "Anteaters and sloths" },
+    { "latin": "Primates", "common": "Primates" },
+    { "latin": "Proboscidea", "common": "Elephants" },
+    { "latin": "Rodentia", "common": "Rodents" },
+    { "latin": "Scandentia", "common": "Treeshrews" },
+    { "latin": "Sirenia", "common": "Dugong and manatees" },
+    { "latin": "Tubulidentata", "common": "Aardvark" }
+  ],
+  "species": [
+    {
+      "slug": "snow-leopard",
+      "name": "Snow leopard",
+      "scientific": "Panthera uncia",
+      "authority": "Schreber, 1775",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Panthera",
+      "iucn": "VU",
+      "iucnLabel": "Vulnerable",
+      "iucnYear": 2017,
+      "hero": "hero-snow-leopard.jpg",
+      "heroAlt": "A snow leopard standing among snow-covered conifers on a mountain slope",
+      "heroPos": "30% 45%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "The ghost of the high mountains.",
+      "summary": "The only big cat confined to the mountains of Central Asia, living above the tree line across twelve countries.",
+      "diet": "Bharal and ibex are the main prey, followed by marmot, pika and, where herds are close, domestic livestock.",
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 33 kg, in a body about 1.15 m long. The average hides a wide spread — a large male can be twice the mass of a small female.",
+          "src": [2]
+        },
+        {
+          "id": "status",
+          "a": "Vulnerable — one category below Endangered, and the trend is still downward. The assessment behind that listing was published in 2017 and has not been revised since.",
+          "src": [3]
+        },
+        {
+          "id": "range",
+          "a": "Twelve countries, but not one continuous range. Snow leopards live as isolated populations on mountain islands — the Hindu Kush, Pamir, Tian Shan, Karakoram, Himalaya and the Tibetan Plateau — separated by valleys too low and too warm to cross. The altitudinal range runs from 500 m to 5,800 m, though most records sit high.",
+          "src": [3]
+        },
+        {
+          "q": "Why can't snow leopards roar?",
+          "a": "Because the hyoid apparatus in the throat is partially ossified, so it cannot be stretched into the shape that produces a roar. The snow leopard chuffs, mews and wails instead. It is a Panthera by descent but not by voice.",
+          "src": [2]
+        },
+        {
+          "q": "How high do snow leopards live?",
+          "a": "The recorded altitudinal range runs from 500 m to 5,800 m, though most animals are found high in the alpine zone, above the tree line and below the permanent snow.",
+          "src": [3]
+        }
+      ],
+      "facts": [
+        { "label": "Body mass", "value": "about 33 kg", "src": 5 },
+        { "label": "Head-body length", "value": "about 1.15 m", "src": 5 },
+        { "label": "Gestation", "value": "about 101 days", "src": 5 },
+        { "label": "Litter size", "value": "about 2", "src": 5 },
+        { "label": "Home range", "value": "about 23 km²", "src": 5 },
+        { "label": "Lifespan", "value": "up to 18 yrs", "src": 5 },
+        { "label": "Elevation", "value": "500–5,800 m", "src": 3 },
+        { "label": "Population", "value": "4,000–6,500", "src": 3 }
+      ],
+      "range": {
+        "headline": "Twelve countries across High Asia",
+        "countries": ["Afghanistan", "Bhutan", "China", "India", "Kazakhstan", "Kyrgyzstan", "Mongolia", "Nepal", "Pakistan", "Russia", "Tajikistan", "Uzbekistan"],
+        "note": "Occupies the Hindu Kush, Pamir, Tian Shan, Karakoram, Himalaya and the Tibetan Plateau. Almost all records are above 3,000 m; animals have been photographed at 5,500 m. The population is not continuous — it survives as a set of isolated mountain archipelagos separated by valleys too low and too warm to cross.",
+        "points": [
+          { "lat": 42.0, "lon": 80.0 },
+          { "lat": 38.5, "lon": 73.0 },
+          { "lat": 34.0, "lon": 88.0 },
+          { "lat": 29.0, "lon": 85.0 },
+          { "lat": 48.5, "lon": 89.0 },
+          { "lat": 35.5, "lon": 70.0 },
+          { "lat": 46.5, "lon": 94.0 },
+          { "lat": 39.5, "lon": 71.0 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "The snow leopard is the only big cat that lives exclusively in the high mountains of Central Asia. Its range runs from the Hindu Kush through the Himalaya, the Karakoram and the Tibetan Plateau, almost always above 3,000 metres — a landscape where the air holds roughly two thirds of the oxygen available at sea level, the ground is loose scree, and the temperature swings forty degrees between noon and midnight.",
+            "Population estimates remain rough by necessity. The species is cryptic, solitary, and lives in terrain where a systematic count is close to impossible. The 2017 IUCN assessment put the number of mature individuals at 2,710–3,386, which corresponds to a total population of roughly 4,000 to 6,500. That figure carries a wide margin and is best read as an order of magnitude rather than a census.",
+            "For most of the eighteenth and nineteenth centuries the animal was known to European science mainly from pelts traded through Central Asian markets. Field study only began in earnest in the 1970s, when George Schaller tracked the species in the Himalaya and Pakistan and established the first reliable account of its hunting behaviour and home range. Much of what follows still rests on that work and on the camera-trap surveys that replaced it."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy and naming",
+          "paras": [
+            "Schreber described the animal in 1775 as Felis uncia. In 1854 John Edward Gray placed it in its own genus, Uncia, on the strength of the skull — short, deep, with a reduced hyoid and unusually large nasal cavities. That placement held for more than a century and still appears in older literature and in the names of conservation organisations.",
+            "In 2017 a revision of felid taxonomy by the Cat Classification Task Force moved the species into Panthera, where molecular work had been pointing for years. Genomic comparisons place the snow leopard as the sister lineage to the tiger, with the two diverging roughly two to three million years ago. The genus Uncia is now treated as a synonym, though the common name and the specific epithet survive unchanged.",
+            "Subspecific division has been contested. A range-wide phylogeographic study published in 2017 proposed three subspecies separated by mountain barriers rather than by distance alone: P. u. uncia in the north and west, P. u. uncioides across the Himalaya and Tibet, and P. u. irbis in Mongolia and the Altai. The proposal has not been universally adopted — many authorities still treat the species as monotypic, and the sample sizes behind the split are small."
+          ]
+        },
+        {
+          "id": "naming",
+          "title": "Naming history",
+          "paras": [
+            "Schreber described the animal in 1775 as Felis uncia, in the same genus as the domestic cat. In 1854 John Edward Gray placed it in its own genus, Uncia, on the strength of the skull — short, deep, with a reduced hyoid and unusually large nasal cavities. That placement held for more than a century and still appears in older literature and in the names of conservation organisations.",
+            "The Mammal Diversity Database now records the species as Panthera uncia, with Uncia retained as a subgenus. The change followed molecular work that placed the snow leopard as the sister lineage to the tiger, and was formalised in the 2017 revision of felid taxonomy. The common name and the specific epithet survive unchanged; only the genus moved.",
+            "The synonym list is short by feline standards, but it records the confusion. Felis irbis, Leopardus uncia, Uncia irbis and Panthera uncia irbis have all been used for the same animal, and the name irbis — from Russian and Mongolian — still appears in Central Asian place names and in the local names for the cat."
+          ]
+        },
+        {
+          "id": "relatives",
+          "title": "Where it sits among the cats",
+          "paras": [
+            "Genomic comparisons place the snow leopard as the sister lineage to the tiger, with the two diverging several million years ago. The relationship is not obvious from appearance — a tiger is striped and lowland, a snow leopard is rosetted and alpine — but the skull and the hyoid tell the same story that the DNA does.",
+            "The snow leopard cannot roar. Neither can the cheetah, the puma or the clouded leopard, and the reason is anatomical: the hyoid apparatus is partially ossified, so the throat cannot be stretched into the shape that produces a roar. The roaring cats — lion, tiger, leopard, jaguar — share a flexible hyoid and a different larynx.",
+            "That distinction used to divide the family into two subfamilies, Pantherinae and Felinae. Molecular work has complicated it: the snow leopard is a Panthera by descent but a Felinae by voice, which is a reminder that the categories are human conveniences laid over a messy history."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "Three features separate it from every other member of Panthera. The tail is nearly as long as the body, and is wrapped around the face when the animal rests, keeping the muzzle above the snow line. The paws are broad and fur-covered, spreading weight like snowshoes and insulating the pads from ground that stays below freezing for months. The skull is short and deep, with nasal cavities far larger than a leopard's, a structure that warms air arriving at minus thirty before it reaches the lungs.",
+            "The coat is smoke-grey rather than white, marked with dark rosettes that break up the outline against rock. The fur is long, longer on the belly than on the back, and the base of the tail carries a store of fat. Unlike the other big cats, the snow leopard cannot roar: its hyoid apparatus is partially ossified. It chuffs, mews and wails instead, a call that carries a long way in still mountain air.",
+            "Body proportions are the quickest field distinction from a common leopard. The snow leopard is stockier, with shorter legs relative to body length, a much thicker tail, and rosettes that are smaller and more open in the centre. A leopard's rosettes are larger, its tail roughly half its body length, and it lives below the snow line. Faint tracks in snow — broad, round, without claw marks — are usually the only evidence a survey team records."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Behaviour and diet",
+          "paras": [
+            "Snow leopards are solitary and largely crepuscular, though camera traps increasingly record daytime movement in areas without human disturbance. Home ranges are large for a cat of this size, because prey is thin on the ground. Animals in the Mongolian Gobi have been tracked across ranges several times larger than those recorded in the more productive Himalaya, which suggests range size tracks prey density rather than body size.",
+            "The main prey is bharal, or blue sheep, followed by ibex, marmot, pika and, where herds are close, domestic livestock. A kill of a large ungulate may last a week, and the cat will stay near the carcass, dragging it under rock overhangs and returning to it. This habit of returning to a cached kill is one reason herders find losses so visible, and one reason retaliation is common.",
+            "They hunt by ambush, using broken ground and the blind side of ridgelines rather than speed. A snow leopard rarely sprints more than a few hundred metres and gives up quickly if the first rush fails. Published observations suggest a success rate well below one in five attempts on wild prey, which is consistent with a predator that must cover large distances between opportunities."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction",
+          "paras": [
+            "Mating occurs between January and mid-March, when the low-altitude valleys where the animals winter bring individuals into contact. Females call repeatedly and scent-mark; males respond, and fights between them are recorded but not common. Gestation runs about 101 days.",
+            "Litters of one to five are born in April to June, usually two or three, in a rock crevice or a den lined with fur from the mother's belly. Cubs open their eyes at about seven days, walk at five weeks, and are eating solid food by two months. They stay with the mother through their first winter and typically disperse at 18 to 22 months, though siblings may travel together for a while after that.",
+            "Females reach sexual maturity at two to three years and can breed every two years. Longevity in the wild reaches about 18 years; animals in captivity have lived longer. The combination of late maturity, small litters and long inter-birth intervals means populations recover slowly from any increase in adult mortality."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "The principal threats are retaliatory killing by herders who lose livestock, and the illegal trade in pelts and bones. Habitat is being fragmented by roads and mining, while the upward movement of the tree line under a warming climate compresses the alpine zone from below — a squeeze that has no obvious analogue in the species' recent history.",
+            "Conservation has shifted toward insurance rather than enforcement. Community programmes in Mongolia, India and Pakistan now pay herders for confirmed losses, and livestock vaccination schemes remove the incentive to kill predators by protecting the herd itself. Predator-proof corrals, introduced alongside these schemes, have reduced night-time losses in several districts. The logic is economic: a herder who is compensated has no reason to set a snare.",
+            "At the political level, the twelve range states agreed in 2013 to the Bishkek Declaration and the Global Snow Leopard and Ecosystem Protection Program, which set a target of securing 20 landscapes across the range by 2020. Progress against that target has been uneven and independently verified outcomes are scarce, but the programme created the first coordinated cross-border monitoring effort for the species."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Three cats overlap with the snow leopard in range or in search results. The first is a genuine confusion risk; the other two are not, but they are frequently mistaken for it in photographs.",
+        "rows": [
+          { "name": "Common leopard", "sci": "Panthera pardus", "key": "Larger and longer-legged; tail about half body length; large rosettes with pale centres; occupies lower elevations and forest." },
+          { "name": "Clouded leopard", "sci": "Neofelis nebulosa", "key": "Much smaller; huge cloud-shaped blotches with dark borders; Southeast Asian forest, never above the snow line." },
+          { "name": "Pallas's cat", "sci": "Otocolobus manul", "key": "Small and round-bodied; low, wide-set ears; uniform grey with faint bars; Central Asian steppe at lower altitude." }
+        ]
+      },
+      "references": [
+        { "text": "Kitchener, A. C. et al. (2017). A revised taxonomy of the Felidae. Cat News, Special Issue 11: 1–80. IUCN/SSC Cat Specialist Group.", "url": "" },
+        { "text": "Janečka, J. E. et al. (2017). Range-wide snow leopard phylogeography supports three subspecies. Journal of Heredity 108(6): 584–597.", "url": "https://doi.org/10.1093/jhered/esx044" },
+        { "text": "McCarthy, T. & Mallon, D. (eds.) (2016). Snow Leopards: Biodiversity of the World. Academic Press. ISBN 978-0-12-802213-9.", "url": "https://www.sciencedirect.com/book/9780128022139" },
+        { "text": "IUCN (2017). Panthera uncia. The IUCN Red List of Threatened Species.", "url": "https://www.iucnredlist.org/species/22732/50664030" },
+        { "text": "GSLEP (2013). Bishkek Declaration on the Conservation of the Snow Leopard. Global Snow Leopard Forum, Bishkek.", "url": "https://globalsnowleopard.org/bishkek-declaration/" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "related": ["african-bush-elephant", "orca"]
+    },
+    {
+      "slug": "african-bush-elephant",
+      "name": "African bush elephant",
+      "scientific": "Loxodonta africana",
+      "authority": "Blumenbach, 1797",
+      "order": "Proboscidea",
+      "family": "Elephantidae",
+      "genus": "Loxodonta",
+      "iucn": "EN",
+      "iucnLabel": "Endangered",
+      "iucnYear": 2021,
+      "hero": "hero-elephant.jpg",
+      "heroAlt": "A mature African bush elephant facing the camera on open savanna",
+      "heroPos": "50% 38%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "The largest animal that walks on land.",
+      "summary": "A matriarchal giant of the African savanna, reduced by roughly a third in seven years before the 2016 census.",
+      "diet": "Grass in the wet season, browse in the dry season: leaves, bark, twigs and fruit, roughly 150 kg of plant material a day.",
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 3,800 kg. The heaviest individuals are well over twice that, but such animals are rare and hard to weigh.",
+          "src": [3]
+        },
+        {
+          "id": "status",
+          "a": "Endangered, and the direction has not changed. The listing was published in 2021, after the 2016 census found that savanna elephant numbers had fallen by about 30 per cent in seven years.",
+          "src": [1]
+        },
+        {
+          "id": "range",
+          "a": "Twenty-two countries south of the Sahara, from the Sahel to the Cape — but the range is no longer continuous. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya, while much of West Africa holds only small, isolated herds that no longer connect to their neighbours.",
+          "src": [3]
+        },
+        {
+          "q": "How is a bush elephant different from a forest elephant?",
+          "a": "The forest elephant is roughly half the height, with rounder ears, straighter tusks pointing downward, and a longer narrower skull. It lives under canopy in the Congo Basin and is listed as Critically Endangered; the bush elephant lives in open savanna and is Endangered.",
+          "src": [0]
+        },
+        {
+          "q": "Why do elephants have big ears?",
+          "a": "Heat. The ears are thin, densely supplied with blood vessels, and fanned deliberately when the animal is hot, dumping heat from the blood into the air. An elephant's ear is a radiator.",
+          "src": [3]
+        }
+      ],
+      "facts": [
+        { "label": "Body mass", "value": "about 3,800 kg", "src": 5 },
+        { "label": "Gestation", "value": "about 660 days", "src": 5 },
+        { "label": "Age at first birth", "value": "about 9.5 yrs", "src": 5 },
+        { "label": "Home range", "value": "about 590 km²", "src": 5 },
+        { "label": "Lifespan", "value": "up to 80 yrs", "src": 5 },
+        { "label": "Population", "value": "~415,000", "src": 2 }
+      ],
+      "range": {
+        "headline": "22 countries south of the Sahara",
+        "countries": ["Angola", "Botswana", "Cameroon", "Central African Republic", "Chad", "DR Congo", "Eritrea", "Ethiopia", "Kenya", "Malawi", "Mali", "Mozambique", "Namibia", "Nigeria", "Rwanda", "Somalia", "South Africa", "South Sudan", "Tanzania", "Uganda", "Zambia", "Zimbabwe"],
+        "note": "Found in savanna, bushveld and forest edge from the Sahel to the Cape. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya. The species has been extirpated from much of West Africa, where surviving herds are small, isolated and in several cases no longer genetically connected to their neighbours. The figure of 22 is the number of countries with extant populations in the 2021 assessment; historically the range was considerably wider.",
+        "points": [
+          { "lat": -22.0, "lon": 24.0 },
+          { "lat": -6.0, "lon": 35.0 },
+          { "lat": 2.0, "lon": 38.0 },
+          { "lat": -28.0, "lon": 26.0 },
+          { "lat": -14.0, "lon": 27.0 },
+          { "lat": -19.0, "lon": 29.0 },
+          { "lat": -22.0, "lon": 17.0 },
+          { "lat": 0.0, "lon": 12.0 },
+          { "lat": 0.0, "lon": 23.0 },
+          { "lat": 12.0, "lon": 18.0 },
+          { "lat": 14.0, "lon": -4.0 },
+          { "lat": 9.0, "lon": 40.0 },
+          { "lat": -18.0, "lon": 35.0 },
+          { "lat": 1.0, "lon": 32.0 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "The African bush elephant is the largest living land animal. A mature male weighs several tonnes; the heaviest recorded individuals far exceed that. It occupies open savanna, bushveld and forest margins across 22 countries south of the Sahara.",
+            "The 2016 Great Elephant Census counted roughly 352,000 savanna elephants — a decline of about 30 per cent in seven years, driven almost entirely by poaching. Estimates for the species as a whole now sit near 415,000. It was reclassified from Vulnerable to Endangered in 2021, in the same assessment that listed the forest elephant as Critically Endangered.",
+            "Elephants are among the few large mammals that modify their own habitat at scale. They push over trees, dig for water in dry riverbeds, and maintain the short-grass patches that grazing species depend on. Remove them and the savanna closes into scrub within a couple of decades — a change that is difficult and expensive to reverse."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy",
+          "paras": [
+            "Until 2000 the African elephant was treated as a single species. That year Grubb and colleagues argued from skull and ear morphology that the forest form should be recognised as Loxodonta cyclotis; in 2001 a nuclear DNA study in Science showed the two lineages had diverged at least 1.9 million years ago. Both are now treated as separate species. Their ranges overlap in parts of the Congo Basin without interbreeding freely.",
+            "The split matters for conservation because the two face different pressures. Forest elephants live at low density in dense canopy, where aerial survey does not work and counts are far less reliable; their numbers are thought to have fallen by more than 60 per cent between 2002 and 2011. Savanna elephants are more visible, better counted, and more exposed to organised poaching across open ground.",
+            "Some authors have proposed further splitting of savanna populations into western and southern forms, but the genetic evidence for that is weaker and the arrangement is not widely adopted."
+          ]
+        },
+        {
+          "id": "two-species",
+          "title": "Two African elephants",
+          "paras": [
+            "The split into savanna and forest elephants is now standard, but the two are still confused in range maps and in news reports. They are not variations on a theme: a forest elephant stands roughly half the height of a savanna elephant, with rounder ears, straighter tusks that point downward, and a skull that is longer and narrower.",
+            "The habitat difference explains the rest. Forest elephants live under canopy in the Congo Basin, where aerial survey does not work, counts are far less reliable, and the animals move in ones and twos rather than in herds. Savanna elephants live in the open, where they can be counted from the air and where organised poaching can reach them.",
+            "The genetic divergence is deep. The two lineages separated well over a million years ago, and the boundary between them holds across most of their range. They meet in the forest-savanna mosaic of the Congo Basin and hybridise occasionally, but the hybrids are rare and the species remain distinct."
+          ]
+        },
+        {
+          "id": "naming",
+          "title": "Naming history",
+          "paras": [
+            "The genus name Loxodonta comes from the Greek for 'slanting tooth', a reference to the lozenge-shaped ridges on the molars that distinguish African elephants from Asian ones. The species epithet africana was applied in the late eighteenth century.",
+            "For most of the twentieth century the forest form was treated as a subspecies, Loxodonta africana cyclotis. Morphological work in 2000 and genetic work in 2001 promoted it to species rank, and the IUCN followed in 2021 when it assessed the two separately — listing the savanna elephant as Endangered and the forest elephant as Critically Endangered.",
+            "The Asian elephant, Elephas maximus, is a separate genus and a separate lineage. The two African elephants are more closely related to each other than either is to the Asian species, which is why the older habit of treating 'the elephant' as one animal concealed two distinct conservation problems."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "The ear is the signature: large, densely supplied with blood vessels, and fanned deliberately when the animal is hot. The trunk is all muscle and no bone — it can lift a log or pick up a single seed, and it is strong enough to strip bark from a baobab.",
+            "Both sexes grow tusks, which are modified upper incisors with permanent pulp cavities. The molars are replaced repeatedly over a lifetime, moving forward through the jaw like a conveyor belt; when the last set wears out, the animal can no longer process grass and dies of malnutrition. This is one reason maximum lifespan is bounded regardless of how well an individual is protected.",
+            "The back is swayed, the head is held higher than in the forest elephant, and the ears are larger and more triangular. Forest elephants are smaller, have straighter tusks pointing downward, rounder ears, and a skull that is longer and narrower — differences visible at a glance once you have seen both."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Society and communication",
+          "paras": [
+            "Elephant society is matrilineal. A herd is a family of related females led by the oldest, who decides where the group moves and when. The matriarch's knowledge is not symbolic: in long-term studies in Kenya, herds led by older females consistently reached water and forage faster during drought than herds whose matriarch had recently died.",
+            "Males leave at puberty and live alone or in loose bachelor groups, rejoining herds only to mate. Older bulls enter musth — a periodic state marked by temporal gland discharge, a distinctive walk, and elevated testosterone — during which they compete for access to females and are markedly less tolerant of intrusion.",
+            "Communication runs on two channels at once. Low-frequency rumbles travel for several kilometres through both air and ground, and are detected partly through the feet. Seismic signalling lets separated family groups coordinate across distances where the call itself is inaudible, and it is the mechanism behind the coordinated movements that field researchers first noticed but could not explain."
+          ]
+        },
+        {
+          "id": "diet",
+          "title": "Diet and daily life",
+          "paras": [
+            "An adult consumes a large volume of plant material and water every day — enough that it must spend most of its waking hours feeding. Grass dominates the diet in the wet season; browse — leaves, bark, twigs and fruit — becomes more important as the dry season progresses and grass loses its nutritional value. Elephants are inefficient digesters, passing a large share of what they eat, which is why they must feed for so long.",
+            "Daily movement is driven by water. Herds may walk 10 to 20 kilometres between water and forage, and in the dry season considerably more. Calves, the very old and lactating females set the pace, which is one reason matriarchs choose routes with shade and easy ground rather than the shortest distance.",
+            "Elephants sleep remarkably little — around two hours a night in the wild, often standing, with longer bouts every few days. This was confirmed by collared animals in 2017 and overturned the long-held assumption that they slept four to five hours."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction",
+          "paras": [
+            "Females reach sexual maturity at about nine or ten years and give birth for the first time several years later. Gestation is the longest of any land mammal — about 660 days — and calves are born large. Birth intervals are long, typically several years, which caps the rate at which any population can recover.",
+            "Calves are cared for by the whole herd, not only the mother — a practice known as allomothering. Females without young of their own will stand over a calf, guide it away from hazards, and let it nurse, though only the mother produces milk. This shared care is thought to be one reason calves in large herds survive better than calves in small ones.",
+            "Females remain fertile into their fifties and can live a decade or more after their last calf. Old females are disproportionately valuable to the group: their knowledge of water and range in drought conditions is not replaceable by younger animals, and herds that lose their matriarch often take years to recover their range."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "Poaching for ivory drove the collapse of the 1970s and 1980s, and again the surge that followed 2008. The 1989 CITES ban on international trade interrupted the first wave; the second was driven by demand in East Asia and has been slowed, though not stopped, by domestic market closures in China and Hong Kong.",
+            "The harder problem is space. Elephants need large connected ranges and follow traditional corridors that now cross farmland, highways and fences. Conflict along those corridors is the leading cause of retaliatory killing, and it is the threat that protection inside parks does least to address. A park boundary is meaningless to an animal that has used the same route for forty years.",
+            "Several approaches have measurable results. Electric fencing around small farms, beehive fences along crop edges, and compensation schemes all reduce losses. Landscape-scale planning — keeping corridors open between protected areas — is the only measure that addresses the underlying problem, and it requires agreement between wildlife authorities, agriculture ministries and private landowners who rarely talk to each other."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Two other elephant species exist, and both are frequently confused with the bush elephant in photographs and in range maps.",
+        "rows": [
+          { "name": "Forest elephant", "sci": "Loxodonta cyclotis", "key": "Smaller, rounder ears, straighter downward tusks, longer narrower skull; Congo Basin forest; Critically Endangered." },
+          { "name": "Asian elephant", "sci": "Elephas maximus", "key": "Smaller, twin-domed head, smaller ears, only some males carry tusks; South and Southeast Asia, never Africa." }
+        ]
+      },
+      "references": [
+        { "text": "Roca, A. L. et al. (2001). Genetic evidence for two species of elephant in Africa. Science 293: 1473–1477.", "url": "https://doi.org/10.1126/science.1059936" },
+        { "text": "Chase, M. J. et al. (2016). Continent-wide survey reveals massive decline in African savannah elephants. PeerJ 4: e2354.", "url": "https://doi.org/10.7717/peerj.2354", "supports": ["352000", "30"] },
+        { "text": "Thouless, C. R. et al. (2016). African Elephant Status Report 2016. IUCN Species Survival Commission.", "url": "" },
+        { "text": "Gobush, K. S. et al. (2021). Loxodonta africana. The IUCN Red List of Threatened Species.", "url": "https://www.iucnredlist.org/species/181008073/223031019" },
+        { "text": "Gravett, N. et al. (2017). Inactivity and sleep in two wild free-roaming African elephant matriarchs. PLoS ONE 12(3): e0171903.", "url": "https://doi.org/10.1371/journal.pone.0171903" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "related": ["snow-leopard", "orca"]
+    },
+    {
+      "slug": "orca",
+      "name": "Orca",
+      "scientific": "Orcinus orca",
+      "authority": "Linnaeus, 1758",
+      "order": "Artiodactyla",
+      "family": "Delphinidae",
+      "genus": "Orcinus",
+      "iucn": "DD",
+      "iucnLabel": "Data Deficient",
+      "iucnYear": 2017,
+      "hero": "hero-orca.jpg",
+      "heroAlt": "An orca's dorsal fin breaking the surface of a cold northern sea beneath mountains",
+      "heroPos": "50% 50%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "Not one animal, but several.",
+      "summary": "The most widely distributed mammal after humans, split into ecotypes that differ in diet, language and probably species.",
+      "diet": "It depends on the ecotype. Fish-eating residents take salmon; mammal-eating transients hunt seals and porpoises; offshore groups take sharks.",
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 8.7 metres and 5,600 kilograms, with males larger than females and carrying a much taller dorsal fin.",
+          "src": [2]
+        },
+        {
+          "id": "status",
+          "a": "Data Deficient, which sounds like a clean bill of health and is not. The global population has never been assessed as one unit, and some regional populations — the Southern Residents among them — are in serious decline.",
+          "src": [3]
+        },
+        {
+          "id": "range",
+          "a": "Every ocean on Earth, from the edge of the Arctic pack ice to the Southern Ocean — absent only from the Baltic and Black Seas and from the Arctic north of the pack ice. Density is highest in cold, productive coastal water: Norway, Iceland, British Columbia, Patagonia and the Antarctic Peninsula.",
+          "src": [3]
+        },
+        {
+          "q": "Are killer whales whales or dolphins?",
+          "a": "Dolphins. Orcinus orca sits in the family Delphinidae, alongside bottlenose dolphins and pilot whales. It is the largest member of that family, which is why the older name 'killer whale' persists.",
+          "src": [0]
+        },
+        {
+          "q": "How do orcas hunt?",
+          "a": "It depends entirely on the ecotype. Fish-eaters herd prey into tight balls and slap them with their tails. Mammal-eaters hunt in silence and take seals at the waterline. Some individuals specialise in extracting the liver of a great white shark, leaving the rest of the carcass untouched.",
+          "src": [2]
+        }
+      ],
+      "facts": [
+        { "label": "Body mass", "value": "about 5,600 kg", "src": 4 },
+        { "label": "Head-body length", "value": "about 8.7 m", "src": 4 },
+        { "label": "Gestation", "value": "about 15 months", "src": 4 },
+        { "label": "Litter size", "value": "1", "src": 4 },
+        { "label": "Age at first birth", "value": "about 15 yrs", "src": 4 },
+        { "label": "Home range", "value": "about 79,000 km²", "src": 4 },
+        { "label": "Lifespan", "value": "up to 100 yrs", "src": 4 },
+        { "label": "Population", "value": "at least 50,000", "src": 3 }
+      ],
+      "range": {
+        "headline": "Every ocean on the planet",
+        "countries": ["Arctic", "North Atlantic", "North Pacific", "Southern Ocean", "Indian Ocean", "Mediterranean"],
+        "note": "Absent only from the Baltic and Black Seas and from the Arctic Ocean north of the pack ice. Densest in cold, productive coastal water — Norway, Iceland, British Columbia, Patagonia and the Antarctic Peninsula. Distribution is patchy within that range: an orca in the North Atlantic and an orca in the North Pacific belong to populations that have not exchanged individuals in thousands of years.",
+        "points": [
+          { "lat": 68.0, "lon": 12.0 },
+          { "lat": 65.0, "lon": -18.0 },
+          { "lat": 50.0, "lon": -127.0 },
+          { "lat": -45.0, "lon": -66.0 },
+          { "lat": -63.0, "lon": -60.0 },
+          { "lat": 43.0, "lon": 145.0 },
+          { "lat": -45.0, "lon": 170.0 },
+          { "lat": -34.0, "lon": 18.0 },
+          { "lat": 58.0, "lon": -152.0 },
+          { "lat": 58.0, "lon": -5.0 },
+          { "lat": 34.0, "lon": -120.0 },
+          { "lat": 65.0, "lon": -170.0 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "Orcas are the most widely distributed mammal on earth after humans. They occur in every ocean, from the edge of the Arctic pack ice to the Southern Ocean, and are commonest in cold, productive coastal water where prey concentrates against a shoreline or a current.",
+            "The species is listed as Data Deficient — not because it is rare, but because the global population has never been assessed as a single unit. Total numbers are usually given as at least 50,000. That figure is a floor, not an estimate, and it hides the fact that some regional populations number in the dozens.",
+            "The orca's position at the top of the food chain makes it an accumulator. Persistent pollutants concentrate through each link below it, and the animal that eats the most contaminated prey ends up carrying the highest burden. This is why a species with a global population in the tens of thousands can still be in serious trouble in specific places."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy and ecotypes",
+          "paras": [
+            "Linnaeus named the species in 1758. For most of the following two centuries it was treated as a single, variable, cosmopolitan species — one animal with local habits. That view has collapsed.",
+            "Field studies from the 1970s onward established that distinct populations differ not just in what they eat but in body size, dorsal fin shape, eye-patch pattern, group size, vocal repertoire and social structure. In the eastern North Pacific, three ecotypes share the same water and do not interbreed: residents eat fish and live in large stable matrilines, transients eat marine mammals and travel in small silent groups, and offshore animals remain poorly known but appear to take sharks.",
+            "Genetic work has pushed further. A 2024 revision of eastern North Pacific populations concluded that residents and transients are distinct species rather than ecotypes. It revived two names first proposed in 1869: resident killer whales become Orcinus ater, and Bigg's — formerly transient — killer whales become Orcinus rectipinnus. Similar splitting is likely elsewhere: Antarctic types A, B1, B2, C and D differ visibly, and type D, with its tiny eye patch and bulbous head, was known only from photographs taken in 1955 until it was first sampled in 2019."
+          ]
+        },
+        {
+          "id": "ecotypes",
+          "title": "The ecotypes side by side",
+          "paras": [
+            "The three North Pacific ecotypes are the best studied, and the differences between them are not cosmetic. Residents live in stable matrilines of a dozen or more, eat fish — mostly salmon — and vocalise constantly. Their dorsal fins are rounded at the tip and the grey saddle patch behind the fin is often open and streaked.",
+            "Transients, now called Bigg's killer whales, travel in groups of two to six and eat marine mammals. They go silent for long stretches, because a seal can hear the whistles that residents use. Their dorsal fins are more pointed, the saddle patch is usually solid black, and the white eye patch is larger.",
+            "Offshore killer whales were only recognised as a distinct group in the 1990s. They live far from land, travel in large groups, and have been recorded taking sharks. Their dorsal fins are rounded and the eye patch is small — closer to a resident's than to a transient's.",
+            "The practical consequence is that a photograph alone can often place an orca in an ecotype: fin shape, saddle patch and eye patch together are diagnostic. That matters for survey work, because the three groups face different threats and cannot be managed as one stock."
+          ]
+        },
+        {
+          "id": "naming",
+          "title": "Naming history",
+          "paras": [
+            "Linnaeus named the species Delphinus orca in 1758, placing it among the dolphins. The genus Orcinus was erected later, and the species has been Orcinus orca ever since — one of the few large mammals whose binomial has survived unchanged for more than two and a half centuries.",
+            "The common name has a darker origin. 'Killer whale' is usually traced to whalers who watched the animals hunt other whales, and to the Spanish asesina de ballenas — whale killer — which English speakers reversed into killer whale.",
+            "The 2024 revision revived two names first proposed in 1869 and treated as synonyms ever since: Orcinus ater for residents and Orcinus rectipinnus for Bigg's. Both had been set aside because the original type specimens were destroyed in the San Francisco earthquake and fire of 1906; the revision designated new type specimens from museum collections."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "The male's dorsal fin is unmistakable: tall, triangular and fully erect. The female's is shorter and curved. The white eye patch above and behind the eye, and the grey saddle patch behind the fin, are individually distinctive and are how researchers identify animals across decades.",
+            "Adults average about 8.7 metres and 5,600 kilograms, with males larger than females. The black-and-white pattern is countershading — dark above, light below — which breaks the silhouette whether the animal is seen from above or below. Newborn calves carry faint orange-tinted patches where the white will be, a trace of pigment that fades within the first year.",
+            "At sea the blow is low and bushy, quite unlike a humpback's column, and the animal rarely shows its flukes when diving. A tall, straight, black fin cutting through flat water at a distance is usually the first and often the only sign."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Society",
+          "paras": [
+            "Orca society is matrilineal and unusually stable. Offspring stay with their mother for life. Sons in particular never leave: a male's size and hunting capacity are of no use to him in joining a new group, and he remains in his mother's until she dies, after which he may follow a sister.",
+            "Females live for decades after they stop reproducing, and lead the group in that time. Menopause is known in only a handful of species — humans, orcas, short-finned pilot whales, narwhals and belugas. The leading explanation is the grandmother hypothesis: an old female who is no longer reproducing but knows where the fish run in a bad year contributes more to her own lineage by guiding her descendants than by producing another calf.",
+            "Group size and structure track ecology. Fish-eating residents form stable pods of a dozen or more that can merge into supergroups of fifty when salmon are running. Mammal-eating transients travel in groups of two to six, because a large group is easier for a seal to detect."
+          ]
+        },
+        {
+          "id": "hunting",
+          "title": "Hunting and diet",
+          "paras": [
+            "Diet depends entirely on ecotype, and the techniques are learned rather than instinctive. Norwegian orcas herd herring into tight balls and slap them with their tails — carousel feeding — stunning fish that are then picked off at leisure. In Península Valdés, Argentina, a small number of individuals deliberately beach themselves to seize sea lion pups at the waterline, a technique that takes years to master and is passed from mother to calf.",
+            "Transients hunt in silence, using echolocation clicks sparingly, because seals can hear the whistles that residents use constantly. Offshore groups have been recorded taking sharks, and in South African and New Zealand waters specific individuals specialise in extracting the liver of a great white — a surgical kill that leaves the rest of the carcass untouched.",
+            "These are not variations on a theme. A population that eats fish and one that eats mammals differ in tooth wear, body size, gestation length and vocal repertoire. They share water and do not mix, which is exactly what you would expect of separate species."
+          ]
+        },
+        {
+          "id": "vocalisation",
+          "title": "Vocalisation",
+          "paras": [
+            "Orcas produce three kinds of sound: clicks for echolocation, whistles for close-range social contact, and pulsed calls — the stereotyped, repeated vocalisations that differ between populations and are best described as dialects.",
+            "Resident pods of the eastern North Pacific have call repertoires that are stable across decades and distinct between pods, with shared calls indicating shared descent. Calves learn them from their mother rather than inheriting them. Transients have their own, entirely separate repertoire and use it far less, since sound gives away position.",
+            "The practical consequence is that acoustic surveys can identify which population is present without seeing an animal — useful in winter, in poor weather, and in areas where vessel time is expensive."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "The Data Deficient listing reflects a genuine gap in global assessment rather than an absence of pressure. Regional populations are in serious trouble: the Southern Residents of the eastern North Pacific number fewer than a hundred and continue to decline, with prey shortage, vessel noise and contamination as the main causes. Vessel noise is not a minor nuisance — it masks the echolocation clicks the animals need to find fish.",
+            "Because orcas sit at the top of the food chain, they accumulate persistent pollutants. A 2018 modelling study in Science concluded that PCB concentrations in the most contaminated populations are high enough to cause reproductive failure and immune suppression, and projected the collapse of roughly half of the world's killer whale populations within decades on current trends. Killer whales are among the most PCB-contaminated animals ever measured.",
+            "The measures with the clearest evidence behind them are unglamorous: restore prey fish runs, reduce vessel speed and traffic in core habitat, and stop the ongoing release of PCBs from old equipment and contaminated sediment. None of these is specific to orcas, and all of them require action on land."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "At a distance, three other large black-and-white cetaceans are regularly reported as orcas.",
+        "rows": [
+          { "name": "False killer whale", "sci": "Pseudorca crassidens", "key": "All dark, no white patch; rounded head; much smaller dorsal fin; tropical and temperate waters." },
+          { "name": "Long-finned pilot whale", "sci": "Globicephala melas", "key": "All black with a blunt melon; long pectoral fins; taller bushier blow; mass strandings common." },
+          { "name": "Dall's porpoise", "sci": "Phocoenoides dalli", "key": "Much smaller; white flank patch rather than an eye patch; rooster-tail splash when swimming fast." }
+        ]
+      },
+      "references": [
+        { "text": "Morin, P. A. et al. (2024). Revised taxonomy of eastern North Pacific killer whales. Royal Society Open Science 11: 231368.", "url": "https://doi.org/10.1098/rsos.231368" },
+        { "text": "Desforges, J.-P. et al. (2018). Predicting global killer whale population collapse from PCB pollution. Science 361: 1373–1376.", "url": "https://doi.org/10.1126/science.aat1953" },
+        { "text": "Ford, J. K. B. (2019). Killer Whale: Orcinus orca. Encyclopedia of Marine Mammals, 3rd ed.", "url": "" },
+        { "text": "Reeves, R., Pitman, R. L. & Ford, J. K. B. (2017). Orcinus orca. The IUCN Red List of Threatened Species.", "url": "https://www.iucnredlist.org/species/15421/50368125" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "related": ["snow-leopard", "african-bush-elephant"]
+    },
+    {
+      "slug": "polar-bear",
+      "name": "Polar bear",
+      "scientific": "Ursus maritimus",
+      "authority": "Phipps, 1774",
+      "order": "Carnivora",
+      "family": "Ursidae",
+      "genus": "Ursus",
+      "iucn": "VU",
+      "iucnLabel": "Vulnerable",
+      "iucnYear": 2015,
+      "hero": "hero-polar-bear.jpg",
+      "heroAlt": "A polar bear sitting on a gravel ridge against a pale Arctic sky",
+      "heroPos": "60% 50%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "The only bear that lives on the sea.",
+      "summary": "A seal hunter that depends on sea ice as a hunting platform, now losing that platform across most of its range.",
+      "diet": "Ringed seals are the main prey, with bearded seals taken where they are large enough. A bear may eat a fifth of its body weight in one sitting, then fast for days.",
+      "facts": [
+        { "label": "Body mass", "value": "about 370 kg", "src": 4 },
+        { "label": "Head-body length", "value": "about 2 m", "src": 4 },
+        { "label": "Litter size", "value": "1–2, usually 2", "src": 4 },
+        { "label": "Age at first birth", "value": "about 5 yrs", "src": 4 },
+        { "label": "Home range", "value": "up to 77,000 km²", "src": 4 },
+        { "label": "Lifespan", "value": "up to 38 yrs", "src": 4 },
+        { "label": "Population", "value": "22,000–31,000", "src": 0 }
+      ],
+      "range": {
+        "headline": "A ring around the Arctic Ocean",
+        "countries": ["Canada", "Greenland", "Norway", "Russia", "Svalbard", "United States"],
+        "note": "Nineteen recognised subpopulations across the circumpolar Arctic. The southern limit of the range tracks the winter maximum of the pack ice; the northern limit is open water. Only a few subpopulations have been counted well enough to establish a trend.",
+        "points": [
+          { "lat": 71.0, "lon": -156.0 },
+          { "lat": 68.0, "lon": -95.0 },
+          { "lat": 64.0, "lon": -65.0 },
+          { "lat": 70.0, "lon": -22.0 },
+          { "lat": 78.0, "lon": 16.0 },
+          { "lat": 74.0, "lon": 60.0 },
+          { "lat": 73.0, "lon": 110.0 },
+          { "lat": 70.0, "lon": -170.0 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "The polar bear is the only bear that lives on sea ice. Its range is a ring around the Arctic Ocean — Canada, Greenland, Norway, Russia, Alaska — and its movements follow the edge of the pack ice as it advances and retreats through the year. It is not a terrestrial animal that sometimes visits the coast. It is a marine mammal that cannot swim fast enough to catch its prey, and therefore needs a platform to hunt from.",
+            "Population estimates are uncertain by construction. The IUCN assessment of 2015 put the global total at 22,000 to 31,000 animals across the circumpolar Arctic, but only a few regional populations have been surveyed well enough to detect a trend. The species is listed as Vulnerable, on the basis of projected habitat loss rather than a measured decline.",
+            "That distinction matters. Most Red List listings describe what has already happened. This one describes what is expected to happen, which is why it remains contested even among the researchers who produced it."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy",
+          "paras": [
+            "Ursus maritimus diverged from brown bears recently by evolutionary standards. The two species can interbreed and produce fertile offspring, which is one reason some taxonomists have argued for treating the polar bear as a subspecies of the brown bear rather than a full species.",
+            "The argument has not carried, partly because the ecological and morphological differences are extreme for such a recent split: a polar bear is a specialised seal hunter with a elongated skull, a different dentition, and fur that is structurally unlike any other bear's. But the boundary is genuinely porous, and hybrids are increasingly recorded in the western Arctic as sea ice retreats and brown bears move north."
+          ]
+        },
+        {
+          "id": "populations",
+          "title": "Populations, not subspecies",
+          "paras": [
+            "The polar bear has no recognised subspecies. The regional populations that biologists describe are management units, not taxonomic ones — they are defined by where the ice moves and where the animals return to den, not by genetic difference.",
+            "That distinction matters for reading population figures. A 'decline in the Southern Beaufort Sea population' is a statement about one management unit, not about the species. The same species can be stable in one region and falling in another, because the ice behaves differently in each.",
+            "The species does hybridise with brown bears. Crosses have been recorded in captivity since the nineteenth century and in the wild since 2006, when a hunter in Canada shot an animal that turned out to be a first-generation cross. Since then a handful of hybrids have been confirmed in the western Arctic, where retreating sea ice brings the two species into contact.",
+            "The hybrids are fertile, which is unusual among closely related mammal species. It is also one reason some taxonomists have argued that the polar bear should be treated as a subspecies of the brown bear rather than a species in its own right."
+          ]
+        },
+        {
+          "id": "ice",
+          "title": "Reading the ice",
+          "paras": [
+            "A polar bear's year is organised around the ice edge. In spring, when the ice is firm and ringed seals are pupping, the bear hunts almost continuously and can put on a large amount of fat in a few weeks. That fat is the year's budget.",
+            "In summer, when the ice retreats, the options depend on where the bear lives. In the Canadian Arctic and Greenland some animals come ashore and fast for months. In the High Arctic, where multi-year ice persists through the summer, they stay on the ice and keep hunting.",
+            "That difference explains why the same species can be stable in one region and declining in another. A bear that can stay on the ice through summer has a food supply; a bear that cannot must live on stored fat until the ice returns. If the ice-free season lengthens, the fast lengthens with it — and at some point the budget does not balance.",
+            "The mechanism is not starvation in a single bad year. It is a slow erosion of body condition, particularly in females, which affects whether they can carry a pregnancy to term and whether the cubs survive their first year. Population decline in polar bears tends to appear first in the proportion of females that breed, not in the number of adults that die."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "The polar bear is built around insulation. The fur is transparent and hollow rather than white — it scatters light, which is why the animal reads as cream or yellow rather than snowy. Beneath it the skin is black, absorbing whatever warmth reaches it. A thick layer of fat sits under the skin, and the body has almost no external features that would lose heat: small ears, a short tail, a compact muzzle.",
+            "Adults average around 2 metres from nose to tail and 370 kilograms, with large males substantially heavier than females. The neck is long and the head small, an adaptation for reaching into seal breathing holes; the paws are broad and heavily furred, acting as paddles in water and snowshoes on ice.",
+            "The claws are black, short and strongly curved — built for gripping ice rather than for digging, unlike a brown bear's. The canine teeth are larger and the carnassials more shearing, a dentition closer to that of a dedicated predator than an omnivore's."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Behaviour",
+          "paras": [
+            "Polar bears are solitary and nomadic. They do not hold territories; they follow the ice. Home ranges are vast — satellite tracking has followed individuals across tens of thousands of square kilometres, and across open water where the ice has broken up.",
+            "They are patient ambush hunters rather than chasers. The main prey is the ringed seal, taken at breathing holes or when it hauls out on the ice. A bear may wait hours beside a single hole, motionless. Olfactory sensitivity is extreme — seals have been detected from more than a kilometre away, and possibly through deep snow.",
+            "Most hunting happens in spring, when the ice is still firm and seal pups are available. In summer, when the ice retreats, bears in some regions fast for months on land, living on stored fat. A bear that cannot build enough fat in spring will not survive the open-water season.",
+            "Seal pups are available for only a few weeks, which is why the species is tied so tightly to the seasonal rhythm of the ice. A late freeze or an early break-up can cost a whole year's recruitment."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction",
+          "paras": [
+            "Mating takes place in April and May, on the ice. Implantation is delayed until autumn, and cubs are born in November or December in a snow den dug into a drift, usually on land near the coast. The delay means the energetic cost of pregnancy is compressed into the months when the female is already fasting.",
+            "The litter is one to three, usually two. Cubs are born small, blind and nearly hairless — smaller relative to the mother than almost any other placental mammal. They stay in the den until March or April, then follow the mother onto the ice for two years or more.",
+            "Females breed every three years at most, which caps how quickly any population can recover. A female that loses a litter waits at least a year before trying again."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "The central threat is the loss of sea ice. Polar bears depend on it as a platform for hunting; without ice they cannot reach seals, and they cannot out-swim their prey. The Arctic has lost roughly half its summer sea-ice extent since 1979, and the decline is not linear — the last ice area is expected to persist longest off northern Greenland and the Canadian Arctic archipelago.",
+            "The 2015 IUCN assessment projected habitat loss across three generations and concluded that the species qualified as Vulnerable under criterion A3c. Some regional populations are already in decline: the Southern Beaufort Sea population fell sharply in the 2000s, while others in the Canadian Arctic appear stable or increasing.",
+            "Hunting is now regulated across the range and is not the primary threat, though subsistence harvest remains significant in Canada and Greenland. The larger problem is that the habitat itself is being removed, and no amount of protection on land substitutes for ice that no longer forms.",
+            "The main management instrument is the 1973 Agreement on the Conservation of Polar Bears, signed by Canada, Denmark, Norway, Russia and the United States. It banned hunting from aircraft and icebreakers, required each country to protect habitat, and coordinates research across the range. It is one of the few circumpolar treaties that has held for half a century — though it has no mechanism to address the loss of the ice itself."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Two other bears overlap with the polar bear in range or in search results.",
+        "rows": [
+          { "name": "Brown bear", "sci": "Ursus arctos", "key": "Smaller and brown; pronounced shoulder hump; claws for digging; terrestrial, does not hunt seals." },
+          { "name": "Giant panda", "sci": "Ailuropoda melanoleuca", "key": "Much smaller; black and white; eats bamboo; mountains of central China, no overlap in range." }
+        ]
+      },
+      "references": [
+        { "text": "Wiig, Ø. et al. (2015). Ursus maritimus. The IUCN Red List of Threatened Species 2015: e.T22823A14871490.", "url": "https://www.iucnredlist.org/species/22823/14871490" },
+        { "text": "Stirling, I. (2011). Polar Bears: A Complete Guide to Their Biology and Behavior. Johns Hopkins University Press.", "url": "" },
+        { "text": "Derocher, A. E., Lunn, N. J. & Stirling, I. (2004). Polar bears in a warming climate. Integrative and Comparative Biology 44: 163–176.", "url": "https://doi.org/10.1093/icb/44.2.163" },
+        { "text": "Rode, K. D. et al. (2014). Variation in the response of an Arctic top predator experiencing habitat loss. Ecological Applications 24: 332–346.", "url": "" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 2 m from nose to tail and 370 kg, with large males considerably heavier than females.",
+          "src": [1]
+        },
+        {
+          "id": "status",
+          "a": "Vulnerable — but the listing rests on projection, not measurement. The 2015 assessment modelled sea-ice loss over three generations and concluded the species qualified. Several subpopulations are stable; the Southern Beaufort Sea one has fallen sharply.",
+          "src": [0]
+        },
+        {
+          "q": "Do polar bears hibernate?",
+          "a": "Not in the way a brown bear does. Pregnant females den for the winter and give birth in the den, but other bears stay active through the dark months. Where the ice retreats in summer, they fast on land rather than sleep through it.",
+          "src": [1]
+        },
+        {
+          "q": "Are polar bears dangerous to humans?",
+          "a": "Yes. They are large, curious and treat anything unfamiliar as potential food. Attacks are rare relative to the number of people working in the Arctic, but they are the expected behaviour of a predator with no natural fear of humans.",
+          "src": [1]
+        },
+        {
+          "q": "How many polar bears are left?",
+          "a": "The 2015 assessment put the global total at 22,000 to 31,000. That figure has a wide margin and only a few regional populations are surveyed well enough to detect a trend.",
+          "src": [0]
+        }
+      ],
+      "related": ["snow-leopard", "giant-panda"]
+    },
+    {
+      "slug": "giant-panda",
+      "name": "Giant panda",
+      "scientific": "Ailuropoda melanoleuca",
+      "authority": "David, 1869",
+      "order": "Carnivora",
+      "family": "Ursidae",
+      "genus": "Ailuropoda",
+      "iucn": "VU",
+      "iucnLabel": "Vulnerable",
+      "iucnYear": 2016,
+      "hero": "hero-giant-panda.jpg",
+      "heroAlt": "Close portrait of a giant panda among bamboo, mouth open",
+      "heroPos": "55% 45%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "A bear that decided to eat grass.",
+      "summary": "A carnivore's gut running on bamboo, confined to six mountain ranges in central China — and the rare large mammal that has moved off the endangered list.",
+      "diet": "Bamboo, almost exclusively — 12 to 38 kg a day across a handful of species. Occasionally small mammals, carrion or cultivated plants.",
+      "facts": [
+        { "label": "Body mass", "value": "about 118 kg", "src": 4 },
+        { "label": "Head-body length", "value": "about 1.35 m", "src": 4 },
+        { "label": "Gestation", "value": "about 135 days", "src": 4 },
+        { "label": "Litter size", "value": "1–2", "src": 4 },
+        { "label": "Home range", "value": "about 3.5 km²", "src": 4 },
+        { "label": "Lifespan", "value": "up to 30 yrs", "src": 4 },
+        { "label": "Population", "value": "1,864 wild", "src": 3 }
+      ],
+      "range": {
+        "headline": "Six mountain ranges in central China",
+        "countries": ["Sichuan", "Shaanxi", "Gansu"],
+        "note": "Confined to the eastern edge of the Tibetan Plateau, between 1,200 and 3,400 metres. The range is split into dozens of isolated blocks separated by roads, farmland and rivers; the 2014 survey found evidence of movement between only a few of them.",
+        "points": [
+          { "lat": 31.0, "lon": 103.5 },
+          { "lat": 32.5, "lon": 104.5 },
+          { "lat": 33.3, "lon": 104.0 },
+          { "lat": 33.6, "lon": 107.5 },
+          { "lat": 30.5, "lon": 102.8 },
+          { "lat": 32.0, "lon": 105.8 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "The giant panda is a bear that eats bamboo. That single fact explains most of its anatomy, its range and its conservation status. It lives in six mountain ranges on the eastern edge of the Tibetan Plateau — in Sichuan, Shaanxi and Gansu — between 1,200 and 3,400 metres, in forests where bamboo grows thick enough to hide in.",
+            "The 2014 national survey counted 1,864 wild pandas. The IUCN assessment of 2016 put mature individuals at 500 to 1,000 and listed the species as Vulnerable — a downgrade from Endangered, and one of the few cases where a large mammal has moved in the right direction on the Red List.",
+            "The downgrade was contested. Several researchers argued that the population estimate rested on scat DNA sampling with wide confidence intervals, and that the underlying habitat was still shrinking. The IUCN has not revised the listing since.",
+            "The range is not one forest but dozens of blocks separated by valleys used for farming, roads and towns. Genetic studies have found measurable differentiation between some of these blocks, suggesting that movement between them has been limited for decades. Corridors are the central problem in panda conservation, more than poaching, which has been largely controlled since the 1990s. The creation of a single national park across the core range was an attempt to manage the problem as one landscape rather than dozens of separate reserves."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy",
+          "paras": [
+            "For most of the twentieth century the giant panda's position was disputed. It was placed with bears, with raccoons, and in a family of its own. Molecular work settled it: Ailuropoda melanoleuca is a bear, closest to the spectacled bear of South America, and its lineage is an old one.",
+            "The red panda, despite the shared name and the shared diet, is not closely related — it sits in its own family, Ailuridae, and its resemblance to the giant panda is a textbook case of convergent evolution."
+          ]
+        },
+        {
+          "id": "subspecies",
+          "title": "Two subspecies, one mountain range apart",
+          "paras": [
+            "Two living subspecies are recognised. Ailuropoda melanoleuca melanoleuca is the nominate form, described by David in 1869, and covers most of the range in Sichuan.",
+            "Ailuropoda melanoleuca qinlingensis was described in 2005 from the Qinling Mountains in Shaanxi, the northernmost part of the range. It is smaller, with a browner and less contrasty coat, and a rounder skull. Some researchers treat it as a full subspecies; others see it as a local variant of the nominate form.",
+            "The Qinling population is also genetically distinct. The mountains form a barrier that has kept it separate long enough to show up in the DNA, and the divergence is not trivial. That matters for conservation: a panda moved from Sichuan to Qinling would not be a straightforward substitute, and the two populations are managed separately.",
+            "A third subspecies, Ailuropoda melanoleuca baconi, is known only from fossils and has no bearing on the living animal."
+          ]
+        },
+        {
+          "id": "reserves",
+          "title": "Inside a reserve",
+          "paras": [
+            "The reserve system is the reason the panda is still here. China has established dozens of reserves across the range since the 1960s, and the 2014 survey found that a large share of wild pandas live inside them.",
+            "The reserves are not uniform. Some are strict protection zones with no human settlement; others are multiple-use areas where farming, collection of bamboo shoots and tourism continue. The difference matters, because pandas need bamboo at different elevations through the year, and a single small reserve may not contain enough of it.",
+            "The Giant Panda National Park, established in 2017 and consolidated over the following years, was an attempt to manage the core range as one unit rather than dozens of separate reserves. It is the largest such consolidation in China and one of the few attempts anywhere to plan conservation at the scale a wide-ranging mammal actually needs.",
+            "Whether it works will not be known for decades. Pandas breed slowly, bamboo flowers unpredictably, and the corridors between mountain blocks take time to restore. The park is a structural fix to a structural problem — necessary, but not sufficient on its own."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "Black ears, black eye patches, black legs and a black band across the shoulders, on a white body. The pattern is not camouflage in the usual sense. One hypothesis is that it breaks up the outline in the dappled light of a bamboo forest; another is that the patches signal individual identity, since the eye-patch shapes vary between animals.",
+            "The skull is deep and round, with enormous jaw muscles and flat molars adapted to crushing bamboo. The forepaw carries a sixth digit — an enlarged wrist bone, the radial sesamoid — that works as a thumb for gripping stems. It is not a true digit and does not articulate like one, but it is enough to hold a bamboo shoot while the teeth strip the leaves.",
+            "The tail is short and the ears rounded, both typical of bears. What is not typical is the degree of sexual dimorphism: males are noticeably heavier, with broader heads and stronger jaws — visible at a distance, which is unusual among ursids."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Behaviour and diet",
+          "paras": [
+            "Bamboo makes up almost the whole diet, and the panda is poorly equipped to digest it. The gut is that of a carnivore: short, simple, with no chamber for fermentation. Most of what passes through comes out the other end largely unchanged.",
+            "To compensate, a panda eats a large volume of bamboo every day and spends most of its waking hours feeding. Its metabolic rate is exceptionally low for its size — comparable to a sloth's — which is how it survives on such poor food. Pandas do not hibernate; they move downslope in winter to find green bamboo, and back up in summer.",
+            "A panda feeds sitting down, which frees both forepaws. It grips a cane with the false thumb, strips leaves with its incisors, and discards the woody part. The posture is unusual among bears and appears to be a behavioural adaptation to bamboo rather than an anatomical one — the same animal will stand to reach higher stems, and will use one paw to hold a stem steady while the other pulls.",
+            "Bamboo provides little energy and almost no fat, which is why a panda cannot afford to move much. It also flowers unpredictably, and mass flowering events have historically starved pandas across entire mountain ranges."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction",
+          "paras": [
+            "Females come into oestrus for two or three days a year, in spring. Gestation is about 135 days, with variation caused by delayed implantation. Cubs are born tiny — a fraction of the mother's weight, the smallest ratio of any placental mammal apart from some bats.",
+            "A single cub is usual; twins occur but the mother typically raises only one, abandoning the weaker. The cub is blind for six weeks and does not walk until three months. It stays with the mother for 18 months to two years, and reaches sexual maturity at five or six.",
+            "Newborn cubs are altricial to an extreme: pink, sparsely furred, and unable to regulate their own temperature. The mother cradles one cub almost continuously for the first month, which is why twins are usually abandoned."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "The panda's recovery is real but narrow. Habitat protection began in the 1960s with the first nature reserves; commercial logging was banned across much of the range after the 1998 floods. The 2014 survey found 1,864 wild animals, up from far fewer in the 1980s.",
+            "The 2008 Wenchuan earthquake damaged a large area of panda habitat, and infrastructure — roads, hydropower, tourism — continues to fragment the remaining forest. The IUCN downgrade to Vulnerable in 2016 was contested for exactly this reason: the population had risen, but the habitat had not recovered.",
+            "Climate change is the longer-term problem. Bamboo is sensitive to temperature, and models project that suitable habitat will shift upslope and out of existing reserves within this century. A panda that cannot move between mountain blocks cannot follow its food.",
+            "Captive breeding was long seen as the panda's best hope, and it went badly for decades: cubs died young and reproduction was rare. Techniques improved after the 1990s — twin-swapping, incubation, hand-rearing — and the captive population now runs to several hundred. Reintroduction is harder. Of the animals released into the wild, several have died and the programme remains small."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Two other animals are routinely confused with the giant panda.",
+        "rows": [
+          { "name": "Red panda", "sci": "Ailurus fulgens", "key": "Much smaller; reddish-brown with a ringed tail; not a bear; also eats bamboo, in the same forests." },
+          { "name": "Asiatic black bear", "sci": "Ursus thibetanus", "key": "All black with a white chest crescent; omnivorous; much wider range across Asia, including panda habitat." }
+        ]
+      },
+      "references": [
+        { "text": "Swaisgood, R., Wang, D. & Wei, F. (2016). Ailuropoda melanoleuca. The IUCN Red List of Threatened Species 2016: e.T712A121745669.", "url": "https://www.iucnredlist.org/species/712/121745669" },
+        { "text": "Hu, Y. et al. (2017). Comparative genomics reveals convergent evolution between the bamboo-eating giant and red pandas. PNAS 114: 1081–1086.", "url": "https://doi.org/10.1073/pnas.1613870114" },
+        { "text": "Wei, F., Swaisgood, R., Hu, Y. et al. (2015). Progress in the ecology and conservation of giant pandas. Conservation Biology 29: 1497–1507.", "url": "" },
+        { "text": "State Forestry Administration (2015). Results of the Fourth National Giant Panda Survey. Beijing.", "url": "" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 1.35 m from nose to tail and 118 kg.",
+          "src": [1]
+        },
+        {
+          "id": "status",
+          "a": "Vulnerable, down from Endangered in 2016. The wild population was counted at 1,864 in 2014, up from far fewer in the 1980s. Some researchers disputed the downgrade because the habitat is still fragmenting.",
+          "src": [0]
+        },
+        {
+          "q": "Why is the giant panda black and white?",
+          "a": "No one knows for certain. The leading hypotheses are that the pattern breaks up the outline in dappled bamboo forest, and that the eye patches and ears signal individual identity. The two are not mutually exclusive.",
+          "src": [1]
+        },
+        {
+          "q": "How many giant pandas are left?",
+          "a": "1,864 in the wild, according to the 2014 national survey. The IUCN put mature individuals at 500 to 1,000, a narrower figure because not all of the 1,864 are breeding adults.",
+          "src": [3]
+        }
+      ],
+      "related": ["polar-bear", "snow-leopard"]
+    },
+    {
+      "slug": "tiger",
+      "name": "Tiger",
+      "scientific": "Panthera tigris",
+      "authority": "Linnaeus, 1758",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Panthera",
+      "iucn": "EN",
+      "iucnLabel": "Endangered",
+      "iucnYear": 2021,
+      "hero": "hero-tiger.jpg",
+      "heroAlt": "Two tigers on a grassy slope, one standing and one lying down",
+      "heroPos": "55% 50%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "The largest cat, reduced to a fraction of its range.",
+      "summary": "The biggest of the big cats, now confined to isolated populations across Asia — and dependent on intensive protection to survive outside reserves.",
+      "diet": "Deer and wild boar above all, with gaur, buffalo and smaller prey where they are available. A large kill may last several days.",
+      "facts": [
+        { "label": "Body mass", "value": "about 162 kg", "src": 4 },
+        { "label": "Head-body length", "value": "about 1.8 m", "src": 4 },
+        { "label": "Gestation", "value": "about 105 days", "src": 4 },
+        { "label": "Litter size", "value": "2–3", "src": 4 },
+        { "label": "Age at first birth", "value": "about 3.3 yrs", "src": 4 },
+        { "label": "Home range", "value": "about 65 km²", "src": 4 },
+        { "label": "Lifespan", "value": "up to 26 yrs", "src": 4 },
+        { "label": "Population", "value": "2,608–3,905", "src": 0 }
+      ],
+      "range": {
+        "headline": "Ten countries, in fragments",
+        "countries": ["India", "Russia", "Indonesia", "Malaysia", "Nepal", "Thailand", "Bangladesh", "Bhutan", "China", "Myanmar"],
+        "note": "The range once ran from Turkey to the Sea of Okhotsk and south through Java and Bali. What remains is a set of isolated populations in India, Sumatra, the Russian Far East and a handful of sites in Southeast Asia. India holds the largest number; Sumatra holds the last of the Sunda tigers.",
+        "points": [
+          { "lat": 21.0, "lon": 79.0 },
+          { "lat": 26.0, "lon": 87.0 },
+          { "lat": 45.0, "lon": 135.0 },
+          { "lat": 0.5, "lon": 101.5 },
+          { "lat": 15.0, "lon": 101.0 },
+          { "lat": 27.5, "lon": 90.5 },
+          { "lat": 23.0, "lon": 90.0 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "The tiger is the largest living cat. A male can weigh well over 200 kilograms; females are smaller but still substantial. It is a solitary ambush hunter of large ungulates, and it needs more space than almost any other terrestrial carnivore — which is why it has fared so badly wherever people have settled.",
+            "The IUCN assessment of 2021 put the number of mature individuals at 2,608 to 3,905. The species is listed as Endangered, and the trend is still downward. That figure is small enough to be counted, which is itself a measure of how far the range has contracted.",
+            "The historical range ran from eastern Turkey through Central Asia to the Sea of Okhotsk, and south through Java and Bali. Three subspecies are now extinct — the Bali, Javan and Caspian tigers — and the South China tiger has not been recorded in the wild for decades.",
+            "What survives is a set of populations that are ecologically different from one another. A tiger in the Sundarbans swims between mangrove islands and takes fish and crocodiles as well as deer. A tiger in the Russian Far East lives in deep snow, hunts elk and wild boar, and ranges over ground that freezes for months. Treating them as one animal is administratively convenient and biologically misleading."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy",
+          "paras": [
+            "Linnaeus named the tiger in 1758. For most of the twentieth century taxonomists recognised eight or nine subspecies, largely on geography and coat. A genetic revision in 2015 collapsed these to two: mainland Asia and the Sunda islands, with the Sumatran tiger as the surviving Sunda form.",
+            "The revision is not universally accepted. Some researchers argue that the genetic evidence supports fewer subspecies than were described but not necessarily only two, and that the mainland populations retain meaningful differences in size and ecology. What is not in dispute is that the Bali, Javan and Caspian tigers are gone, and that the South China tiger survives only in captivity."
+          ]
+        },
+        {
+          "id": "subspecies",
+          "title": "The two surviving subspecies",
+          "paras": [
+            "The Mammal Diversity Database recognises two living subspecies. The first is Panthera tigris tigris, described by Linnaeus in 1758 and now covering every mainland population — Bengal, Amur, Indochinese, Malayan and the remnant in southwest China. The second is Panthera tigris sondaica, described by Temminck in 1844, which survives only on Sumatra.",
+            "The mainland group is the more variable of the two. An Amur tiger from the Russian Far East is larger and paler than a Bengal tiger from India, with a thicker coat and a thicker layer of fat; a Sumatran tiger is the smallest of all, with the darkest coat and the narrowest stripes. Under the older taxonomy these were separate subspecies. Under the current one they are populations of a single subspecies, and the differences between them are treated as clinal rather than diagnostic.",
+            "The Sunda group once included three forms. The Bali tiger, described in 1912, was small and disappeared in the 1940s. The Javan tiger, described in 1844, held on into the 1970s and is now considered extinct. Only the Sumatran population remains, and it is the last of its lineage.",
+            "Two further subspecies are known only from fossils — Panthera tigris acutidens from Pleistocene China and Panthera tigris groeneveldtii from Java. They are recorded in the taxonomic literature but have no bearing on the living animal."
+          ]
+        },
+        {
+          "id": "naming",
+          "title": "Naming history",
+          "paras": [
+            "Linnaeus placed the tiger in Felis in 1758, in the same genus as the domestic cat. Over the following century it was moved repeatedly — into Tigris, into Leo, and back — before settling in Panthera, the genus that now holds the tiger, lion, leopard, jaguar and snow leopard.",
+            "The synonym list is long. The Mammal Diversity Database records more than fifty names applied to tiger populations since 1758, most of them proposed for regional forms that later turned out to intergrade. Felis tigris altaica, Panthera tigris corbetti, Panthera tigris jacksoni and Panthera tigris sumatrae are all now treated as synonyms of one or other of the two living subspecies.",
+            "The name changes matter for more than bookkeeping. Conservation law, captive breeding programmes and reintroduction plans are all written against subspecies names, and when the taxonomy shifts, the paperwork has to shift with it. A zoo holding 'Panthera tigris sumatrae' is now holding Panthera tigris sondaica, and the breeding programme that was organised around the older name has had to be reorganised around the new one."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "The tiger is built for bringing down prey larger than itself. The body is long and low, the shoulders massive, the forelimbs short and thick. A hunting tiger kills by seizing the throat or the back of the neck, and it must be able to hold an animal that outweighs it.",
+            "The coat is orange with black stripes, and no two tigers share the same pattern. The stripes continue onto the skin, so a shaved tiger is still striped. The white patches behind the ears are thought to function as eyespots, visible to a following cub in tall grass.",
+            "The skull is large and robust, with a sagittal crest for the jaw muscles and canines that are long and slightly curved. Melanistic and white tigers occur, but they are rare in the wild and the white form is almost entirely a product of captive breeding. A tiger's stripes are as individual as a fingerprint, and researchers use camera-trap photographs to identify animals by their flank patterns alone."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Behaviour",
+          "paras": [
+            "Tigers are solitary and territorial. Home ranges vary enormously with prey density — a tigress in the Terai may hold a few dozen square kilometres, while a male in the Russian Far East may cover a thousand or more. Males defend territories that overlap the ranges of several females.",
+            "They hunt mostly at night, by stalking close and then rushing. A tiger can cover ten metres in a single bound but cannot sustain a chase; most hunts fail, and a successful kill of a large ungulate may feed the animal for a week. Tigers drag kills to cover and return to them.",
+            "The tiger is one of the few cats that regularly kills people. The reasons are contested and probably vary — injury, age, the loss of natural prey, or simply opportunity where humans and tigers share dense cover. Man-eating is rare relative to the number of tigers, but it shapes local attitudes and, in turn, conservation politics."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction",
+          "paras": [
+            "Females come into oestrus several times a year and advertise with frequent calling. Gestation runs about 105 days. Litters of two or three are born in dense cover, blind and helpless, and the mother moves them between sites repeatedly in the first weeks.",
+            "Cubs begin to eat meat at around two months and are independent at around eighteen months, though they may stay with the mother longer. Females establish territories near their mother's; young males disperse much further, and it is dispersing males that most often come into conflict with people.",
+            "Females can breed from about three years of age and produce a litter roughly every two years. The species' capacity to recover is therefore moderate — much faster than an elephant, far slower than a rodent."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "The tiger's decline has been driven by habitat loss, prey depletion and direct poaching for skins and bones. The trade in tiger parts is illegal everywhere but persists, supplied by organised networks and by farms in Southeast Asia that launder wild animals through captive stock.",
+            "Protection works where it is enforced. India's tiger reserves, with dedicated protection staff and relocation of villages from core areas, have held and in places increased numbers. The Russian Far East brought the Amur tiger back from a few dozen animals through anti-poaching patrols and prey recovery. Nepal's numbers rose sharply before a recent setback.",
+            "In 2010 the range states set a target of doubling wild tigers by 2022. The goal was not met globally, though several countries came close or exceeded it. The lesson is narrower than the slogan: tigers persist where there is prey, patrol, and political will, and they vanish where any of the three is missing.",
+            "The geography of the problem has shifted. South and Southeast Asia now hold most of the remaining animals, and India alone accounts for a large share. Outside reserves, tigers survive in production forest and on the edges of farmland, where they take livestock and occasionally people. Compensation schemes and rapid-response teams have reduced retaliation in some landscapes, but the underlying conflict — large carnivore, dense human population, shared space — has no technical fix."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Three other big cats are regularly confused with the tiger in photographs or in range maps.",
+        "rows": [
+          { "name": "Lion", "sci": "Panthera leo", "key": "Plain tawny coat without stripes; males maned; social, lives in prides; Africa and a single population in India." },
+          { "name": "Leopard", "sci": "Panthera pardus", "key": "Much smaller; rosettes rather than stripes; climbs and caches kills in trees; far wider range across Africa and Asia." },
+          { "name": "Snow leopard", "sci": "Panthera uncia", "key": "Smoke-grey with rosettes; much longer tail; high mountains of Central Asia, no overlap in habitat." }
+        ]
+      },
+      "references": [
+        { "text": "Goodrich, J. et al. (2022). Panthera tigris. The IUCN Red List of Threatened Species 2022: e.T15955A214862019.", "url": "https://www.iucnredlist.org/species/15955/214862019" },
+        { "text": "Kitchener, A. C. et al. (2017). A revised taxonomy of the Felidae. Cat News, Special Issue 11: 1–80. IUCN/SSC Cat Specialist Group.", "url": "" },
+        { "text": "Wilting, A. et al. (2015). Planning tiger recovery: understanding intraspecific variation for effective conservation. Science Advances 1: e1400175.", "url": "https://doi.org/10.1126/sciadv.1400175" },
+        { "text": "Walston, J. et al. (2010). Bringing the tiger back from the brink — the six percent solution. PLoS Biology 8: e1000485.", "url": "https://doi.org/10.1371/journal.pbio.1000485" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 162 kg and 1.8 m from nose to tail, with large males considerably heavier. The tiger is the largest living cat, though the Amur population runs larger than the Sumatran one.",
+          "src": [4]
+        },
+        {
+          "id": "status",
+          "a": "Endangered. The 2021 assessment put mature individuals at 2,608 to 3,905, and the trend is still downward — though a few national populations have risen under protection.",
+          "src": [0]
+        },
+        {
+          "q": "How many subspecies of tiger are there?",
+          "a": "Two living subspecies: the mainland tiger, which covers every population from India to the Russian Far East, and the Sunda tiger, which survives only on Sumatra. The Bali, Javan and Caspian tigers are extinct, and the South China tiger persists only in captivity.",
+          "src": [1]
+        },
+        {
+          "q": "Why are tigers endangered?",
+          "a": "Three pressures, in order of importance: loss of habitat and prey, direct poaching for skins and bones, and the fragmentation of what remains into populations too small to be secure. Protection works where it is enforced — India and the Russian Far East both reversed declines — but most tiger range sits outside effective protection.",
+          "src": [0]
+        },
+        {
+          "q": "How long do tigers live?",
+          "a": "Up to about 26 years in the wild. Females can breed from around three years of age and produce a litter roughly every two years, which is fast for a large carnivore but far too slow to offset the current rate of loss.",
+          "src": [4]
+        }
+      ],
+      "related": ["snow-leopard", "chimpanzee"]
+    },
+    {
+      "slug": "chimpanzee",
+      "name": "Chimpanzee",
+      "scientific": "Pan troglodytes",
+      "authority": "Blumenbach, 1775",
+      "order": "Primates",
+      "family": "Hominidae",
+      "genus": "Pan",
+      "iucn": "EN",
+      "iucnLabel": "Endangered",
+      "iucnYear": 2016,
+      "hero": "hero-chimpanzee.jpg",
+      "heroAlt": "Three chimpanzees sitting together against a rock face, including a young one",
+      "heroPos": "50% 40%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-02",
+      "tagline": "The animal that uses tools, wages war, and shares our blood.",
+      "summary": "Our closest living relative, confined to the forests and savannas of equatorial Africa, declining across most of its range.",
+      "diet": "Fruit above all, supplemented by leaves, seeds, insects and — in some populations — meat from monkeys and small antelopes.",
+      "facts": [
+        { "label": "Body mass", "value": "about 45 kg", "src": 4 },
+        { "label": "Head-body length", "value": "about 0.8 m", "src": 4 },
+        { "label": "Gestation", "value": "about 231 days", "src": 4 },
+        { "label": "Litter size", "value": "1", "src": 4 },
+        { "label": "Age at first birth", "value": "about 14 yrs", "src": 4 },
+        { "label": "Home range", "value": "about 11 km²", "src": 4 },
+        { "label": "Lifespan", "value": "up to 60 yrs", "src": 4 }
+      ],
+      "range": {
+        "headline": "Twenty-one countries in equatorial Africa",
+        "countries": ["Cameroon", "Congo", "DR Congo", "Gabon", "Uganda", "Tanzania", "Côte d'Ivoire", "Ghana", "Guinea", "Liberia", "Nigeria", "Senegal", "Sierra Leone", "Angola", "Burundi", "Central African Republic", "Equatorial Guinea", "Guinea-Bissau", "Mali", "Rwanda", "South Sudan"],
+        "note": "From Senegal east to Uganda and south to Angola, in forest, woodland and forest-savanna mosaic. The range is not continuous: populations are separated by farmland, roads and rivers, and the western subspecies is the most isolated. Three countries — Benin, Burkina Faso and Togo — list the species as possibly extinct.",
+        "points": [
+          { "lat": 4.0, "lon": 12.0 },
+          { "lat": -1.0, "lon": 15.0 },
+          { "lat": 1.5, "lon": 28.0 },
+          { "lat": -3.0, "lon": 29.5 },
+          { "lat": 7.5, "lon": -6.0 },
+          { "lat": 6.5, "lon": -1.5 },
+          { "lat": 9.0, "lon": 8.0 },
+          { "lat": 3.0, "lon": 18.0 }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "paras": [
+            "The chimpanzee is our closest living relative, sharing a common ancestor with humans roughly six to seven million years ago. It lives in the forests, woodlands and forest-savanna mosaics of equatorial Africa, from Senegal in the west to Uganda and Tanzania in the east.",
+            "The IUCN assessment of 2016 lists the species as Endangered under criteria A4bcde — a decline projected or inferred from habitat loss and hunting across three generations. The assessment does not give a global population figure, because no reliable count exists; estimates have ranged widely for decades.",
+            "The range is not one population but many, separated by farmland, roads and rivers. Three countries in West Africa list the species as possibly extinct, and the western subspecies is the most isolated of the four recognised."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Taxonomy",
+          "paras": [
+            "Blumenbach described the chimpanzee in 1775. Four subspecies are usually recognised: the western, central, eastern and Nigeria-Cameroon chimpanzees, separated by geography and, to a degree, by genetics and behaviour.",
+            "The chimpanzee's closest relative is not the gorilla but the bonobo, Pan paniscus, which lives only south of the Congo River. The two diverged less than two million years ago, and the river is thought to have been the barrier that separated them.",
+            "Humans share more than ninety-eight per cent of their DNA with both species. The figure is often quoted as if it settled a question; what it actually shows is how recently the lineages separated, not how similar the animals are in the ways that matter to conservation."
+          ]
+        },
+        {
+          "id": "subspecies",
+          "title": "Four subspecies",
+          "paras": [
+            "The Mammal Diversity Database recognises four subspecies, separated by geography and by the Congo River system.",
+            "Pan troglodytes verus, the western chimpanzee, is found from Senegal east to Ghana. It is the most threatened of the four and the most genetically distinct, and its decline has been steep.",
+            "Pan troglodytes ellioti, the Nigeria-Cameroon chimpanzee, occupies a narrow band between the western and central forms and has the smallest population of the four.",
+            "Pan troglodytes troglodytes, the central chimpanzee, lives in the Congo Basin and is the most numerous. Pan troglodytes schweinfurthii, the eastern chimpanzee, ranges from Uganda and Tanzania westward into the eastern Congo, and includes the populations at Gombe and Mahale that have been studied for sixty years.",
+            "The subspecies boundaries are not sharp. Where the ranges meet, animals intergrade, and the genetic evidence for treating them as separate subspecies is stronger in some cases than others. The western form is the clearest case; the boundary between the central and eastern forms is less well defined."
+          ]
+        },
+        {
+          "id": "culture",
+          "title": "Culture",
+          "paras": [
+            "The differences between chimpanzee communities are not genetic. They are learned.",
+            "At Taï in Côte d'Ivoire, chimpanzees crack nuts with stone hammers and anvils. At Gombe in Tanzania, they fish for termites with grass stems but do not crack nuts. At Bossou in Guinea, they use stone tools to crack oil palm nuts — a different technique again, on a different species of nut.",
+            "The pattern is not explained by ecology alone. Communities living in similar forest use different tools, and the techniques spread along lines of descent and association rather than by diffusion from neighbour to neighbour. Young chimpanzees learn by watching their mothers, and a technique can persist in one community for generations while the community across the river never acquires it.",
+            "Researchers describe this as culture, in the same sense that human communities have culture. It has a conservation consequence that is easy to miss: lose a community, and you lose a set of techniques that took generations to accumulate. The behaviour is not stored anywhere else."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Identification",
+          "paras": [
+            "A chimpanzee stands about 0.8 metres from head to body, weighs around 45 kilograms, and reaches perhaps 1.2 metres when upright — though it usually walks on all fours, on the knuckles of its hands. The arms are longer than the legs, the shoulders powerful, and the body covered in coarse black hair that greys with age.",
+            "The face is bare, from pale to dark, and changes with age and subspecies. The ears are large and rounded, the muzzle projecting. Males are larger than females and carry a scrotum that is unusually prominent for a primate.",
+            "The feet are hand-like and grasp branches. This is the anatomical difference that matters most in the field: a chimpanzee can hang, climb and manipulate with all four limbs, and its gait on the ground is a knuckle-walk that leaves distinctive prints."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Behaviour and society",
+          "paras": [
+            "Chimpanzees live in communities of a few dozen animals, with a fluid social structure: individuals move between subgroups through the day, and the community as a whole defends a territory. Males are philopatric — they stay where they were born — while females typically transfer to another community at adolescence.",
+            "Tool use is widespread and varies by population. Chimpanzees fish for termites with grass stems, crack nuts with stone hammers, dip for ants with twigs, and use leaves as sponges for water. The specific techniques differ between communities and are learned, which is why researchers describe them as culture rather than instinct.",
+            "Inter-community relations can be violent. Groups of males patrol the boundary of their territory and, when they encounter neighbours, may attack. Long-term studies at Gombe and Mahale documented the systematic killing of neighbouring communities — behaviour that was controversial when first reported and is now well established.",
+            "Coalitions matter. Males form alliances, often between brothers, and compete for rank within the community. Rank translates into access to females and, over a lifetime, into more offspring. The politics of a chimpanzee community are legible in a way that most animal societies are not: individuals form and break alliances, keep track of who supported whom, and retaliate against defectors."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproduction",
+          "paras": [
+            "Females reach sexual maturity at around 14 years and give birth for the first time several years later. Gestation runs about 231 days. A single infant is usual, and the inter-birth interval is long — four to six years — because the mother carries, feeds and protects the infant for most of that time.",
+            "Infants are dependent for years. They ride on the mother's back, learn which plants to eat and which to avoid, and acquire the tool techniques of their community. Males remain in their natal group; females leave at adolescence, which means a female's skills are partly learned in one community and applied in another.",
+            "Females can live into their fifties and sixties. Wild longevity reaches about 60 years, and females typically produce only a handful of offspring in a lifetime — a reproductive rate that cannot keep pace with adult mortality from hunting."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "Conservation",
+          "paras": [
+            "The two dominant threats are habitat loss and the bushmeat trade. Logging opens forest to hunters, and roads built for timber and minerals carry the meat out. Chimpanzees are large, slow-breeding and sought after where the trade is active; a single killed adult is worth more than a day's farming.",
+            "Disease is the third pressure, and it runs both ways. Ebola has killed chimpanzees in large numbers in Central Africa, and respiratory viruses introduced by humans — researchers, tourists, villagers — can sweep through habituated communities.",
+            "Conservation has concentrated on protected areas and on the long-term research sites that double as de facto reserves. Tourism and research bring money and surveillance, but they also bring people close to animals that share our pathogens. The trade-off is real and has not been resolved.",
+            "The scale of the problem is hard to convey. A chimpanzee community needs a territory measured in square kilometres, and it needs the forest within that territory to keep producing fruit year round. Protecting a patch of forest is not enough if the patch is too small to feed a community, or if the corridors between patches are cut. Most remaining chimpanzee range is outside formal protection, in logged forest and farmland mosaic where the species persists at low density.",
+            "Long-term field sites have shaped almost everything known about the species. The studies at Gombe and Mahale, running since the 1960s, produced the first accounts of tool use, hunting, inter-community violence and the transmission of behaviour between generations. They are also among the few places where individual animals have been followed for decades — which is the only way to measure a species that lives sixty years and breeds once every five."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Two other great apes overlap with the chimpanzee in range or in search results.",
+        "rows": [
+          { "name": "Bonobo", "sci": "Pan paniscus", "key": "Slimmer, with a black face and parted hair; lives only south of the Congo River; female-dominated society." },
+          { "name": "Western gorilla", "sci": "Gorilla gorilla", "key": "Much larger and heavier; broad chest, sagittal crest, silverback males; knuckle-walks but does not use tools." }
+        ]
+      },
+      "references": [
+        { "text": "Humle, T., Maisels, F., Oates, J. F., Plumptre, A. & Williamson, E. A. (2016). Pan troglodytes. The IUCN Red List of Threatened Species 2016: e.T15933A129038584.", "url": "https://www.iucnredlist.org/species/15933/129038584" },
+        { "text": "Goodall, J. (1986). The Chimpanzees of Gombe: Patterns of Behavior. Harvard University Press.", "url": "" },
+        { "text": "Whiten, A. et al. (1999). Cultures in chimpanzees. Nature 399: 682–685.", "url": "https://doi.org/10.1038/21415" },
+        { "text": "Mitani, J. C., Watts, D. P. & Amsler, S. J. (2010). Lethal intergroup aggression leads to territorial expansion in wild chimpanzees. Current Biology 20: 1206–1209.", "url": "https://doi.org/10.1016/j.cub.2010.04.021" },
+        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+      ],
+      "faq": [
+        {
+          "id": "size",
+          "a": "Adults average about 45 kg and 0.8 m from head to body, standing perhaps 1.2 m when upright. Males are larger than females, and the arms are longer than the legs.",
+          "src": [4]
+        },
+        {
+          "id": "status",
+          "a": "Endangered, assessed in 2016 on a projected decline across three generations. No reliable global population figure exists — the range is fragmented and counts are local.",
+          "src": [0]
+        },
+        {
+          "q": "How closely related are chimpanzees to humans?",
+          "a": "The two lineages separated roughly six to seven million years ago, and humans share more than ninety-eight per cent of their DNA with both chimpanzees and bonobos. The chimpanzee's closest relative is the bonobo, not the gorilla.",
+          "src": [1]
+        },
+        {
+          "q": "Do chimpanzees use tools?",
+          "a": "Yes, and the tools differ by community. Some fish for termites with grass stems, some crack nuts with stone hammers, some use leaves as sponges. The techniques are learned from the mother, which is why they differ between communities rather than being uniform across the species.",
+          "src": [2]
+        }
+      ],
+      "related": ["giant-panda", "tiger"]
+    }
+  ]
+}

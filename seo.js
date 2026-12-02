@@ -1,0 +1,179 @@
+const path = require('path');
+
+const LIMITS = {
+  titleMin: 15,
+  titleMax: 65,
+  descMin: 70,
+  descMax: 165,
+  similarMax: 0.55,
+  keywordMax: 0.035
+};
+
+function one(html, re) {
+  const m = html.match(re);
+  return m ? m[1] : null;
+}
+
+function textOf(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function wordsOf(text) {
+  return text.toLowerCase().split(/[^a-z0-9']+/).filter((w) => w.length > 3);
+}
+
+function unescapeHtml(s) {
+  return String(s)
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+function checkSeo(pages, opts) {
+  const site = (opts && opts.site) || '';
+  const sitemapUrls = (opts && opts.sitemapUrls) || [];
+  const assetFiles = (opts && opts.assetFiles) || [];
+  const errors = [];
+  const warnings = [];
+  const err = (where, msg) => errors.push({ where, msg });
+  const warn = (where, msg) => warnings.push({ where, msg });
+
+  const files = new Set(pages.map((p) => p.file));
+  const known = new Set([...files, ...assetFiles]);
+  const titles = new Map();
+  const descs = new Map();
+  const indexable = [];
+
+  pages.forEach((p) => {
+    const at = p.file;
+    const html = p.html;
+
+    const title = one(html, /<title>([^<]*)<\/title>/);
+    const desc = one(html, /<meta name="description" content="([^"]*)"/);
+    const robots = one(html, /<meta name="robots" content="([^"]*)"/);
+    const noindex = !!(robots && /noindex/i.test(robots));
+    const canon = one(html, /<link rel="canonical" href="([^"]*)"/);
+
+    if (!title) err(at, '缺少 <title>');
+    else {
+      const len = unescapeHtml(title).length;
+      if (len < LIMITS.titleMin) warn(at, `title 过短（${len} 字符），建议 ≥${LIMITS.titleMin}`);
+      else if (len > LIMITS.titleMax) warn(at, `title 过长（${len} 字符），搜索结果会被截断`);
+    }
+
+    if (title && !noindex) {
+      if (titles.has(title)) err(at, `title 与 ${titles.get(title)} 重复`);
+      else titles.set(title, at);
+    }
+
+    if (!desc) err(at, '缺少 meta description');
+    else if (!noindex) {
+      const dlen = unescapeHtml(desc).length;
+      if (dlen < LIMITS.descMin) warn(at, `description 过短（${dlen} 字符），建议 ${LIMITS.descMin}–${LIMITS.descMax}`);
+      else if (dlen > LIMITS.descMax) warn(at, `description 过长（${dlen} 字符），会被截断`);
+      if (descs.has(desc)) err(at, `description 与 ${descs.get(desc)} 重复`);
+      else descs.set(desc, at);
+    }
+
+    const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+    if (h1Count !== 1) err(at, `H1 数量为 ${h1Count}，必须恰好 1 个`);
+
+    if (!noindex) {
+      if (!canon) err(at, '缺少 canonical');
+      else if (!/^https:\/\/[^\s]+$/.test(canon)) err(at, `canonical 必须是绝对 https URL：${canon}`);
+      else if (canon !== site + '/' && canon.endsWith('/')) err(at, `canonical 结尾不应带斜杠：${canon}`);
+    }
+
+    if (!/<html lang="[a-z]{2}(-[A-Za-z]+)?"/.test(html)) err(at, 'html 标签缺少合法的 lang 属性');
+    if (!/<meta name="viewport"/.test(html)) err(at, '缺少 viewport meta');
+
+    const ogImage = one(html, /property="og:image" content="([^"]*)"/);
+    if (!ogImage) err(at, '缺少 og:image');
+    else if (!/^https:\/\//.test(ogImage)) err(at, `og:image 必须是绝对 URL：${ogImage}`);
+
+    const ld = one(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (ld) {
+      try {
+        JSON.parse(ld);
+      } catch (e) {
+        err(at, `JSON-LD 无法解析：${e.message}`);
+      }
+    }
+
+    const imgs = html.match(/<img\b[^>]*>/g) || [];
+    imgs.forEach((tag, i) => {
+      if (!/\balt=/.test(tag)) err(at, `第 ${i + 1} 个 img 缺少 alt 属性（装饰图也应写 alt=""）`);
+      if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) err(at, `第 ${i + 1} 个 img 缺少 width/height，会造成布局偏移`);
+    });
+
+    const hrefs = Array.from(html.matchAll(/(?:href|src)="([^"]+)"/g)).map((m) => m[1]);
+    const external = /^(https?:|mailto:|tel:|data:|#|\/\/)/;
+    const dir = path.posix.dirname(at);
+    const pageLinks = [];
+
+    hrefs.forEach((h) => {
+      if (external.test(h)) return;
+      const clean = h.split('#')[0].split('?')[0];
+      if (!clean) return;
+      const target = path.posix.normalize(path.posix.join(dir, clean));
+
+      if (/\.(css|js|svg|jpe?g|png|webp|xml|txt|ico|woff2?)$/i.test(clean)) {
+        if (!known.has(target)) err(at, `引用的资源不存在：${h}`);
+        return;
+      }
+      if (!/\.html$/i.test(clean)) return;
+
+      pageLinks.push(h);
+      if (!files.has(target)) err(at, `站内链接指向不存在的页面：${h}`);
+    });
+
+    if (pageLinks.length < 3) warn(at, `站内页面链接仅 ${pageLinks.length} 个，不利于爬虫发现页面`);
+
+    if (!noindex) indexable.push({ file: at, html, title });
+  });
+
+  const sitemapSet = new Set(sitemapUrls);
+  indexable.forEach((p) => {
+    const expected = site + '/' + (p.file === 'index.html' ? '' : p.file);
+    if (!sitemapSet.has(expected)) err(p.file, `可索引页面未出现在 sitemap 中：${expected}`);
+  });
+  sitemapUrls.forEach((u) => {
+    const rel = u.replace(site + '/', '');
+    const file = rel === '' ? 'index.html' : rel;
+    if (!files.has(file)) err('sitemap.xml', `sitemap 中的 URL 没有对应文件：${u}`);
+  });
+
+  for (let i = 0; i < indexable.length; i++) {
+    for (let j = i + 1; j < indexable.length; j++) {
+      const a = wordsOf(textOf(indexable[i].html));
+      const b = wordsOf(textOf(indexable[j].html));
+      if (!a.length || !b.length) continue;
+      const setA = new Set(a);
+      const setB = new Set(b);
+      let inter = 0;
+      setA.forEach((w) => {
+        if (setB.has(w)) inter++;
+      });
+      const union = setA.size + setB.size - inter;
+      const sim = union ? inter / union : 0;
+      if (sim > LIMITS.similarMax) {
+        warn(
+          `${indexable[i].file} ↔ ${indexable[j].file}`,
+          `正文相似度 ${(sim * 100).toFixed(0)}%，超过 ${LIMITS.similarMax * 100}%，存在重复内容风险`
+        );
+      }
+    }
+  }
+
+  return { errors, warnings };
+}
+
+module.exports = { checkSeo, LIMITS };

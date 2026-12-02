@@ -1,0 +1,1243 @@
+{
+  "snow-leopard": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Panthera uncia",
+        "author": "Ehrenberg",
+        "year": "1831",
+        "original": "Felis Irbis"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "J. E. Gray",
+        "year": "1867",
+        "original": "Uncia irbis"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "Trouessart",
+        "year": "1885",
+        "original": "Uncia uncia"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "Pocock",
+        "year": "1929",
+        "original": "Panthera uncia"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "Zukowsky",
+        "year": "1950",
+        "original": "Felis uncia schneideri"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "Stroganov",
+        "year": "1962",
+        "original": "Panthera (Uncia) uncia uncia"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "Medvedev",
+        "year": "2000",
+        "original": "Uncia uncia baikalensisromanii"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "D. E. Wilson & Mittermeier",
+        "year": "2009",
+        "original": "Panthera uncia uncioides"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "A. Testu, Moigne, & de Lumley",
+        "year": "2010",
+        "original": "Panthera pardus tautavelensis"
+      },
+      {
+        "name": "Panthera uncia",
+        "author": "Hemmer",
+        "year": "2023",
+        "original": "Panthera uncia pyrenaica"
+      }
+    ]
+  },
+  "african-bush-elephant": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Loxodonta africana",
+        "author": "Goldfuss",
+        "year": "1823",
+        "original": "Elephas priscus"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "de Blainville",
+        "year": "1845",
+        "original": "Elephas africanus priscus"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "J. E. Gray",
+        "year": "1869",
+        "original": "Loxodonta africana"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Lydekker",
+        "year": "1908",
+        "original": "Elephas africanus capensis"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Lydekker",
+        "year": "1908",
+        "original": "Elephas africanus knochenhaueri"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Lydekker",
+        "year": "1908",
+        "original": "Elephas africanus oxyotis"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Roosevelt & E. Heller",
+        "year": "1914",
+        "original": "Loxodonta africana capensis"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "E. Schwarz",
+        "year": "1920",
+        "original": "Loxodonta africana rothschildi"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Dart",
+        "year": "1929",
+        "original": "Loxodonta africana var. obliqua"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Dart",
+        "year": "1929",
+        "original": "Loxodonta prima"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Shortridge",
+        "year": "1934",
+        "original": "Loxodonta africana knochenhaueri"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Loxodonta africana africana"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Loxodonta africana oxyotis"
+      },
+      {
+        "name": "Loxodonta africana",
+        "author": "Coppens",
+        "year": "1965",
+        "original": "Loxodonta atlantica angammensis"
+      }
+    ]
+  },
+  "orca": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Orcinus orca",
+        "author": "O. Fabricius",
+        "year": "1780",
+        "original": "Physeter microps"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Kerr",
+        "year": "1792",
+        "original": "Delphinus Orca ensidorsatus"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "G. Fischer",
+        "year": "1814",
+        "original": "Delphinus Duhamelii"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Lesson",
+        "year": "1827",
+        "original": "Phocœna gladiator"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Lesson",
+        "year": "1827",
+        "original": "Phocœna grampus"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Lesson",
+        "year": "1828",
+        "original": "phocæna orca"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "S.D.W.",
+        "year": "1836",
+        "original": "Phocæna grampus"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "J. E. Gray",
+        "year": "1846",
+        "original": "Orca gladiator"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "P. Gervais",
+        "year": "1871",
+        "original": "Orca gladiator var. arcticus"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "P. Gervais",
+        "year": "1871",
+        "original": "Orca gladiator australis"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "P. Gervais",
+        "year": "1871",
+        "original": "Orca gladiator europaeus"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "J. E. Gray",
+        "year": "1871",
+        "original": "Ophysia pacifica"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Dall",
+        "year": "1874",
+        "original": "Orca ater, var. fusca"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "P. J. Van Beneden & P. Gervais",
+        "year": "1880",
+        "original": "Orca tasmanica"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Trouessart",
+        "year": "1898",
+        "original": "Orca minor"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Acloque",
+        "year": "1900",
+        "original": "Orca duhameli"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Trouessart",
+        "year": "1905",
+        "original": "Orcinus orca capensis"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Trouessart",
+        "year": "1905",
+        "original": "Orcinus orca eschrichti"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Trouessart",
+        "year": "1905",
+        "original": "Orcinus orca magellanica"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Trouessart",
+        "year": "1905",
+        "original": "Orcinus orca"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Trouessart",
+        "year": "1905",
+        "original": "Orcinus orca pacifica"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Cabrera",
+        "year": "1961",
+        "original": "Orca gladiator tasmaniensis"
+      },
+      {
+        "name": "Orcinus orca",
+        "author": "Heintzelman",
+        "year": "1981",
+        "original": "Orcinus mörzer-bruynsus"
+      }
+    ]
+  },
+  "polar-bear": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Ursus maritimus",
+        "author": "O. F. Müller",
+        "year": "1776",
+        "original": "Ursus albus"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "Gloger",
+        "year": "1841",
+        "original": "Thalassarctus maritimus"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "Lesson",
+        "year": "1842",
+        "original": "Thalarctos maritimus"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "Dallas",
+        "year": "1855",
+        "original": "Thalassarctos maritimus"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "Fitzinger",
+        "year": "1855",
+        "original": "Thalassarctos polaris"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "G. S. Miller",
+        "year": "1924",
+        "original": "Thalarctos eogrœnlandicus"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "G. S. Miller",
+        "year": "1924",
+        "original": "Thalarctos labradorensis"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "G. S. Miller",
+        "year": "1924",
+        "original": "Thalarctos maritimus maritimus"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "G. S. Miller",
+        "year": "1924",
+        "original": "Thalarctos maritimus ungavensis"
+      },
+      {
+        "name": "Ursus maritimus",
+        "author": "Kurtén",
+        "year": "1964",
+        "original": "Ursus maritimus tyrannus"
+      }
+    ]
+  },
+  "giant-panda": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "A. David",
+        "year": "1871",
+        "original": "Ailuropus melanoleucus"
+      },
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "Smith Woodward",
+        "year": "1915",
+        "original": "Aelureidopus baconi"
+      },
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "Matthew & Granger",
+        "year": "1923",
+        "original": "Aeluropus fovealis"
+      },
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "Pocock",
+        "year": "1929",
+        "original": "Ailuropoda melanoleuca"
+      },
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "Pen Hungshou, Kao Yüehting, Lu Changkwun, Feng Tsochien, & Chen Chinghsiung",
+        "year": "1962",
+        "original": "Ailuropoda melanoleucus"
+      },
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "Jiangzuo Qigao, Huang Zien, Yu Chonghan, Tong Haowen, Zhang Bei, Hu Haiqian, Wang Deyuan, Wang Shiqi, & Liu Jinyi",
+        "year": "2025",
+        "original": "Ailuropoda melanoleuca baconi"
+      },
+      {
+        "name": "Ailuropoda melanoleuca",
+        "author": "Jiangzuo Qigao, Huang Zien, Yu Chonghan, Tong Haowen, Zhang Bei, Hu Haiqian, Wang Deyuan, Wang Shiqi, & Liu Jinyi",
+        "year": "2025",
+        "original": "Ailuropoda melanoleuca melanoleuca"
+      }
+    ]
+  },
+  "tiger": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Panthera tigris",
+        "author": "Pallas",
+        "year": "1811",
+        "original": "Felis Tygris"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Illiger",
+        "year": "1815",
+        "original": "Felis virgata"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "J. B. Fischer",
+        "year": "1830",
+        "original": "Felis Tigris Alba"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Lesson",
+        "year": "1842",
+        "original": "Felis tigris Var. A. Mongolica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Lesson",
+        "year": "1842",
+        "original": "Felis tigris Var. B. Nigra"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "J. E. Gray",
+        "year": "1843",
+        "original": "Tigris regalis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "de Blainville",
+        "year": "1843",
+        "original": "Felis tigris, sumatrana"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Temminck",
+        "year": "1844",
+        "original": "Felis tigris altaicus"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Severtzov",
+        "year": "1858",
+        "original": "Tigris striatus"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Fitzinger",
+        "year": "1868",
+        "original": "Tigris longipilis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Dode",
+        "year": "1871",
+        "original": "Felis tigris var. amurensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Sterndale",
+        "year": "1884",
+        "original": "Felis tigris, var. fluviatilis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Sterndale",
+        "year": "1884",
+        "original": "Felis tigris, var. montanus"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Trouessart",
+        "year": "1885",
+        "original": "Uncia tigris"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "de Elera",
+        "year": "1895",
+        "original": "Cynailurus tigris"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Brass",
+        "year": "1904",
+        "original": "Felis tigris coreensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Satunin",
+        "year": "1904",
+        "original": "Felis (Tigris) septentrionalis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Trouessart",
+        "year": "1904",
+        "original": "Felis tigris sondaïca"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Hilzheimer",
+        "year": "1905",
+        "original": "Felis tigris var. amoyensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Satunin",
+        "year": "1906",
+        "original": "Tigris amurensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "E. Dubois",
+        "year": "1907",
+        "original": "Felis groeneveldtii"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "E. Dubois",
+        "year": "1908",
+        "original": "Felis oxygnatha"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "E. Dubois",
+        "year": "1908",
+        "original": "Felis trinilensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "J. R. Ward",
+        "year": "1910",
+        "original": "Felis tigris mongolica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "J. R. Ward",
+        "year": "1910",
+        "original": "Felis tigris septentrionalis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Stremme",
+        "year": "1911",
+        "original": "Feliopsis palaeojavanica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "E. Schwarz",
+        "year": "1912",
+        "original": "Felis tigris balica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Satunin",
+        "year": "1914",
+        "original": "Tigris mongolica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Satunin",
+        "year": "1915",
+        "original": "Tigris mikadoi"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "E. Schwarz",
+        "year": "1916",
+        "original": "Felis tigris lecoqi"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "E. Schwarz",
+        "year": "1916",
+        "original": "Felis tigris trabata"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Baykov",
+        "year": "1925",
+        "original": "Felis tigris mandshurica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Baykov",
+        "year": "1925",
+        "original": "Felis tigris mandshurica var. mikado"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Zdansky",
+        "year": "1928",
+        "original": "Felis acutidens"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "M. Kretzoi",
+        "year": "1929",
+        "original": "\"Felis\" Groenweldti"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "M. Kretzoi",
+        "year": "1929",
+        "original": "\"Felis\" oxygnathus"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "M. Kretzoi",
+        "year": "1929",
+        "original": "Leo oxygnathus"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Pocock",
+        "year": "1929",
+        "original": "Panthera tigris styani"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Pocock",
+        "year": "1929",
+        "original": "Panthera tigris sumatrae"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Pocock",
+        "year": "1929",
+        "original": "Panthera tigris"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "M. Kretzoi",
+        "year": "1929",
+        "original": "Leo trinilensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Dollman",
+        "year": "1932",
+        "original": "Panthera tigris tigris"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "von Koenigswald",
+        "year": "1933",
+        "original": "Felis tigris soloensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Chasen",
+        "year": "1940",
+        "original": "Felis tigris sumatræ"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Chasen",
+        "year": "1940",
+        "original": "Felis tigris tigris"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Ellerman & Morrison-Scott",
+        "year": "1951",
+        "original": "Panthera tigris amoyensis"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Ellerman & Morrison-Scott",
+        "year": "1951",
+        "original": "Panthera tigris virgata"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Mazák",
+        "year": "1968",
+        "original": "Panthera tigris corbetti"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "G. Kirk",
+        "year": "1994",
+        "original": "Panthera tigris bintana"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Luo Shujin, Kim Jaeheup, W. E. Johnson, Van der Walt, Martenson, Yuhki, Miquelle, Uphyrkina, Goodrich, Quigley, Tilson, Brady, P. Martelli, Subramaniam, McDougal, Sun Hean, Huang Shiqiang, Pan Wenshi, Karanth, Sunquist, J. L. D. Smith, & O'Brien",
+        "year": "2004",
+        "original": "Panthera tigris jacksoni"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Wozencraft",
+        "year": "2005",
+        "original": "Panthera tigris altaica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Wozencraft",
+        "year": "2005",
+        "original": "Panthera tigris balica"
+      },
+      {
+        "name": "Panthera tigris",
+        "author": "Wozencraft",
+        "year": "2005",
+        "original": "Panthera tigris sondaica"
+      }
+    ]
+  },
+  "chimpanzee": {
+    "subspecies": [],
+    "synonyms": [
+      {
+        "name": "Pan troglodytes",
+        "author": "Linnaeus",
+        "year": "1760",
+        "original": "Simia Satyrus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Erxleben",
+        "year": "1777",
+        "original": "Simia Satyrus maior"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Erxleben",
+        "year": "1777",
+        "original": "Simia Satyrus minor"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "J. F. Gmelin",
+        "year": "1788",
+        "original": "Simia Satyrus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Kerr",
+        "year": "1792",
+        "original": "Simia Satyrus Jocko"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Kerr",
+        "year": "1792",
+        "original": "Simia Satyrus Pongo"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "J. Wolf",
+        "year": "1796",
+        "original": "Simia troglodites"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "É. Geoffroy Saint-Hilaire",
+        "year": "1812",
+        "original": "Troglodytes niger"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Oken",
+        "year": "1816",
+        "original": "Pan africanus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Brewster",
+        "year": "1819",
+        "original": "Pithecus troglodytes"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Griffith",
+        "year": "1821",
+        "original": "Homo Troglodytes"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Lesson",
+        "year": "1833",
+        "original": "Troglodytes leucoprymnus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Duvernoy",
+        "year": "1855",
+        "original": "Troglodytes tschego"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "A. Mayer",
+        "year": "1856",
+        "original": "Satyrus chimpanse"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "A. Mayer",
+        "year": "1856",
+        "original": "Satyrus lagaros"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Du Chaillu",
+        "year": "1860",
+        "original": "Troglodytes calvus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Du Chaillu",
+        "year": "1861",
+        "original": "Troglodytes Kooloo-Kamba"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "J. E. Gray",
+        "year": "1862",
+        "original": "Troglodytes vellerosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Gratiolet & Alix",
+        "year": "1866",
+        "original": "Troglodytes aubryi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Haeckel",
+        "year": "1866",
+        "original": "Engeco troglodytes"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Schaufuss",
+        "year": "1870",
+        "original": "Pseudanthropos fuliginosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Brehm",
+        "year": "1876",
+        "original": "Troglodytes angustimanus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "W. C. H. Peters",
+        "year": "1876",
+        "original": "Anthropopithecus troglodytes"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Rivière",
+        "year": "1886",
+        "original": "Troglodytes tchego"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Noack",
+        "year": "1887",
+        "original": "Troglodytes niger var. marungensis"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "A. B. Meyer",
+        "year": "1895",
+        "original": "Anthropopithecus fuscus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Selenka",
+        "year": "1899",
+        "original": "Troglodytes livingstonii"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Sherborn",
+        "year": "1902",
+        "original": "Satyrus tulpii"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Haeckel",
+        "year": "1903",
+        "original": "Anthropithecus mafuca"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia calvus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia chimpanse"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia fuscus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Trouessart",
+        "year": "1904",
+        "original": "Anthropopithecus tchego kooloo-kamba"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia leucoprymnus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia schimpanse"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia schweinfurthi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Trouessart",
+        "year": "1904",
+        "original": "Anthropopithecus troglodytes Schweinfurthi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Trouessart",
+        "year": "1904",
+        "original": "Anthropopithecus tchego"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1904",
+        "original": "Simia vellerosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "De Pauw",
+        "year": "1905",
+        "original": "Fsihego ituriensis"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "W. Rothschild",
+        "year": "1905",
+        "original": "Simia pygmaeus raripilosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1912",
+        "original": "Simia (Anthropopithecus) adolfi-friederici"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1912",
+        "original": "Simia [Anthropithecus] cottoni"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1912",
+        "original": "Simia [Anthropopithecus] ituricus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1912",
+        "original": "Simia [Anthropopithecus] nahani"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1912",
+        "original": "Simia (Anthropopithecus) kooloo-kamba yambuyae"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan aubryi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan calvus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan chimpanse"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan fuliginosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan fuscus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan kooloo-kamba"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan leucoprymnus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan schweinfurthi marungensis"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan schweinfurthi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "D. G. Elliot",
+        "year": "1913",
+        "original": "Pan vellerosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "von Lorenz-Liburnau",
+        "year": "1914",
+        "original": "Anthropopithecus adolfi-friederici"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus calvescens"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus castanomale"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "von Lorenz-Liburnau",
+        "year": "1914",
+        "original": "Anthropopithecus cottoni"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus graueri"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "von Lorenz-Liburnau",
+        "year": "1914",
+        "original": "Anthropopithecus ituricus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus ochroleucus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus oertzeni"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus pfeifferi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus purschei"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus reuteri"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1914",
+        "original": "Anthropopithecus schubotzi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "von Lorenz-Liburnau",
+        "year": "1914",
+        "original": "Anthropopithecus steindachneri"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1919",
+        "original": "Anthropopithecus papio"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1919",
+        "original": "Anthropopithecus pusillus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Matschie",
+        "year": "1919",
+        "original": "Anthropopithecus schneideri"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "J. A. Allen",
+        "year": "1925",
+        "original": "Pan schweinfurthii"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "E. Schwarz",
+        "year": "1928",
+        "original": "Pan satyrus schweinfurthi"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "W. Koch",
+        "year": "1932",
+        "original": "Anthropopithecus hecki"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Anthropopithecus pan"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Pan troglodytes schweinfurthii"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Pan troglodytes"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Pan troglodytes troglodytes"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "G. M. Allen",
+        "year": "1939",
+        "original": "Pan troglodytes verus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Grubb, Butynski, Oates, Bearder, Disotell, Groves, & Struhsaker",
+        "year": "2003",
+        "original": "Pan troglodytes vellerosus"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Groves",
+        "year": "2005",
+        "original": "heckii"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Groves",
+        "year": "2006",
+        "original": "Pan troglodytes marungensis"
+      },
+      {
+        "name": "Pan troglodytes",
+        "author": "Mittermeier, Rylands, & D. E. Wilson",
+        "year": "2013",
+        "original": "Pan troglodytes ellioti"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# 构建产物（npm run build 重新生成）
+dist/
+
+# MDD 原始 CSV（74MB，从 MDD 官网下载，见 README「离线数据」）
+data/*.csv
+
+# 依赖与系统垃圾
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# 内部工作记录，不对外
+.workbuddy-ai/

@@ -1,0 +1,194 @@
+{
+  "banner-quiet-sea.jpg": {
+    "w": 1920,
+    "h": 1281,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1281,
+        "file": "banner-quiet-sea.webp",
+        "kb": 63
+      },
+      {
+        "w": 1200,
+        "h": 801,
+        "file": "banner-quiet-sea-1200.webp",
+        "kb": 30
+      },
+      {
+        "w": 800,
+        "h": 534,
+        "file": "banner-quiet-sea-800.webp",
+        "kb": 16
+      }
+    ]
+  },
+  "hero-chimpanzee.jpg": {
+    "w": 1920,
+    "h": 1365,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1365,
+        "file": "hero-chimpanzee.webp",
+        "kb": 546
+      },
+      {
+        "w": 1200,
+        "h": 853,
+        "file": "hero-chimpanzee-1200.webp",
+        "kb": 231
+      },
+      {
+        "w": 800,
+        "h": 569,
+        "file": "hero-chimpanzee-800.webp",
+        "kb": 106
+      }
+    ]
+  },
+  "hero-elephant.jpg": {
+    "w": 1920,
+    "h": 1920,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1920,
+        "file": "hero-elephant.webp",
+        "kb": 298
+      },
+      {
+        "w": 1200,
+        "h": 1200,
+        "file": "hero-elephant-1200.webp",
+        "kb": 126
+      },
+      {
+        "w": 800,
+        "h": 800,
+        "file": "hero-elephant-800.webp",
+        "kb": 58
+      }
+    ]
+  },
+  "hero-giant-panda.jpg": {
+    "w": 1920,
+    "h": 1280,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1280,
+        "file": "hero-giant-panda.webp",
+        "kb": 131
+      },
+      {
+        "w": 1200,
+        "h": 800,
+        "file": "hero-giant-panda-1200.webp",
+        "kb": 69
+      },
+      {
+        "w": 800,
+        "h": 533,
+        "file": "hero-giant-panda-800.webp",
+        "kb": 38
+      }
+    ]
+  },
+  "hero-orca.jpg": {
+    "w": 1920,
+    "h": 1280,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1280,
+        "file": "hero-orca.webp",
+        "kb": 63
+      },
+      {
+        "w": 1200,
+        "h": 800,
+        "file": "hero-orca-1200.webp",
+        "kb": 35
+      },
+      {
+        "w": 800,
+        "h": 533,
+        "file": "hero-orca-800.webp",
+        "kb": 21
+      }
+    ]
+  },
+  "hero-polar-bear.jpg": {
+    "w": 1920,
+    "h": 1280,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1280,
+        "file": "hero-polar-bear.webp",
+        "kb": 301
+      },
+      {
+        "w": 1200,
+        "h": 800,
+        "file": "hero-polar-bear-1200.webp",
+        "kb": 129
+      },
+      {
+        "w": 800,
+        "h": 533,
+        "file": "hero-polar-bear-800.webp",
+        "kb": 60
+      }
+    ]
+  },
+  "hero-snow-leopard.jpg": {
+    "w": 1920,
+    "h": 1200,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1200,
+        "file": "hero-snow-leopard.webp",
+        "kb": 236
+      },
+      {
+        "w": 1200,
+        "h": 750,
+        "file": "hero-snow-leopard-1200.webp",
+        "kb": 116
+      },
+      {
+        "w": 800,
+        "h": 500,
+        "file": "hero-snow-leopard-800.webp",
+        "kb": 61
+      }
+    ]
+  },
+  "hero-tiger.jpg": {
+    "w": 1920,
+    "h": 1281,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1281,
+        "file": "hero-tiger.webp",
+        "kb": 423
+      },
+      {
+        "w": 1200,
+        "h": 801,
+        "file": "hero-tiger-1200.webp",
+        "kb": 227
+      },
+      {
+        "w": 800,
+        "h": 534,
+        "file": "hero-tiger-800.webp",
+        "kb": 123
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "worldmammals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static field guide to the world's mammals",
+  "scripts": {
+    "build": "node build.js",
+    "check": "node validate.js",
+    "test": "node tools/test-gate.js && node tools/test-seo.js && node tools/test-iucn.js && node tools/test-editorial.js",
+    "verify": "node tools/verify-refs.js",
+    "verify-data": "node tools/verify-data.js",
+    "verify-iucn": "node tools/verify-iucn.js",
+    "verify-mdd": "node tools/verify-mdd.js",
+    "mdd": "python tools/fetch_mdd.py",
+    "images": "python tools/prep_images.py",
+    "map": "python tools/gen_map.py",
+    "cards": "python tools/gen_cards.py",
+    "preview": "python -m http.server 5188 --directory dist --bind 127.0.0.1"
+  }
+}

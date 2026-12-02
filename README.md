@@ -1,0 +1,580 @@
+# World Mammals
+
+英文哺乳动物物种百科站的第一版原型。域名：worldmammals.com
+
+包含 12 个页面：首页、分类索引页、关于页、7 个物种页、以及 404 / sitemap 等。
+
+数据核验记录见 `data/DATA-SOURCES.md`，里面记了每个数字的来源、已修正的错误、以及仍不确定的表述。
+
+---
+
+## 数据源规范
+
+所有数据必须来自 `data/sources.json` 定义的五个源，**没有例外**：
+
+| 源 | 负责 | 授权 |
+|---|---|---|
+| Mammal Diversity Database v2.5 | 分类、物种数、目/科/属 | CC BY 4.0 |
+| IUCN Red List | 保护等级、criteria、分布国家、成熟个体数、趋势、海拔上下限 | IUCN 条款 |
+| PanTHERIA | 体重、头体长、妊娠期、产仔数、断奶年龄、首次生育年龄、家域、最大寿命、活动节律 | 开放获取 |
+| Natural Earth | 地图底图（仅海岸线） | Public domain |
+| Crossref | DOI 验证 | 免费 API |
+
+### facts 只能用这九个字段
+
+```
+Body mass / Head-body length / Gestation / Litter size /
+Age at first birth / Home range / Lifespan / Elevation / Population
+```
+
+**闸门会拒绝任何其他字段名**，报错信息会列出可用字段。
+
+### 五条硬规则
+
+1. 数据源没有的字段，不写。**不能从搜索结果、二手网站或记忆里补数字。**
+2. 每个 fact 必须带 `src`，指向本物种的参考文献。
+3. 只有数据源给出范围时才写范围。PanTHERIA 给的是均值——写 `about X`，不要编造 `X–Y`。
+4. 参考文献必须可验证：DOI 经 Crossref 反查，或链接可访问。
+5. 站点上的数据源声明必须与实际使用一致。**不展示的源不写进声明。**
+
+### 加新物种的流程
+
+```
+1. 查 IUCN 官方页 → 写入 data/iucn.json（等级、criteria、评估日期、国家、成熟个体数、趋势）
+2. 查 PanTHERIA → 确认有哪些字段有值（-999 表示缺失）
+3. 只把有值的字段写进 facts，label 用上面九个标准名
+4. 正文和 FAQ 里的数字必须与 facts 一致，或不写具体数字
+5. 跑 npm run build，闸门会拦住越界字段
+6. 跑 npm run verify-data 和 npm run verify-iucn 复核
+```
+
+## 离线数据（不进仓库）
+
+两个 MDD 原始 CSV 共 74MB，不提交到 git。需要跑 `npm run mdd` / `npm run verify-mdd` 时先下载，放到 `data/`：
+
+| 文件 | 用途 | 来源 |
+|---|---|---|
+| `MDD_v2.5_6904species.csv` | 主表：学名、目科属、分布国家、亚种 | [MDD v2.5 下载页](https://www.mammaldiversity.org/) |
+| `Species_Syn_v2.5.csv` | 异名表：命名人、年份、异名关系 | 同上 |
+
+版本必须对齐 **v2.5**。站点首页写的 6,904 就是这张主表的行数，换版本要同步改 `data/species.json` 的 `site.stats` 和文案。
+
+其余 `data/*.json` 都是仓库内文件——`mdd.json`、`mdd-syn.json` 是从 CSV 抽取后的小体积结果，已提交，跑构建不需要 CSV。
+
+## 分享卡片
+
+每个物种页在 References 之后有一个分享区块，三个按钮：
+
+| 按钮 | 行为 |
+|---|---|
+| **Download card** | Canvas 生成 1080×1350 PNG 并下载（浏览器端实时绘制） |
+| **Share on X** | 打开 X 的 intent 链接（文字 + URL，X 会抓 og:image 显示大图） |
+| **Pin it** | 打开 Pinterest 的 pin 按钮，media 指向**预生成**的 `assets/share/<slug>.jpg` |
+
+卡片内容：头图背景 + 深色渐变、品牌名、物种名（衬线大字）、学名、IUCN 徽章、三项关键数据、域名。
+
+### 为什么要预生成一份
+
+Pinterest 的 pin 接口要求 `media` 是一个**公网可抓取的图片 URL**。Canvas 在浏览器里生成的是 blob，抓不到。
+
+所以同一个版式做两份：
+
+- **运行时**（`public/assets/js/share-card.js`）：纯 Canvas 实时绘制，给 Download 按钮用
+- **预生成**（`tools/gen_cards.py`）：离线渲染成静态 JPEG，给 Pinterest 用
+
+两者视觉一致，渐变遮罩参数相同（`gradient_mask()` 的 5 个 stop）。图片改动后重新跑一次：
+
+```bash
+npm run cards
+```
+
+输出 `public/assets/share/<slug>.jpg`，1080×1350、JPEG q88，单张 60–222KB。
+
+**注意**：Canvas 绘制同源图片需要 http 服务。用 `file://` 直接打开页面时 `toDataURL()` 会因画布污染而失败——本地测试请用 `npm run preview`。
+
+## 图片授权
+
+三类素材，授权各不相同。完整清单见 `data/images-credit.json`。
+
+### Pexels 照片（8 张）
+
+[Pexels License](https://www.pexels.com/license/)：
+
+- **允许**：商业与非商业用途、修改、无需署名
+- **禁止**：出售未修改副本、暗示背书、在其他图库重新分发、用作商标
+
+我们的用法逐条对照：
+
+| 条款 | 我们的情况 |
+|---|---|
+| 用于网站 | ✅ 条款明确列出 "on your website, blog or app" |
+| 商业用途 | ✅ 允许 |
+| 修改（裁剪、转 WebP、调色） | ✅ 允许 |
+| 暗示背书 | ✅ 无人物、无品牌 |
+| 用作商标 | ✅ 品牌是文字 "World Mammals"，与图片无关 |
+
+页脚保留了 "Photography via Pexels"——条款不要求署名，但写上更稳妥。
+
+### AI 生成的体型对比图（7 张）
+
+用图像生成模型为本站生成，不含可识别个人。
+
+**风险提示**：底层模型的服务条款归生成内容给使用者，但我们是**通过第三方 API 代理**调用的，该代理的条款无法完全确认。目前按「可用」处理，如果将来商业化程度提高，建议改用官方 API 或委托插画师重做。
+
+### Natural Earth 底图
+
+Public domain，无使用限制。
+
+## 目录结构
+
+```
+data/species.json      所有内容（首页文案、27 个目、物种数据、站点作者）
+data/iucn.json         IUCN 保护等级与分布快照
+data/pantheria.txt     PanTHERIA 生活史数据库
+data/images.json       图片尺寸
+data/compare.json      体型对比图尺寸
+public/assets/css      样式
+public/assets/js       交互脚本
+public/assets/img      图片
+build.js               生成脚本
+validate.js            数据层闸门
+seo.js                 产物层 SEO 闸门
+content.js             内容层检查
+faq.js                 FAQ 生成器
+tools/                 图片处理、数据核验、闸门自测
+dist/                  生成结果，发布这个目录
+```
+
+**作者署名**在 `data/species.json` 的 `site.author` 里改：
+
+```json
+"author": { "name": "World Mammals Editorial Team", "email": "hello@worldmammals.com" }
+```
+
+改这一处，会同步到每页的 `Article.author`、页脚署名行和 About 页。
+
+**不要手动改 dist 里的文件**，每次运行 `node build.js` 都会覆盖。
+
+---
+
+## 加一个新物种
+
+1. 图片放进 `public/assets/img/`，命名如 `hero-tiger.jpg`，宽度 1920px 左右
+2. 打开 `data/species.json`，复制一个现有的物种对象，粘贴到 `species` 数组末尾
+3. 改这几个字段：
+
+| 字段 | 说明 |
+|---|---|
+| `slug` | 网址名，如 `tiger`，生成 `species/tiger.html` |
+| `name` / `scientific` / `authority` | 英文名、学名、命名人 |
+| `order` / `family` / `genus` | 分类 |
+| `iucn` | `CR` `EN` `VU` `NT` `LC` `DD` 之一，决定徽章颜色 |
+| `hero` | 头图文件名 |
+| `tagline` | 一句话，物种页正文开头的衬线大字 |
+| `summary` | 页面描述，用于搜索结果和社交分享 |
+| `facts` | 左侧数据表，7 条以内最好 |
+| `range` | 分布区：标题、地区列表、说明 |
+| `sections` | 正文，每节有 `id` `title` `paras` |
+| `related` | 相关物种的 slug |
+
+4. 运行构建：
+
+```bash
+node build.js
+```
+
+5. 打开 `dist/index.html` 检查
+
+---
+
+## 改文案
+
+- 首页大标题、副标题、三个数字：`data/species.json` 的 `site` 和 `build.js` 里的 `home` 模板
+- 27 个目：`data/species.json` 的 `orders`
+- 页脚、导航：`build.js` 里的 `nav()` 和 `footer()`
+
+---
+
+## 发布
+
+`dist/` 是纯静态文件，不需要服务器和数据库。把它整个上传即可：
+
+- 海外：Cloudflare Pages（免费额度足够）、Vercel、Netlify
+- 国内：阿里云 OSS、腾讯云 COS、又拍云，绑定域名后开 CDN
+
+上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成）。
+
+---
+
+## 图片
+
+全部来自 Pexels，免费商用、无需署名。页脚已统一标注来源。
+
+选图原则：
+
+- **物种页头图**：横向，主体居中或偏右，背景干净（页面左侧是文字栏）
+- **首页卡片图**：竖构图，主体在画面中部，裁成 4:5 不会切到关键部位
+
+---
+
+## 分布地图
+
+每个物种的 `range.points` 是一组经纬度。构建时会换算成 SVG 圆点，叠在一张世界底图上。
+
+```json
+"points": [
+  { "lat": 42.0, "lon": 80.0 },
+  { "lat": 38.5, "lon": 73.0 }
+]
+```
+
+底图由 `tools/gen_map.py` 生成，数据源是 Natural Earth 的陆地多边形。**只画海岸线，不画国界、不标国名**，所以不存在领土要素错绘的问题。改地图只需要改 `points`。
+
+重新生成底图（一般不需要）：
+
+```bash
+python tools/gen_map.py
+```
+
+## 图片
+
+`tools/prep_images.py` 会把 `public/assets/img/` 里的 jpg 批量转成 webp，并把宽高写进 `data/images.json`（构建时用来生成 `width`/`height` 属性，避免布局抖动）。
+
+新加图片后跑一次：
+
+```bash
+python tools/prep_images.py
+node build.js
+```
+
+## 内容字段说明
+
+除了正文 `sections`，每个物种还可以有：
+
+- `diet` — 一句话概括食性，用于 FAQ 的 "What does it eat?"
+- `updated` — 最后更新日期，`YYYY-MM-DD`。写进 `Article.dateModified`，也显示在页面上
+- `heroAlt` — 头图的具体描述（不要只写物种名）
+- `heroPos` — 头图的 `object-position`，控制窄屏裁切时保留哪一块。雪豹主体偏左用 `30% 45%`，正面构图用 `50% 38%`
+- `facts[].src` — 指向 `references` 的索引，渲染成上标引注
+- `similar` — 相似物种对比表（`rows` 里每条含 `name` / `sci` / `key`）
+- `references` — 参考文献列表（`text` + 可选的 `url`）
+
+侧栏的种群趋势箭头来自 `data/iucn.json` 的 `trend` 字段（`Decreasing` / `Increasing` / `Stable` / `Unknown`），不在物种数据里重复维护。
+
+## 体型对比图
+
+物种页 Identification 一节后面有一张**整图**：1.75 m 成年男性与该物种并排站在同一条基线上，按真实比例绘制，深色背景 + 金色剪影，透明底融入页面。
+
+图片定义在 `build.js` 的 `COMPARE` 常量：
+
+```js
+const COMPARE = {
+  'snow-leopard': { file: 'cmp-snow-leopard.png', alt: '...' },
+  'african-bush-elephant': { file: 'cmp-elephant.png', alt: '...' },
+  orca: { file: 'cmp-orca.png', alt: '...' }
+};
+```
+
+尺寸从 `data/compare.json` 读取（由处理脚本生成），用于 `<img>` 的 width/height 属性，避免布局抖动。
+
+### 怎么生成
+
+1. `tools/_gen.py` 调图像生成 API，**一张图里同时画人和动物**，prompt 里说明比例倍数
+2. `tools/make_compare.py` 把深色背景转透明（按四角估算背景色，按颜色距离生成 alpha）、裁到内容边界、统一染成金色
+
+```bash
+set IMAGE_API_KEY=你的key
+python tools/_gen.py "_gen/cmp-tiger.png" "Minimalist museum-style size comparison illustration. A 1.75 m adult man standing beside a Bengal tiger, side view, both facing right, aligned on the same horizontal ground line. ... solid warm gold silhouettes ... on a pure black background. No text, no shadow, no frame."
+python tools/make_compare.py
+```
+
+**关键**：人和动物必须在同一张图里生成。分开生成再拼，人形会像"人棍"——AI 单独画人时容易退化成柱状轮廓，但画"人和动物的场景"时会给出完整的人形。
+
+## FAQ 是怎么生成的
+
+`faq.js` 按三层结构自动生成，不需要手写：
+
+| 层级 | 问题 | 数据来源 | 缺失时 |
+|---|---|---|---|
+| 底座 | How big is it? | `facts` 里的肩高/体长/体重 | 三个都没有则跳过 |
+| 底座 | Where does it live? | `range.headline` + `countries` | 无 range 则跳过 |
+| 底座 | What does it eat? | `diet` | 无 diet 则跳过 |
+| 底座 | What family is it in? | `family` + `order` | — |
+| 条件 | Is it endangered? | `iucn` + `iucnYear` | 按 EX/CR/EN/VU/NT/LC/DD 分别措辞 |
+| 条件 | How many are left? | `facts` 里的 Population | 无则跳过 |
+| 针对性 | How do you tell it from X? | `similar.rows` 每行生成一条 | 无 similar 则跳过 |
+
+所以每个物种的问题数不同——雪豹和虎鲸 9 条，草原象 8 条（没有 mature individuals 数据）。**数量不一样是对的，说明是按数据生成，不是套模板。**
+
+生成结果同时输出 `FAQPage` 结构化数据。
+
+`content.js` 会检查：FAQ 少于 4 条、问题过短、答案过短、答案含 `undefined`/`NaN`，都会报错。
+
+### 手写覆盖
+
+自动生成的答案语法正确但偏机械。想让某几条更自然，可以在物种数据里加 `faq` 数组，按 `id` 覆盖对应问题：
+
+```json
+"faq": [
+  {
+    "id": "size",
+    "a": "Adults weigh 25 to 55 kg — heavier than most dogs, packed into a body 75 to 150 cm long...",
+    "src": [2]
+  }
+]
+```
+
+可用的 `id`：`size`、`range`、`diet`、`family`、`status`、`population`、`similar-0`（依次类推）。
+
+不写 `id` 只写 `q` 和 `a`，会作为新问题追加到末尾。
+
+**闸门会检查两件事**：
+
+1. 手写答案里出现的每个数字，必须能在 `facts` / `range` / `summary` / `sections` / `iucnYear` 中找到——防止手写内容和数据层打架
+2. `src` 必须指向存在的参考文献，没标 `src` 会警告
+
+所以手写可以自由发挥措辞，但数字不能凭空来。
+
+这两块是应对 Google「内容是否可核查」判断的关键，新物种请务必填。
+
+---
+
+## 构建闸门
+
+`node build.js` 会先跑一遍校验（`validate.js`）。**只要有一条硬性规则不通过，构建立刻终止，一个文件都不写** —— 不会出现"网站更新了一半"的状态。
+
+单独校验、不构建：
+
+```bash
+npm run check
+```
+
+闸门自身的测试（故意破坏 14 种数据，确认都被拦住）：
+
+```bash
+npm test
+```
+
+### 硬性规则（不通过就拦）
+
+| 规则 | 原因 |
+|---|---|
+| `references` 少于 3 条 | 无可核查来源的页面不允许上线 |
+| `references` 全部没有链接 | 读者无法验证，等于没有引用 |
+| 正文少于 600 词 | 薄内容铺量会触发 Google 的规模化内容滥用判定 |
+| `sections` 少于 3 节，或单段少于 60 字符 | 防止空壳段落 |
+| `range.points` 为空，或经纬度越界 | 分布图会画错或画空 |
+| `facts` 少于 5 条 | 侧栏数据表不完整 |
+| `slug` 重复或格式非法 | 会覆盖已有页面 |
+| `related` 指向不存在的物种 | 死链 |
+| `hero` 图片文件不存在 | 页面会开天窗 |
+| `iucn` 代码非法、`iucnYear` 异常 | 保护等级是最核心的事实 |
+| 正文含 `TODO` / `待补充` 等占位符 | 防止半成品混进生产 |
+
+### 警告（不拦，但会打印）
+
+- 正文少于 1000 词
+- `references` 有链接的比例低于一半
+- 缺少 `similar` 对比表
+- `related` 为空
+- `facts` 单条 value 超过 40 字符
+
+## SEO 校验
+
+构建顺序是：**数据校验 → 渲染到内存 → SEO 校验 → 全部通过才写盘**。所以页面被拦下时，`dist/` 里一个字节都不会变。
+
+### 硬性规则
+
+| 规则 | 原因 |
+|---|---|
+| `title` 缺失或与其它页面重复 | 重复标题会让 Google 二选一，另一页失去排名 |
+| `description` 缺失或重复 | 同上 |
+| H1 不是恰好 1 个 | 多个 H1 会稀释主题信号 |
+| 可索引页面缺 canonical，或不是绝对 https URL | 无法声明规范网址 |
+| `og:image` 缺失或不是绝对 URL | 社交分享会抓不到图 |
+| 任一 `img` 缺 `alt` 属性 | 无障碍与图片搜索双重损失 |
+| 任一 `img` 缺 `width`/`height` | 造成 CLS，影响 Core Web Vitals |
+| 站内链接指向不存在的页面 | 死链浪费抓取预算 |
+| 引用的 CSS / JS / 图片不存在 | 页面会坏 |
+| 可索引页面不在 sitemap 中，或 sitemap 里的 URL 没有对应文件 | 两边必须一致 |
+| JSON-LD 无法解析 | 结构化数据失效 |
+
+### 警告
+
+- `title` 超过 65 字符（搜索结果截断）、短于 15 字符
+- `description` 超出 70–165 字符区间
+- 站内页面链接少于 3 个
+- 两页正文词集相似度超过 55%（重复内容风险）
+
+### 自测
+
+```bash
+npm test
+```
+
+会跑两套：`test-gate.js` 破坏数据层 14 种情况，`test-seo.js` 对真实产物注入 13 种缺陷，确认每一类都能被拦住。
+
+## 内容层检查
+
+格式合规不等于内容合格。`content.js` 在构建时额外做三件事：
+
+### 1. 摘要与正文一致性
+
+- `summary` 里出现的数字，必须在正文中出现（否则报错——摘要承诺了正文没讲的事）
+- `summary` 的实词在正文中的覆盖率低于 40% 时警告
+
+### 2. 可移植句检测
+
+把正文切成句子，逐句判断它是否含**具体信息**：数字（含英文拼写）、地名、学名、专名。
+
+不含任何具体信息的句子，换个物种名也成立——这类句子占比超过 60% 就警告，并给出最长的一例。
+
+这是对「套模板」的正面检测。词集相似度抓不到的问题（同一句式换名词），这个能抓到。
+
+### 3. 数据可追溯
+
+`facts` 的每一项可以带 `src` 字段，值是 `references` 的索引：
+
+```json
+{ "label": "Weight", "value": "25–55 kg", "src": 2 }
+```
+
+构建时会渲染成上标引注，读者点一下跳到对应文献。`src` 越界会直接报错；含数字但没标 `src` 会警告。
+
+### 4. 正文数字溯源
+
+`checkBodyNumbers` 提取正文里所有数字，逐个检查是否出现在允许的来源中：`facts` 的值、`range` 的国家列表、`summary`、`diet`、参考文献标题、IUCN 快照数据。
+
+**豁免**：年份（1700–2035）、小数字（≤12，用于列举）。
+
+不在来源里的数字会警告，列出具体是哪些。如果某个数字确实来自某篇文献但没进 facts，可以在该参考文献上加 `supports` 字段：
+
+```json
+{ "text": "Chase, M. J. et al. (2016)...", "url": "...", "supports": ["352000", "30"] }
+```
+
+这样检查器就会认可这两个数字，同时来源也记录在案。
+
+**局限**：这是正则 + 白名单的启发式检查，只能抓数字。定性描述（「尾巴几乎和身体一样长」「耳朵是它的签名特征」）机器管不了，仍然靠写作时自觉。
+
+### 5. 叙述层检查
+
+`checkEditorial` 拦七类写作毛病：
+
+| 类别 | 例子 |
+|---|---|
+| 主观审美形容词 | magnificent, majestic, breathtaking |
+| 主观评价词 | iconic, beloved, fascinating, remarkable |
+| 情绪化副词 | sadly, unfortunately, tragically |
+| 陈词滥调 | plays a crucial role, a testament to, important indicator |
+| 冗余引导语 | it is worth noting, needless to say |
+| 第一人称 | we believe, in our view |
+| 模糊时间 / 空泛归因 / 夸张副词 | in recent years, due to human activities, significantly |
+
+这些直接报错，阻断构建。自测：`node tools/test-editorial.js`（8 种写法，全部拦截）。
+
+**试过但放弃的规则**：绝对化词（the only / always / never / every）。实测 11 处全是合理的事实陈述——「the only bear that lives on sea ice」是准确的，「every ocean」是 IUCN 的分布描述。误报率 100%，规则删掉了。
+
+**这类检查的边界**：抓的是**表面特征**，不是**内容正确性**。能防住「AI 味」和空话，防不住「说得漂亮但是错的」。
+
+### 文献真实性核验
+
+```bash
+npm run verify
+```
+
+把每条参考文献的 DOI 拿到 Crossref 反查，比对论文标题。**编造的 DOI 查不到，引错的论文标题对不上。** 需要联网，不纳入构建流程，建议每次加完新物种手动跑一次。
+
+### 分类字段核验（MDD）
+
+```bash
+npm run mdd          # 解析 CSV → data/mdd.json
+npm run verify-mdd   # 比对 order / family / genus
+```
+
+**准备数据**：从 [Zenodo](https://zenodo.org/records/17033774) 下载核心物种表（约 8–9 MB，文件名形如 `MDD_v2.x_XXXXspecies.csv`），放到 `data/mdd.csv`，然后跑 `npm run mdd`。
+
+脚本会提取每个物种的 `sciName` / `order` / `family` / `genus` / `iucnStatus` / `countryDistribution`，写进 `data/mdd.json`。
+
+**没有 CSV 时 `verify-mdd` 会自动跳过**，不阻断构建。
+
+用途：分类修订会漏。雪豹 2017 年从 `Uncia` 并入 `Panthera`，如果页面上还写着 `Uncia uncia`，这个脚本会报错。物种数到 30 个以上时，这个校验会比人工检查可靠。
+
+### 数字真实性核验
+
+```bash
+npm run verify-data
+```
+
+用 **PanTHERIA**（Jones et al. 2009，哺乳动物生活史数据库）比对侧栏里的可量化字段：体重、头体长、妊娠期、寿命。
+
+数据文件在 `data/pantheria.txt`，来源：
+
+```
+https://esapubs.org/archive/ecol/E090/184/PanTHERIA_1-0_WR05_Aug2008.txt
+```
+
+比对逻辑是「页面写的区间是否覆盖数据库的实测值」，容差 5%。覆盖不了的按偏差分级：小于 25% 提示，大于 25% 报错。
+
+这一项才是真正意义上的「数据对比」——不靠任何人判断，直接和学界数据集对账。
+
+**局限**：PanTHERIA 是 2008 年发布的，字段有限（只有形态、生活史、地理范围），且部分物种用的是旧学名（雪豹记为 *Uncia uncia*）。行为描述、保护现状、种群数量不在其中，仍要靠 IUCN 和文献。
+
+### 保护等级与分布核验
+
+```bash
+npm run verify-iucn
+```
+
+比对两件事：**保护等级**（不一致直接报错，阻断构建）和**分布国家列表**（差异报警告）。
+
+数据来源是 `data/iucn.json` 快照，从 IUCN 官方物种页抓取，含抓取日期。
+
+**为什么用快照而不是 API**：IUCN 官方 API v4 需要申请 token，且站点有 Cloudflare 防护，匿名请求一律返回 403。商业用途的申请未获通过，因此不接入 API。
+
+### 快照怎么保持更新
+
+没有 API 的情况下，靠两件事：
+
+**一、构建时强制检查时效。** `iucn.json` 里的 `fetched` 字段：
+
+- 超过 180 天 → 警告
+- 超过 365 天 → **报错，阻断构建**
+
+这条规则保证网站不会带着过期数据上线。
+
+**二、Wikipedia 漂移预警。**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/refresh-iucn.ps1
+```
+
+这个脚本拉取每个物种在 Wikipedia 的保护状态，与本地快照比对。Wikipedia 不是权威源，但它的状态通常跟 IUCN 同步——**两边不一致就说明 IUCN 很可能已重新评估**，需要人工去官方页面核实。
+
+```
+快照抓取日期: 2026-12-02
+距今: 1 天
+
+OK    snow-leopard             快照=VU  Wikipedia=VU
+OK    african-bush-elephant    快照=EN  Wikipedia=EN
+OK    orca                     快照=DD  Wikipedia=DD
+
+比对 3 个，发现 0 处漂移
+```
+
+发现漂移时的处理步骤：
+
+1. 打开脚本输出的官方页面链接，确认最新等级和评估日期
+2. 更新 `data/iucn.json` 对应物种的 `category` / `criteria` / `assessed` / `published`
+3. 把 `fetched` 改成今天
+4. 重新构建
+
+**注意**：这个脚本必须用 PowerShell 跑。Node 直连 Wikipedia 会被阻断（系统代理只对 PowerShell 生效）。
+
+---
+
+## 下一步可以做的
+
+- 把物种数从 3 扩到 300，模板不用改，只加数据
+- 分布地图：接入 IUCN / GBIF 的分布数据，做成可交互地图（这是这个域名真正的护城河）
+- 搜索：目前是前端过滤，物种超过 200 个后要换成构建时生成的静态索引

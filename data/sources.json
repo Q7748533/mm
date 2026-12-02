@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-02",
+  "sources": [
+    {
+      "id": "mdd",
+      "name": "Mammal Diversity Database",
+      "version": "2.5",
+      "url": "https://www.mammaldiversity.org",
+      "license": "CC BY 4.0",
+      "doi": "10.5281/zenodo.17033774",
+      "provides": ["taxonomy", "species count", "order", "family", "genus"],
+      "access": "website; official CSV on Zenodo (doi 10.5281/zenodo.17033774), parse with tools/fetch_mdd.py",
+      "notes": "Classification authority. v2.5 recognises 6,904 species. Also carries a distribution country list and an IUCN status field, useful as a cross-check but superseded by the Red List itself."
+    },
+    {
+      "id": "iucn",
+      "name": "IUCN Red List of Threatened Species",
+      "url": "https://www.iucnredlist.org",
+      "license": "IUCN Terms of Use — commercial use requires permission",
+      "provides": ["conservation status", "criteria", "assessment date", "countries", "mature individuals", "population trend", "elevation limits"],
+      "access": "website; API requires a token, anonymous requests are blocked",
+      "notes": "Snapshot stored in data/iucn.json. Does NOT provide body measurements — that is the most common mistake when filling a species page."
+    },
+    {
+      "id": "pantheria",
+      "name": "PanTHERIA",
+      "url": "https://esapubs.org/archive/ecol/E090/184/",
+      "license": "Open access",
+      "doi": "10.1890/08-1494.1",
+      "provides": ["body mass", "head-body length", "gestation", "litter size", "weaning age", "age at first birth", "home range", "max longevity", "activity cycle"],
+      "access": "TSV download, stored as data/pantheria.txt",
+      "notes": "Published 2008. -999 means missing. Uses older binomials (Uncia uncia, not Panthera uncia). Values are means, not ranges — write 'about X', never invent a range."
+    },
+    {
+      "id": "naturalearth",
+      "name": "Natural Earth",
+      "url": "https://www.naturalearthdata.com",
+      "license": "Public domain",
+      "provides": ["land outlines"],
+      "access": "GeoJSON download, stored as data/ne_110m_land.geojson",
+      "notes": "Coastlines only. No political boundaries are drawn on distribution maps."
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "url": "https://api.crossref.org",
+      "license": "Free API",
+      "provides": ["DOI verification", "paper title, year and journal"],
+      "access": "REST API, no key required",
+      "notes": "Used by tools/verify-refs.js to confirm every cited paper exists and matches its title."
+    }
+  ],
+  "factFields": {
+    "Body mass": "pantheria",
+    "Head-body length": "pantheria",
+    "Gestation": "pantheria",
+    "Litter size": "pantheria",
+    "Age at first birth": "pantheria",
+    "Home range": "pantheria",
+    "Lifespan": "pantheria",
+    "Elevation": "iucn",
+    "Population": "iucn"
+  },
+  "rules": [
+    "Every fact on a species page must use one of the labels listed in factFields. No other labels are permitted.",
+    "If a source does not provide a value, do not write that value. Never fill a gap from search results, secondary websites, or memory.",
+    "Every fact must carry a src index pointing to a reference in the same species entry.",
+    "Write ranges only when the source gives a range. PanTHERIA gives means — write 'about X'.",
+    "Every reference must be verifiable: a DOI confirmed by Crossref, or a live URL.",
+    "The data source statement on the site must match what is actually used. Never list a source that is not shown."
+  ]
+}
