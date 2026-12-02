@@ -234,6 +234,28 @@ const home = page({
   canonical: '',
   ogImage: 'hero-orca.jpg',
   preload: preloadTag('hero-orca.jpg', '100vw', ''),
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': SITE + '/#website',
+        url: SITE + '/',
+        name: 'World Mammals',
+        description: data.site.description,
+        inLanguage: 'en',
+        publisher: { '@id': SITE + '/#organization' }
+      },
+      {
+        '@type': 'Organization',
+        '@id': SITE + '/#organization',
+        name: AUTHOR.name,
+        url: SITE + '/about',
+        email: AUTHOR.email,
+        description: 'An independent reference project covering the class Mammalia.'
+      }
+    ]
+  },
   body: `
 <main>
   <section class="hero">
@@ -336,6 +358,24 @@ const taxonomy = page({
   description: 'Browse every mammal species account and the 27 living orders of the class Mammalia.',
   base: '',
   canonical: 'taxonomy.html',
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': SITE + '/taxonomy#page',
+    url: SITE + '/taxonomy',
+    name: 'Species and taxonomy',
+    isPartOf: { '@id': SITE + '/#website' },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: data.species.length,
+      itemListElement: data.species.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: SITE + '/species/' + s.slug,
+        name: s.name
+      }))
+    }
+  },
   body: `
 <main>
   <section style="padding-top:140px;padding-bottom:clamp(40px,6vw,70px)">
@@ -671,7 +711,7 @@ const about = page({
           <p>Five accounts are complete. The remaining 6,899 species are in preparation, and the template will not be extended to them until it has been tested against search results for the first five.</p>
 
           <h2 style="margin-top:48px">Corrections</h2>
-          <p>If a figure on this site is wrong, we want to know. Write to <a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a> with the page and the source that contradicts it.</p>
+          <p>If a figure on this site is wrong, we want to know. Write to <!--email_off--><a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a><!--/email_off--> with the page and the source that contradicts it.</p>
 
           <h2 style="margin-top:48px">Photography</h2>
           <p>Photographs are licensed through Pexels. The size comparison illustrations were generated for this site and are drawn to scale against a 1.75 m adult human.</p>

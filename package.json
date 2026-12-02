@@ -15,6 +15,7 @@
     "images": "python tools/prep_images.py",
     "map": "python tools/gen_map.py",
     "cards": "python tools/gen_cards.py",
+    "audit": "node tools/audit-live.js",
     "preview": "python -m http.server 5188 --directory dist --bind 127.0.0.1"
   }
 }
