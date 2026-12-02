@@ -197,12 +197,32 @@ node build.js
 
 ## 发布
 
-`dist/` 是纯静态文件，不需要服务器和数据库。把它整个上传即可：
+**当前线上**：https://worldmammals.com ，托管在 Cloudflare Pages。
 
-- 海外：Cloudflare Pages（免费额度足够）、Vercel、Netlify
-- 国内：阿里云 OSS、腾讯云 COS、又拍云，绑定域名后开 CDN
+| 项 | 值 |
+|---|---|
+| Pages 项目 | `worldmammals` |
+| 源仓库 | `github.com/Q7748533/mm`，分支 `main` |
+| 构建命令 | `npm run build` |
+| 输出目录 | `dist` |
+| 临时域名 | `worldmammals.pages.dev` |
 
-上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成）。
+推送即发布——Cloudflare 监听 `main`，自动跑构建。**构建闸门不过，部署就失败，旧版本继续在线**，不会出现半成品。
+
+### 手动发布（备用）
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name=worldmammals --branch=main
+```
+
+### 几个线上才成立的约束
+
+- **URL 不带 `.html`**。`/species/tiger` 而不是 `/species/tiger.html`。构建时会统一改写，闸门里也有两条检查（站内链接带 `.html` 直接拦截、canonical 必须与本页 URL 一致）。
+- **`public/_headers`** 控制缓存：图片 30 天、CSS/JS 1 天、HTML 每次校验。改文件名没加 hash，所以没用 `immutable`。
+- **`dist/` 不进仓库**，由构建生成。别用 GitHub Pages 直接托管，它没有 `_headers` 也没有自动构建。
+
+上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成，11 条 URL）。
 
 ---
 
