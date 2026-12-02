@@ -146,6 +146,7 @@ async function main() {
   // ---- 5. 关键资源与响应头 ----
   const must = [
     '/robots.txt',
+    '/llms.txt',
     '/assets/css/main.css',
     '/assets/js/main.js',
     '/assets/js/share-card.js'
@@ -153,6 +154,24 @@ async function main() {
   for (const p of must) {
     const r = await get(BASE + p);
     if (r.status !== 200) err(p, `HTTP ${r.status}`);
+  }
+
+  // robots.txt 必须声明 sitemap，且不能误伤 AI 爬虫
+  const rb = await get(`${BASE}/robots.txt`);
+  if (rb.status === 200) {
+    if (!/Sitemap:\s*https:/i.test(rb.text)) err('robots.txt', '缺 Sitemap 行');
+    if (/User-agent:\s*\*\s*\nDisallow:\s*\/\s*$/im.test(rb.text)) {
+      err('robots.txt', 'User-agent: * 下有 Disallow: /，全站被屏蔽');
+    }
+  }
+
+  // llms.txt 必须列出每个物种页
+  const ll = await get(`${BASE}/llms.txt`);
+  if (ll.status === 200) {
+    const speciesUrls = urls.filter((u) => u.includes('/species/'));
+    const missing = speciesUrls.filter((u) => !ll.text.includes(u));
+    if (missing.length) err('llms.txt', `漏了 ${missing.length} 个物种页：${missing[0]}`);
+    if (ll.bytes < 200) err('llms.txt', `内容过短（${ll.bytes} 字节）`);
   }
 
   const css = await get(`${BASE}/assets/css/main.css`);

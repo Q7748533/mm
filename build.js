@@ -862,6 +862,62 @@ ${urls.map((u) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod><pri
 </urlset>`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
-fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+// robots.txt：默认全站开放，并显式声明对 AI 爬虫的意图。
+// 检索类（把内容带进回答里）和训练类（进语料）都放行——这个站的价值在于被引用。
+const AI_BOTS = [
+  ['OAI-SearchBot', 'OpenAI 搜索索引'],
+  ['ChatGPT-User', 'ChatGPT 用户实时抓取'],
+  ['GPTBot', 'OpenAI 训练'],
+  ['Claude-SearchBot', 'Anthropic 搜索'],
+  ['Claude-User', 'Claude 用户实时抓取'],
+  ['ClaudeBot', 'Anthropic 训练'],
+  ['PerplexityBot', 'Perplexity 索引'],
+  ['Google-Extended', 'Gemini 训练'],
+  ['Applebot-Extended', 'Apple 训练'],
+  ['CCBot', 'Common Crawl']
+];
+fs.writeFileSync(
+  path.join(DIST, 'robots.txt'),
+  `User-agent: *
+Allow: /
+
+# AI crawlers: the whole point of this site is to be read and cited.
+${AI_BOTS.map(([ua, note]) => `# ${note}\nUser-agent: ${ua}\nAllow: /`).join('\n\n')}
+
+Sitemap: ${SITE}/sitemap.xml
+`
+);
+
+// llms.txt：给大模型的站点索引。不是正式标准，但成本极低，
+// 而且比让模型去猜 sitemap 里的 URL 更省事。
+const llms = `# ${data.site.name}
+
+> ${data.site.description}
+
+${data.site.name} is an independent reference project covering the class Mammalia. Taxonomy and the species count follow the Mammal Diversity Database v2.5 (CC BY 4.0). Conservation status, criteria and national distribution come from the IUCN Red List, captured at the date shown on each account. Life-history figures — body mass, head-body length, gestation, litter size, home range — come from PanTHERIA (Jones et al. 2009). The distribution basemap is Natural Earth (public domain).
+
+Every figure on every account carries a citation. Where sources disagree, the account says so rather than picking one silently. Accounts were last reviewed on the dates shown on each page.
+
+## Species accounts
+
+${data.species
+  .map(
+    (s) =>
+      `- [${s.name}](${SITE}/species/${s.slug}): *${s.scientific}* ${s.authority ? '(' + s.authority + ') ' : ''}— ${s.iucnLabel} (IUCN ${s.iucnYear}). ${s.summary}`
+  )
+  .join('\n')}
+
+## Reference
+
+- [Taxonomy](${SITE}/taxonomy): the 27 living orders of Mammalia and every account on the site.
+- [About and sources](${SITE}/about): how accounts are built, what each source provides, and how to report an error.
+- [Privacy](${SITE}/privacy): no cookies, no analytics, no third-party scripts.
+
+## Optional
+
+- [Sitemap](${SITE}/sitemap.xml): every indexable URL with a last-modified date.
+`;
+fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
 
 console.log(`\nbuilt: ${outputs.length} pages`);
