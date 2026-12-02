@@ -27,6 +27,11 @@ if (check.errors.length || contentCheck.errors.length || iucnCheck.errors.length
 
 const IUCN_COLOR = { CR: '#A63A32', EN: '#C0553F', VU: '#C19A4B', NT: '#8A9A5B', LC: '#6E8B5A', DD: '#7E7A72' };
 const SITE = 'https://worldmammals.com';
+// MDD v2.5 承认的物种总数，取自 site.stats 第一项（"6,904"）。
+// 文案里所有总数都从这里来，换版本时只改数据，不用翻代码。
+const TOTAL_SPECIES = Number(String(data.site.stats[0].value).replace(/[^0-9]/g, ''));
+const TOTAL_SPECIES_TXT = TOTAL_SPECIES.toLocaleString('en-US');
+
 const AUTHOR = data.site.author || { name: 'World Mammals Editorial Team', email: 'hello@worldmammals.com' };
 const HUMAN_HEIGHT = 1.75;
 
@@ -281,7 +286,7 @@ const home = page({
     <div class="hero-inner wrap">
       <p class="eyebrow">A field guide to the class Mammalia</p>
       <h1 class="display">The mammals<br>of the world.</h1>
-      <p class="lede">6,904 species across 27 orders. Each account here is built around one question: where does this animal still live, and how much room is left.</p>
+      <p class="lede">${TOTAL_SPECIES_TXT} species across 27 orders. Each account here is built around one question: where does this animal still live, and how much room is left.</p>
       <div class="hero-foot">
         <form class="search" data-search-form data-base="">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
@@ -529,6 +534,9 @@ function speciesPage(s) {
       </a>`;
   }).join('');
 
+  // 带链接的参考文献作为 citation 提交，是 E-E-A-T 里最便宜的一条实证
+  const citedRefs = (s.references || []).filter((r) => r.url).map((r) => r.url);
+
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -537,14 +545,15 @@ function speciesPage(s) {
         '@id': url + '#article',
         headline: `${s.name} (${s.scientific})`,
         description: s.summary,
-        image: `${SITE}/assets/img/${s.hero}`,
+        image: `${SITE}/assets/og/${s.slug}.jpg`,
         datePublished: updated,
         dateModified: updated,
         inLanguage: 'en',
         author: { '@type': 'Organization', name: AUTHOR.name, url: SITE + '/about.html' },
         publisher: { '@type': 'Organization', name: AUTHOR.name, url: SITE + '/about.html' },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        about: { '@id': url + '#taxon' }
+        about: { '@id': url + '#taxon' },
+        ...(citedRefs.length ? { citation: citedRefs } : {})
       },
       {
         '@type': 'Taxon',
@@ -726,11 +735,11 @@ const about = page({
           <p>World Mammals is not an encyclopedia in the traditional sense. Each account is built around three questions: what the animal is, where it still lives, and how much room is left. The first is well served elsewhere. The second and third are where most references stop short — a description tells you what an animal is, a map tells you whether it is still there.</p>
 
           <h2 style="margin-top:48px">How accounts are built</h2>
-          <p>Taxonomy and the species count follow the Mammal Diversity Database v2.5 (CC BY 4.0), which currently recognises 6,904 species. Conservation status and national distribution come from the IUCN Red List, captured at the date shown on each page. Life-history figures — body mass, length, gestation, litter size, home range — are drawn from PanTHERIA (Jones et al. 2009) and checked against the literature cited at the foot of every account. The distribution basemap is Natural Earth, which is in the public domain.</p>
+          <p>Taxonomy and the species count follow the Mammal Diversity Database v2.5 (CC BY 4.0), which currently recognises ${TOTAL_SPECIES_TXT} species. Conservation status and national distribution come from the IUCN Red List, captured at the date shown on each page. Life-history figures — body mass, length, gestation, litter size, home range — are drawn from PanTHERIA (Jones et al. 2009) and checked against the literature cited at the foot of every account. The distribution basemap is Natural Earth, which is in the public domain.</p>
           <p>Every number in the sidebar carries a citation. Where a figure is uncertain, the page gives a range and says so, rather than rounding it into false precision. Where two sources disagree, the page says that too.</p>
 
           <h2 style="margin-top:48px">What is not here yet</h2>
-          <p>Five accounts are complete. The remaining 6,899 species are in preparation, and the template will not be extended to them until it has been tested against search results for the first five.</p>
+          <p>${nWordCap} accounts are complete. The remaining ${(TOTAL_SPECIES - nAccounts).toLocaleString('en-US')} species are in preparation, and the template will not be extended to them until it has been tested against search results for the first ${nWord}.</p>
 
           <h2 style="margin-top:48px">Corrections</h2>
           <p>If a figure on this site is wrong, we want to know. Write to <!--email_off--><a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a><!--/email_off--> with the page and the source that contradicts it.</p>
