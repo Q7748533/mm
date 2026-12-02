@@ -415,7 +415,14 @@ picture { display: contents; }
 
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-table.mtx { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 15px; }
+table.mtx {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 22px;
+  font-size: 15px;
+  /* auto 布局会把最后一列压到装不下内容，文字溢出到列外 */
+  table-layout: fixed;
+}
 
 table.mtx th {
   text-align: left;
@@ -424,13 +431,13 @@ table.mtx th {
   text-transform: uppercase;
   color: var(--dim);
   font-weight: 500;
-  padding: 0 16px 11px 0;
+  padding: 0 26px 11px 0;
   border-bottom: 1px solid var(--line);
-  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 table.mtx td {
-  padding: 13px 16px 13px 0;
+  padding: 13px 26px 13px 0;
   border-bottom: 1px solid var(--line-soft);
   color: var(--text-soft);
   vertical-align: top;
@@ -439,10 +446,34 @@ table.mtx td {
 
 table.mtx td:first-child { color: var(--text); }
 
-@media (max-width: 600px) {
-  table.mtx { font-size: 14px; }
-  table.mtx th { white-space: normal; }
-  table.mtx td, table.mtx th { padding-right: 12px; }
+table.mtx th:last-child,
+table.mtx td:last-child { padding-right: 0; }
+
+/* 窄屏：表格拆成卡片。三列在 360px 上无论怎么排都挤，
+   横向滚动又容易让人漏掉右侧内容。 */
+@media (max-width: 640px) {
+  table.mtx { display: block; table-layout: auto; }
+  table.mtx colgroup { display: none; }
+  table.mtx thead { display: none; }
+  table.mtx tbody,
+  table.mtx tr,
+  table.mtx td { display: block; width: auto; }
+
+  table.mtx tr { padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+  table.mtx tr:first-child { padding-top: 4px; }
+  table.mtx td { padding: 0; border: 0; }
+  table.mtx td:first-child { margin-bottom: 7px; }
+  table.mtx td + td { margin-top: 7px; font-size: 14px; }
+
+  table.mtx td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 2px;
+  }
 }
 
 /* ---------- comparison table ---------- */

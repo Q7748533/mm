@@ -687,6 +687,27 @@ function speciesPage(s) {
 
 /* ---------------- static pages ---------------- */
 
+// 表格：固定列宽（auto 布局会把窄列压到装不下内容），
+// 每个单元格带 data-label，窄屏堆叠成卡片时用作小标题。
+function mtx(headers, rows, widths) {
+  const cols = widths
+    ? '<colgroup>' + widths.map((w) => '<col style="width:' + w + '">').join('') + '</colgroup>'
+    : '';
+  const head = '<thead><tr>' + headers.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead>';
+  const body =
+    '<tbody>' +
+    rows
+      .map(
+        (r) =>
+          '<tr>' +
+          r.map((c, i) => '<td' + (i && headers.length > 2 ? ' data-label="' + headers[i] + '"' : '') + '>' + c + '</td>').join('') +
+          '</tr>'
+      )
+      .join('\n') +
+    '</tbody>';
+  return '<div class="table-wrap"><table class="mtx">' + cols + head + body + '</table></div>';
+}
+
 const methodPage = page({
   title: 'Method — how a figure gets onto this site',
   description:
@@ -724,38 +745,36 @@ const methodPage = page({
         <p>This site compiles rather than observes. Taxonomy comes from the Mammal Diversity Database, conservation status and national distribution from the IUCN Red List, and life-history measurements from PanTHERIA. Nothing is added from memory, from a search result, or from a secondary summary. Where a source is silent, the page is silent.</p>
 
         <h2 style="margin-top:52px">The five sources</h2>
-        <div class="table-wrap">
-          <table class="mtx">
-            <thead><tr><th>Source</th><th>What it supplies</th><th>Licence</th></tr></thead>
-            <tbody>
-              <tr><td>Mammal Diversity Database v2.5</td><td>Order, family, genus, the species count, subspecies</td><td>CC BY 4.0</td></tr>
-              <tr><td>IUCN Red List</td><td>Category and criteria, assessment date, countries of occurrence, mature individuals, population trend, elevation band</td><td>IUCN terms of use</td></tr>
-              <tr><td>PanTHERIA</td><td>Body mass, head-body length, gestation, litter size, weaning age, age at first birth, home range, maximum longevity, activity cycle</td><td>Open access</td></tr>
-              <tr><td>Natural Earth</td><td>Coastlines for the distribution basemap</td><td>Public domain</td></tr>
-              <tr><td>Crossref</td><td>DOI resolution, used to confirm that a cited paper exists</td><td>Free API</td></tr>
-            </tbody>
-          </table>
-        </div>
+        ${mtx(
+          ['Source', 'What it supplies', 'Licence'],
+          [
+            ['Mammal Diversity Database v2.5', 'Order, family, genus, the species count, subspecies', 'CC BY 4.0'],
+            ['IUCN Red List', 'Category and criteria, assessment date, countries of occurrence, mature individuals, population trend, elevation band', 'IUCN terms of use'],
+            ['PanTHERIA', 'Body mass, head-body length, gestation, litter size, weaning age, age at first birth, home range, maximum longevity, activity cycle', 'Open access'],
+            ['Natural Earth', 'Coastlines for the distribution basemap', 'Public domain'],
+            ['Crossref', 'DOI resolution, used to confirm that a cited paper exists', 'Free API']
+          ],
+          ['27%', '51%', '22%']
+        )}
         <p style="margin-top:22px">An account that cites anything outside this list does not ship. The list is short on purpose: a source added for convenience is a source that will eventually be trusted for something it never measured.</p>
 
         <h2 style="margin-top:52px">The nine fields</h2>
         <p>Only nine measurements may appear in the data block at the head of an account. The build rejects any other label, and the error message lists what is allowed.</p>
-        <div class="table-wrap">
-          <table class="mtx">
-            <thead><tr><th>Field</th><th>Source</th><th>What the page may say</th></tr></thead>
-            <tbody>
-              <tr><td>Body mass</td><td>PanTHERIA</td><td>A mean, or a range when the source publishes one</td></tr>
-              <tr><td>Head-body length</td><td>PanTHERIA</td><td>A mean</td></tr>
-              <tr><td>Gestation</td><td>PanTHERIA</td><td>Days, with a note where implantation is delayed</td></tr>
-              <tr><td>Litter size</td><td>PanTHERIA</td><td>Typical count</td></tr>
-              <tr><td>Age at first birth</td><td>PanTHERIA</td><td>Days or years, as the source records it</td></tr>
-              <tr><td>Home range</td><td>PanTHERIA</td><td>Square kilometres</td></tr>
-              <tr><td>Lifespan</td><td>PanTHERIA</td><td>Maximum recorded, in years</td></tr>
-              <tr><td>Elevation</td><td>IUCN</td><td>Metres above sea level</td></tr>
-              <tr><td>Population</td><td>IUCN</td><td>Mature individuals, with the assessment year</td></tr>
-            </tbody>
-          </table>
-        </div>
+        ${mtx(
+          ['Field', 'Source', 'What the page may say'],
+          [
+            ['Body mass', 'PanTHERIA', 'A mean, or a range when the source publishes one'],
+            ['Head-body length', 'PanTHERIA', 'A mean'],
+            ['Gestation', 'PanTHERIA', 'Days, with a note where implantation is delayed'],
+            ['Litter size', 'PanTHERIA', 'Typical count'],
+            ['Age at first birth', 'PanTHERIA', 'Days or years, as the source records it'],
+            ['Home range', 'PanTHERIA', 'Square kilometres'],
+            ['Lifespan', 'PanTHERIA', 'Maximum recorded, in years'],
+            ['Elevation', 'IUCN', 'Metres above sea level'],
+            ['Population', 'IUCN', 'Mature individuals, with the assessment year']
+          ],
+          ['26%', '16%', '58%']
+        )}
         <p style="margin-top:22px">PanTHERIA reports means. Where it does, the page writes <em>about</em> and leaves it there rather than inventing a spread around the mean. A range appears only where the source publishes a range.</p>
 
         <h2 style="margin-top:52px">What a figure has to survive</h2>
@@ -776,17 +795,16 @@ const methodPage = page({
 
         <h2 style="margin-top:52px">What runs before a page is published</h2>
         <p>The build renders every page in memory, runs four families of checks against that output, and writes nothing to disk unless all of them pass. A failure leaves the previous version live instead of publishing a partial one.</p>
-        <div class="table-wrap">
-          <table class="mtx">
-            <thead><tr><th>Check</th><th>What it looks for</th></tr></thead>
-            <tbody>
-              <tr><td>Data</td><td>Field names outside the nine, citations pointing past the end of a reference list, coordinates outside the map, placeholder text</td></tr>
-              <tr><td>Content</td><td>Summary and body contradicting each other; a sentence that would still be true with the species name swapped out; numbers in the prose with no home in the data; seven classes of writing tic, including subjective adjectives, stock phrases and vague time references</td></tr>
-              <tr><td>Search</td><td>Duplicate titles or descriptions, more than one H1, a canonical that does not match the page, missing alt text or image dimensions, links that 404, a sitemap that disagrees with the pages</td></tr>
-              <tr><td>Source freshness</td><td>An IUCN snapshot older than 180 days raises a warning; older than 365 days stops the build</td></tr>
-            </tbody>
-          </table>
-        </div>
+        ${mtx(
+          ['Check', 'What it looks for'],
+          [
+            ['Data', 'Field names outside the nine, citations pointing past the end of a reference list, coordinates outside the map, placeholder text'],
+            ['Content', 'Summary and body contradicting each other; a sentence that would still be true with the species name swapped out; numbers in the prose with no home in the data; seven classes of writing tic, including subjective adjectives, stock phrases and vague time references'],
+            ['Search', 'Duplicate titles or descriptions, more than one H1, a canonical that does not match the page, missing alt text or image dimensions, links that 404, a sitemap that disagrees with the pages'],
+            ['Source freshness', 'An IUCN snapshot older than 180 days raises a warning; older than 365 days stops the build']
+          ],
+          ['20%', '80%']
+        )}
         <p style="margin-top:22px">Separately, the recorded figures are compared against PanTHERIA and the database on every run. A measurement that falls outside the published range by more than five per cent is reported, and either the page or the exception list has to change.</p>
 
         <h2 style="margin-top:52px">What this method cannot do</h2>
