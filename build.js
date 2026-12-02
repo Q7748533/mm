@@ -727,6 +727,15 @@ const privacy = page({
   description: 'How worldmammals.com handles data: cookies, server logs, third-party services and advertising.',
   base: '',
   canonical: 'privacy.html',
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': SITE + '/privacy#page',
+    url: SITE + '/privacy',
+    name: 'Privacy — World Mammals',
+    isPartOf: { '@id': SITE + '/#website' },
+    inLanguage: 'en'
+  },
   body: `
 <main>
   <section style="padding-top:150px;padding-bottom:50px">
@@ -747,7 +756,7 @@ const privacy = page({
       <h2 style="margin-top:44px">Advertising</h2>
       <p>This site currently carries no advertising. If advertising is introduced, this page will be updated before any ad code is deployed, and the change will be described here.</p>
       <h2 style="margin-top:44px">Contact</h2>
-      <p>Questions about this policy can be sent to hello@worldmammals.com.</p>
+      <p>Questions about this policy can be sent to <!--email_off--><a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a><!--/email_off-->.</p>
       </div>
     </div>
   </section>
