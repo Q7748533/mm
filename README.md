@@ -236,6 +236,43 @@ npm run audit
 
 ---
 
+## 外链策略
+
+全站 83 条外链，指向 IUCN、DOI、MDD、PanTHERIA、Natural Earth。统一是：
+
+```html
+target="_blank" rel="noopener"
+```
+
+**没有 nofollow，这是故意的。**
+
+nofollow 的作用是「我不为这个链接背书」。我们这些链接恰恰是背书——每个数字的来源都指过去，这是 E-E-A-T 的一部分。给自己引用的权威文献加 nofollow，等于告诉搜索引擎「我引了但我不认」，收益是零（Google 2009 年就把 nofollow 的权重雕刻玩法废了），损失是可信度信号。
+
+该加 nofollow 的三种情况，我们一种都没有：付费/联盟链接（`rel="sponsored"`）、用户生成内容（`rel="ugc"`）、指向不可信站点。
+
+`rel="noopener"` 是另一回事，属于安全——`target="_blank"` 不加它，被打开的页面能通过 `window.opener` 操纵我们的页面。这个必须加，已经全加了。
+
+---
+
+## GEO / AI 可读性
+
+目标不是「被 AI 训练」，是「被 AI 引用」。为此做了四件事：
+
+**1. 内容全部服务端渲染。** 纯静态 HTML，正文不依赖 JS。抓取器拿到什么，用户就看到什么。
+
+**2. 结构化数据齐全。** 每个物种页一个 `@graph`，含 `Article` + `Taxon` + `BreadcrumbList` + `FAQPage`。`FAQPage` 对 AI 回答尤其有用——问答对本身就是可抽取的最小单元。首页有 `WebSite` + `Organization`，分类页有 `CollectionPage` + `ItemList`。
+
+**3. `llms.txt`。** 给大模型的站点索引：一句话定位、五个数据源、每个物种一条（学名 + 命名人 + IUCN 等级 + 一句摘要）。由 `data/species.json` 生成，不会和数据脱节。格式见 [llmstxt.org](https://llmstxt.org/)。
+
+**4. `robots.txt` 显式声明 AI 爬虫。** 通配 `Allow: /` 之外，逐个列出检索类（`OAI-SearchBot`、`ChatGPT-User`、`PerplexityBot`、`Claude-SearchBot`、`Claude-User`）和训练类（`GPTBot`、`ClaudeBot`、`Google-Extended`、`Applebot-Extended`、`CCBot`），全部放行。显式写出来是为了防止以后有人加规则时误伤。
+
+`npm run audit` 会检查 `llms.txt` 是否存在、是否漏了物种页，以及 `robots.txt` 是否丢了 Sitemap 行或误屏蔽全站。
+
+**还差的**：AI 引用高度依赖「同一个事实在多个独立来源出现」。我们现在是单点来源，短期内被引用的概率不高——这不是技术问题，是站点权重问题。
+
+
+---
+
 ## 图片
 
 全部来自 Pexels，免费商用、无需署名。页脚已统一标注来源。
