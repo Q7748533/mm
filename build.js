@@ -147,6 +147,7 @@ function footer(base) {
           <a href="${base}taxonomy.html">All species</a>
           <a href="${base}taxonomy.html#orders">Orders</a>
           <a href="${base}about.html">About</a>
+          <a href="${base}method.html">Method</a>
         </div>
         <div class="footer-col">
           <h4>Sources</h4>
@@ -686,6 +687,123 @@ function speciesPage(s) {
 
 /* ---------------- static pages ---------------- */
 
+const methodPage = page({
+  title: 'Method — how a figure gets onto this site',
+  description:
+    'The five sources behind every account, the nine fields a figure may occupy, and the checks a number has to survive before the page is published.',
+  base: '',
+  canonical: 'method.html',
+  ogImage: 'method.jpg',
+  ogType: 'website',
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': SITE + '/method#page',
+    url: SITE + '/method',
+    name: 'Method',
+    isPartOf: { '@id': SITE + '/#website' },
+    inLanguage: 'en'
+  },
+  body: `
+<main>
+  <section style="padding:150px 0 60px">
+    <div class="wrap">
+      <div style="max-width:760px;margin:0 auto">
+        <p class="eyebrow">Method</p>
+        <h1 class="display" style="font-size:clamp(2rem,4vw,3.2rem);margin:16px 0 20px">How a number gets onto this site.</h1>
+        <p class="lede">Every figure in every account passes the same sequence: one of five sources, one of nine fields, one citation, and a set of automated checks that stop the build if any part fails.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:110px">
+    <div class="wrap">
+      <div class="prose" style="max-width:760px;margin:0 auto">
+
+        <h2>The short version</h2>
+        <p>This site compiles rather than observes. Taxonomy comes from the Mammal Diversity Database, conservation status and national distribution from the IUCN Red List, and life-history measurements from PanTHERIA. Nothing is added from memory, from a search result, or from a secondary summary. Where a source is silent, the page is silent.</p>
+
+        <h2 style="margin-top:52px">The five sources</h2>
+        <div class="table-wrap">
+          <table class="mtx">
+            <thead><tr><th>Source</th><th>What it supplies</th><th>Licence</th></tr></thead>
+            <tbody>
+              <tr><td>Mammal Diversity Database v2.5</td><td>Order, family, genus, the species count, subspecies</td><td>CC BY 4.0</td></tr>
+              <tr><td>IUCN Red List</td><td>Category and criteria, assessment date, countries of occurrence, mature individuals, population trend, elevation band</td><td>IUCN terms of use</td></tr>
+              <tr><td>PanTHERIA</td><td>Body mass, head-body length, gestation, litter size, weaning age, age at first birth, home range, maximum longevity, activity cycle</td><td>Open access</td></tr>
+              <tr><td>Natural Earth</td><td>Coastlines for the distribution basemap</td><td>Public domain</td></tr>
+              <tr><td>Crossref</td><td>DOI resolution, used to confirm that a cited paper exists</td><td>Free API</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:22px">An account that cites anything outside this list does not ship. The list is short on purpose: a source added for convenience is a source that will eventually be trusted for something it never measured.</p>
+
+        <h2 style="margin-top:52px">The nine fields</h2>
+        <p>Only nine measurements may appear in the data block at the head of an account. The build rejects any other label, and the error message lists what is allowed.</p>
+        <div class="table-wrap">
+          <table class="mtx">
+            <thead><tr><th>Field</th><th>Source</th><th>What the page may say</th></tr></thead>
+            <tbody>
+              <tr><td>Body mass</td><td>PanTHERIA</td><td>A mean, or a range when the source publishes one</td></tr>
+              <tr><td>Head-body length</td><td>PanTHERIA</td><td>A mean</td></tr>
+              <tr><td>Gestation</td><td>PanTHERIA</td><td>Days, with a note where implantation is delayed</td></tr>
+              <tr><td>Litter size</td><td>PanTHERIA</td><td>Typical count</td></tr>
+              <tr><td>Age at first birth</td><td>PanTHERIA</td><td>Days or years, as the source records it</td></tr>
+              <tr><td>Home range</td><td>PanTHERIA</td><td>Square kilometres</td></tr>
+              <tr><td>Lifespan</td><td>PanTHERIA</td><td>Maximum recorded, in years</td></tr>
+              <tr><td>Elevation</td><td>IUCN</td><td>Metres above sea level</td></tr>
+              <tr><td>Population</td><td>IUCN</td><td>Mature individuals, with the assessment year</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:22px">PanTHERIA reports means. Where it does, the page writes <em>about</em> and leaves it there rather than inventing a spread around the mean. A range appears only where the source publishes a range.</p>
+
+        <h2 style="margin-top:52px">What a figure has to survive</h2>
+        <p>Five conditions, applied to every number:</p>
+        <ol style="margin-top:18px;padding-left:22px;color:var(--text-soft);line-height:1.78">
+          <li style="margin-bottom:10px">It exists in one of the five sources.</li>
+          <li style="margin-bottom:10px">It carries a citation pointing at a reference printed on the same page.</li>
+          <li style="margin-bottom:10px">That reference resolves: a DOI confirmed against Crossref, or a link that returns the paper.</li>
+          <li style="margin-bottom:10px">It agrees with the prose. Every number in the body and in the questions below the article is traced back to the data block; a figure that appears in the text but not in the data fails the build.</li>
+          <li>It agrees with the source statement. A source the site does not display is not claimed as a source.</li>
+        </ol>
+
+        <h2 style="margin-top:52px">When two sources disagree</h2>
+        <p>Disagreement is recorded rather than resolved in silence. Three cases are live on the site now.</p>
+        <p><b>Countries of occurrence.</b> For the African bush elephant the IUCN assessment lists 22 countries and the Mammal Diversity Database lists 34, with the difference concentrated in West Africa and probably reflecting historical rather than current range. For the tiger it is 10 against 11, the database still listing Laos after the 2021 assessment removed it. For the chimpanzee it is 21 against 20, with Angola present in the assessment and absent from the database. The pages follow the IUCN assessment, because it is the authority on status and range, and the divergence stays in the project record.</p>
+        <p><b>Gestation in the polar bear.</b> PanTHERIA records 64.66 days, which is active gestation. The page gives eight months, which is the interval from mating to birth once delayed implantation is counted. Both figures describe the same animal at different points in the process. The build carries an explicit exception for this pair so the difference is not reported as an error every time it runs.</p>
+        <p><b>Taxonomy.</b> Where taxonomists disagree, the site follows one authority, states which version, and does not average the two.</p>
+
+        <h2 style="margin-top:52px">What runs before a page is published</h2>
+        <p>The build renders every page in memory, runs four families of checks against that output, and writes nothing to disk unless all of them pass. A failure leaves the previous version live instead of publishing a partial one.</p>
+        <div class="table-wrap">
+          <table class="mtx">
+            <thead><tr><th>Check</th><th>What it looks for</th></tr></thead>
+            <tbody>
+              <tr><td>Data</td><td>Field names outside the nine, citations pointing past the end of a reference list, coordinates outside the map, placeholder text</td></tr>
+              <tr><td>Content</td><td>Summary and body contradicting each other; a sentence that would still be true with the species name swapped out; numbers in the prose with no home in the data; seven classes of writing tic, including subjective adjectives, stock phrases and vague time references</td></tr>
+              <tr><td>Search</td><td>Duplicate titles or descriptions, more than one H1, a canonical that does not match the page, missing alt text or image dimensions, links that 404, a sitemap that disagrees with the pages</td></tr>
+              <tr><td>Source freshness</td><td>An IUCN snapshot older than 180 days raises a warning; older than 365 days stops the build</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:22px">Separately, the recorded figures are compared against PanTHERIA and the database on every run. A measurement that falls outside the published range by more than five per cent is reported, and either the page or the exception list has to change.</p>
+
+        <h2 style="margin-top:52px">What this method cannot do</h2>
+        <p>It cannot observe. Nobody here has watched a snow leopard cross a ridge in the Tien Shan. The site reports what institutions measured, and it is worth being plain about the difference between that and field experience.</p>
+        <p>It cannot adjudicate taxonomy. Where specialists disagree, one authority is followed and named; the disagreement is not settled here.</p>
+        <p>It cannot replace review by a specialist. The checks catch arithmetic, citation and consistency errors. They do not catch a plausible reading of a paper that happens to be wrong.</p>
+        <p>And it cannot make a figure more certain than its source. A number with a wide confidence interval in PanTHERIA arrives here with the same interval.</p>
+
+        <h2 style="margin-top:52px">Challenging a figure</h2>
+        <p>If a number on this site is wrong, the fastest correction is a message naming the page and the source that contradicts it. Corrections that arrive with a citation are applied and the review date on the page changes. Corrections without one are checked against the five sources first. The address is on the <a href="about.html" style="border-bottom:1px solid var(--gold);color:var(--gold)">about page</a>, and the same route applies to <a href="taxonomy.html" style="border-bottom:1px solid var(--gold);color:var(--gold)">any account on the site</a>.</p>
+
+      </div>
+    </div>
+  </section>
+</main>`
+});
+
 const notFound = page({
   title: 'Page not found — World Mammals',
   description: 'The page you were looking for does not exist. Browse the species index instead.',
@@ -737,6 +855,7 @@ const about = page({
           <h2 style="margin-top:48px">How accounts are built</h2>
           <p>Taxonomy and the species count follow the Mammal Diversity Database v2.5 (CC BY 4.0), which currently recognises ${TOTAL_SPECIES_TXT} species. Conservation status and national distribution come from the IUCN Red List, captured at the date shown on each page. Life-history figures — body mass, length, gestation, litter size, home range — are drawn from PanTHERIA (Jones et al. 2009) and checked against the literature cited at the foot of every account. The distribution basemap is Natural Earth, which is in the public domain.</p>
           <p>Every number in the sidebar carries a citation. Where a figure is uncertain, the page gives a range and says so, rather than rounding it into false precision. Where two sources disagree, the page says that too.</p>
+          <p>The full sequence — the five sources, the nine fields a figure may occupy, and the checks it has to survive before publication — is set out in the <a href="method.html" style="border-bottom:1px solid var(--gold);color:var(--gold)">method</a>.</p>
 
           <h2 style="margin-top:48px">What is not here yet</h2>
           <p>${nWordCap} accounts are complete. The remaining ${(TOTAL_SPECIES - nAccounts).toLocaleString('en-US')} species are in preparation, and the template will not be extended to them until it has been tested against search results for the first ${nWord}.</p>
@@ -852,7 +971,8 @@ const outputs = [
   { file: 'taxonomy.html', html: taxonomy },
   { file: 'about.html', html: about },
   { file: '404.html', html: notFound },
-  { file: 'privacy.html', html: privacy }
+  { file: 'privacy.html', html: privacy },
+  { file: 'method.html', html: methodPage }
 ];
 data.species.forEach((s) => {
   outputs.push({ file: 'species/' + s.slug + '.html', html: speciesPage(s) });
@@ -864,7 +984,7 @@ outputs.forEach((o) => {
 });
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'taxonomy', 'about', 'privacy'].concat(data.species.map((s) => 'species/' + s.slug));
+const urls = ['', 'taxonomy', 'about', 'method', 'privacy'].concat(data.species.map((s) => 'species/' + s.slug));
 
 const seo = checkSeo(outputs, {
   site: SITE,
@@ -947,6 +1067,7 @@ ${data.species
 
 - [Taxonomy](${SITE}/taxonomy): the 27 living orders of Mammalia and every account on the site.
 - [About and sources](${SITE}/about): how accounts are built, what each source provides, and how to report an error.
+- [Method](${SITE}/method): the five sources, the nine permitted fields, and the checks a figure must pass before publication.
 - [Privacy](${SITE}/privacy): no cookies, no analytics, no third-party scripts.
 
 ## Optional

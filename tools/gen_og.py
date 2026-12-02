@@ -153,6 +153,7 @@ for sp in data["species"]:
 draw_og("home", "hero-orca.jpg", "A field guide to the mammals", "6,904 species, one account at a time")
 draw_og("taxonomy", None, "Every account, by order", "The 27 living orders of Mammalia")
 draw_og("about", None, "How these accounts are built", "Five sources. Every figure cited.")
+draw_og("method", None, "How a number gets here", "Five sources, nine fields, four checks")
 draw_og("privacy", None, "Privacy", "No cookies, no analytics, no tracking")
 
 print(f"\n已写入 {OUT_DIR}")
