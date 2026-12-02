@@ -768,10 +768,12 @@ const privacy = page({
     <div class="wrap">
       <div class="prose" style="max-width:66ch">
       <p>This site does not set cookies, does not run analytics, and does not ask you for personal information. There is no account system and no contact form.</p>
+      <p style="margin-top:20px">Because nothing is stored on your device and no identifier is created, there is no consent banner. There is nothing to consent to.</p>
       <h2 style="margin-top:44px">Server logs</h2>
-      <p>Our hosting provider records standard access logs, including IP address, browser type and the page requested. These are retained for security and troubleshooting and are not combined with any other data.</p>
+      <p>This site is served by Cloudflare, which records standard access logs: IP address, browser type, the page requested and the response status. Cloudflare retains these briefly for security and abuse prevention. We do not combine them with any other data and do not build profiles from them.</p>
       <h2 style="margin-top:44px">Third parties</h2>
-      <p>Photographs are served from Pexels. Links in reference lists point to publishers and to the IUCN Red List; those sites have their own privacy policies. We do not embed tracking pixels or third-party scripts.</p>
+      <p>Photographs are hosted on this site. They were licensed from Pexels, and the photographer is credited on each account. Links in reference lists point to publishers and to the IUCN Red List; those sites have their own privacy policies. We do not embed tracking pixels or third-party scripts.</p>
+      <p style="margin-top:20px">Cloudflare may set a short-lived security cookie when it needs to tell a browser apart from an automated client. That cookie is used only for that check — not for advertising, analytics or profiling.</p>
       <h2 style="margin-top:44px">Advertising</h2>
       <p>This site currently carries no advertising. If advertising is introduced, this page will be updated before any ad code is deployed, and the change will be described here.</p>
       <h2 style="margin-top:44px">Contact</h2>
