@@ -214,6 +214,11 @@ ${footer(base)}
 
 /* ---------------- home ---------------- */
 
+const NUMWORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const nAccounts = data.species.length;
+const nWord = NUMWORD[nAccounts] || String(nAccounts);
+const nWordCap = nWord.charAt(0).toUpperCase() + nWord.slice(1);
+
 const featured = data.species.map((s) => `
     <a class="card reveal" href="species/${s.slug}.html">
       <div class="card-media">
@@ -296,9 +301,9 @@ const home = page({
       <div class="section-head">
         <div>
           <p class="eyebrow">Selected accounts</p>
-          <h2 class="section-title">Three species, three pressures.</h2>
+          <h2 class="section-title">${nWordCap} accounts, ${nWord} pressures.</h2>
         </div>
-        <p>One lives where the air is thin, one where the space is running out, one in every ocean at once. All three are losing ground for different reasons.</p>
+        <p>A cat that hunts above the tree line, an elephant that needs room to walk, an orca that ranges every ocean. Each account ends the same way: where the animal still lives, and how much of that is left.</p>
       </div>
       <div class="cards">${featured}
       </div>
@@ -395,7 +400,7 @@ const taxonomy = page({
     <div class="wrap">
       <p class="eyebrow">Index</p>
       <h1 class="display" style="font-size:clamp(2.2rem,5vw,4rem);margin:16px 0 22px">Species &amp; taxonomy</h1>
-      <p class="lede">Accounts are added order by order. Three are complete; the rest of the class is in preparation.</p>
+      <p class="lede">Accounts are added order by order. ${nWordCap} are complete; the rest of the class is in preparation.</p>
     </div>
   </section>
 
@@ -407,8 +412,8 @@ const taxonomy = page({
   </section>
 
   <section class="wrap" style="padding-bottom:clamp(50px,7vw,90px)">
-    <div class="side-title" style="margin-bottom:18px"><span data-count>3</span> accounts</div>
-    <div class="related-grid" style="grid-template-columns:repeat(2,1fr);margin-top:0">${speciesRows}
+    <div class="side-title" style="margin-bottom:18px"><span data-count>${nAccounts}</span> accounts</div>
+    <div class="related-grid two-up" style="margin-top:0">${speciesRows}
     </div>
     <p data-empty style="display:none;color:var(--dim);font-size:14px;padding:30px 0">No account matches that name yet.</p>
   </section>

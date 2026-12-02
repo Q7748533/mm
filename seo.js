@@ -115,6 +115,12 @@ function checkSeo(pages, opts) {
     if (!/<html lang="[a-z]{2}(-[A-Za-z]+)?"/.test(html)) err(at, 'html 标签缺少合法的 lang 属性');
     if (!/<meta name="viewport"/.test(html)) err(at, '缺少 viewport meta');
 
+    // 内联的布局属性会盖掉媒体查询。分类页曾因此把两列网格写死在手机上，撑破视口。
+    const inlineLayout = html.match(/style="[^"]*grid-template-columns\s*:/);
+    if (inlineLayout) {
+      err(at, '内联样式里写了 grid-template-columns，会覆盖断点，手机上会横向溢出');
+    }
+
     const ogImage = one(html, /property="og:image" content="([^"]*)"/);
     if (!ogImage) err(at, '缺少 og:image');
     else if (!/^https:\/\/[^\s]+$/.test(ogImage)) err(at, `og:image 必须是绝对 URL：${ogImage}`);

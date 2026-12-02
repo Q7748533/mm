@@ -17,6 +17,7 @@
     "cards": "python tools/gen_cards.py",
     "og": "python tools/gen_og.py",
     "audit": "node tools/audit-live.js",
+    "mobile": "node tools/check-mobile.js",
     "preview": "python -m http.server 5188 --directory dist --bind 127.0.0.1"
   }
 }

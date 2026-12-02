@@ -82,6 +82,13 @@ const cases = [
     return p;
   }, true],
   ['从 sitemap 移除页面', (p) => p, true, { dropSitemap: 'species/orca' }],
+  ['内联 grid-template-columns', (p) => {
+    at(p, 'taxonomy.html').html = at(p, 'taxonomy.html').html.replace(
+      'class="related-grid two-up"',
+      'class="related-grid" style="grid-template-columns:repeat(2,1fr)"'
+    );
+    return p;
+  }, true],
   ['og:image 指向不存在的文件', (p) => {
     at(p, 'index.html').html = at(p, 'index.html').html.replace(
       /property="og:image" content="[^"]*"/,

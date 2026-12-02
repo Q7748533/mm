@@ -247,6 +247,24 @@ npm run audit
 
 **线上特有的坑**：Cloudflare 的「电子邮件混淆」（Scrape Shield）会把页面里的邮箱地址——包括 `mailto:` 链接和正文里的裸地址——改写成 `/cdn-cgi/l/email-protection#...`，而该路径在 Pages 自定义域名下返回 404，链接直接死掉。修法是把地址包在 `<!--email_off-->` 和 `<!--/email_off-->` 之间。新增带邮箱的页面时别忘了这一层。
 
+### 移动端布局检查
+
+```bash
+npm run preview   # 另开一个终端
+npm run mobile
+```
+
+用 CDP 把 11 个页面在 360 / 390 / 414 三个宽度下各打开一次，量 `scrollWidth` 是否超过视口，超了就直接报出是哪个元素撑的。
+
+**为什么需要单独一个检查**：桌面闸门只读 HTML 结构，看不出「手机上横向溢出」。分类页曾把 `grid-template-columns:repeat(2,1fr)` 写进内联样式——内联样式优先级高于媒体查询，`@media (max-width:720px)` 里的一列规则永远不生效，手机上强行两列，直接撑破屏幕。
+
+两条由此定下的规矩：
+
+1. **受断点控制的布局属性不许写在 `style=""` 里**。`seo.js` 现在会拦内联的 `grid-template-columns`。
+2. **测量要用 `mobile: false`**。`Emulation.setDeviceMetricsOverride` 带 `mobile: true` 时，Chrome 会把超宽页面整体缩小去适配，溢出被藏起来，量不出问题——我第一次就是这么被骗过的。
+
+另外注意：`msedge --headless --window-size=360,900 --screenshot` **不可信**。Windows 有最小窗口宽度，实际视口比 360 宽，截图却按 360 裁，看起来像溢出，其实是假象。要截图就用 CDP 的 `setDeviceMetricsOverride`。
+
 ### 几个线上才成立的约束
 
 - **URL 不带 `.html`**。`/species/tiger` 而不是 `/species/tiger.html`。构建时会统一改写，闸门里也有两条检查（站内链接带 `.html` 直接拦截、canonical 必须与本页 URL 一致）。
