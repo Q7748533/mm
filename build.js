@@ -1079,9 +1079,22 @@ copyDir(path.join(ROOT, 'public', 'assets'), path.join(DIST, 'assets'));
 });
 outputs.forEach((o) => fs.writeFileSync(path.join(DIST, o.file), o.html));
 
+// lastmod 必须是内容真实的修改日期。全部写成构建当天，Google 会判定不可靠并整体忽略。
+// 物种页用各自的 updated；首页/分类/关于都由物种数据生成，取最新物种的日期。
+const SPECIES_UPDATED = data.species.map((s) => s.updated).filter(Boolean).sort().pop() || today;
+const PAGE_UPDATED = { method: '2026-12-03', privacy: '2026-12-02' };
+
+function lastmodFor(u) {
+  if (u.startsWith('species/')) {
+    const s = data.species.find((x) => x.slug === u.slice('species/'.length));
+    return (s && s.updated) || SPECIES_UPDATED;
+  }
+  return PAGE_UPDATED[u] || SPECIES_UPDATED;
+}
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${SITE}/${u}</loc><lastmod>${today}</lastmod><priority>${u === '' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${SITE}/${u}</loc><lastmod>${lastmodFor(u)}</lastmod><priority>${u === '' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
 </urlset>`;
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap);
