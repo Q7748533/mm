@@ -33,12 +33,19 @@ def font(path, size):
 data = json.load(open(os.path.join(ROOT, "data", "species.json"), encoding="utf-8"))
 
 
-def cover(img, w, h):
+# 每张图的取景位置。竖版卡片按高度铺满，横向会裁掉很多，
+# 主体偏向一侧时必须给横向值，否则会把头切掉。
+FOCUS = {
+    "hero-black-rhino.jpg": (0.10, 0.42),
+}
+
+
+def cover(img, w, h, fx=0.5, fy=0.42):
     s = max(w / img.width, h / img.height)
     nw, nh = int(img.width * s + 0.5), int(img.height * s + 0.5)
     img = img.resize((nw, nh), Image.LANCZOS)
-    left = (nw - w) // 2
-    top = int((nh - h) * 0.42)
+    left = int((nw - w) * fx)
+    top = int((nh - h) * fy)
     return img.crop((left, top, left + w, top + h))
 
 
@@ -67,7 +74,8 @@ def draw_card(sp):
     hero = os.path.join(IMG_DIR, sp["hero"])
     if os.path.exists(hero):
         im = Image.open(hero).convert("RGB")
-        canvas.paste(cover(im, W, H), (0, 0))
+        fx, fy = FOCUS.get(sp["hero"], (0.5, 0.42))
+        canvas.paste(cover(im, W, H, fx, fy), (0, 0))
 
     black = Image.new("RGB", (W, H), (10, 10, 11))
     canvas = Image.composite(black, canvas, MASK)

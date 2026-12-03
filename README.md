@@ -39,14 +39,32 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 
 ### 加新物种的流程
 
-```
-1. 查 IUCN 官方页 → 写入 data/iucn.json（等级、criteria、评估日期、国家、成熟个体数、趋势）
-2. 查 PanTHERIA → 确认有哪些字段有值（-999 表示缺失）
-3. 只把有值的字段写进 facts，label 用上面九个标准名
+**数据**
+
+1. 查 IUCN 官方页 → 写入 `data/iucn.json`（等级、criteria、评估日期、国家、成熟个体数、趋势、世代长度）
+   - IUCN 把「extant resident」和「extant & reintroduced」分开列，两个都要抓，分别写进 `countriesExtant` / `countriesReintroduced`
+   - 海拔上下限为空是常态，**空就不写 Elevation**，别从别处补
+2. 查 PanTHERIA → 确认哪些字段有值（`-999` 表示缺失）
+3. 只把有值的字段写进 `facts`，label 用上面九个标准名
 4. 正文和 FAQ 里的数字必须与 facts 一致，或不写具体数字
-5. 跑 npm run build，闸门会拦住越界字段
-6. 跑 npm run verify-data 和 npm run verify-iucn 复核
-```
+5. 参考文献全部带 DOI 或可访问链接，DOI 必须过 Crossref 反查
+
+**素材**
+
+6. 头图放 `public/assets/img/hero-<slug>.jpg`（1920 宽），然后 `npm run images` 生成 webp 三档
+7. `heroPos` 决定取景。竖长容器会横向裁掉一大半，主体偏一侧时一定要调——写完先截图看头有没有被切
+8. 重跑 `python tools/fetch_mdd.py`。`data/mdd.json` 是预抽取的子集，不重跑 `verify-mdd` 会报「MDD 中没有匹配到该物种」
+9. `npm run og` 生成 1200×630 的 OG 卡（`FOCUS` 里可能要补取景）
+10. `npm run cards` 生成 1080×1350 的 Pinterest 卡（`FOCUS` 里可能要补**横向**取景值）
+
+**校验**
+
+11. `npm run build` —— 闸门会拦住越界字段、超长 description、不存在的 og:image
+12. `npm run verify-data`（PanTHERIA 区间）、`npm run verify-iucn`（国家比对）、`npm run verify-mdd`（分类交叉核对）、`npm run verify-refs`（DOI）
+13. `npm run mobile` —— 新页面在三个宽度下不许横向溢出
+14. 部署后 `npm run audit` —— 这一步会抓「分享卡片没生成」这类静态资源缺口，本地闸门查不到
+
+**两个容易忘的**：`llms.txt` 和 `sitemap.xml` 由构建自动收录，不用手动改；但 OG 卡和分享卡是预生成文件，不重跑就一直是旧的。
 
 ## 离线数据（不进仓库）
 
