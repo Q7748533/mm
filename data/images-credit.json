@@ -18,25 +18,117 @@
     }
   },
   "photos": [
-    { "file": "hero-snow-leopard.jpg", "license": "pexels", "id": 267074, "page": "https://www.pexels.com/photo/267074/", "used": "雪豹头图 + 卡片" },
-    { "file": "hero-elephant.jpg", "license": "pexels", "id": 17081254, "page": "https://www.pexels.com/photo/17081254/", "used": "草原象头图" },
-    { "file": "hero-orca.jpg", "license": "pexels", "id": 34300244, "page": "https://www.pexels.com/photo/34300244/", "used": "虎鲸头图 + 首页 hero" },
-    { "file": "banner-quiet-sea.jpg", "license": "pexels", "id": 35659875, "page": "https://www.pexels.com/photo/35659875/", "used": "首页中段横幅" },
-    { "file": "hero-polar-bear.jpg", "license": "pexels", "id": 29645467, "page": "https://www.pexels.com/photo/29645467/", "used": "北极熊头图" },
-    { "file": "hero-giant-panda.jpg", "license": "pexels", "id": 31097566, "page": "https://www.pexels.com/photo/31097566/", "used": "大熊猫头图" },
-    { "file": "hero-tiger.jpg", "license": "pexels", "id": 16878274, "page": "https://www.pexels.com/photo/16878274/", "used": "虎头图" },
-    { "file": "hero-chimpanzee.jpg", "license": "pexels", "id": 22589266, "page": "https://www.pexels.com/photo/22589266/", "used": "黑猩猩头图" }
+    {
+      "file": "hero-snow-leopard.jpg",
+      "license": "pexels",
+      "id": 267074,
+      "page": "https://www.pexels.com/photo/267074/",
+      "used": "雪豹头图 + 卡片"
+    },
+    {
+      "file": "hero-elephant.jpg",
+      "license": "pexels",
+      "id": 17081254,
+      "page": "https://www.pexels.com/photo/17081254/",
+      "used": "草原象头图"
+    },
+    {
+      "file": "hero-orca.jpg",
+      "license": "pexels",
+      "id": 34300244,
+      "page": "https://www.pexels.com/photo/34300244/",
+      "used": "虎鲸头图 + 首页 hero"
+    },
+    {
+      "file": "banner-quiet-sea.jpg",
+      "license": "pexels",
+      "id": 35659875,
+      "page": "https://www.pexels.com/photo/35659875/",
+      "used": "首页中段横幅"
+    },
+    {
+      "file": "hero-polar-bear.jpg",
+      "license": "pexels",
+      "id": 29645467,
+      "page": "https://www.pexels.com/photo/29645467/",
+      "used": "北极熊头图"
+    },
+    {
+      "file": "hero-giant-panda.jpg",
+      "license": "pexels",
+      "id": 31097566,
+      "page": "https://www.pexels.com/photo/31097566/",
+      "used": "大熊猫头图"
+    },
+    {
+      "file": "hero-tiger.jpg",
+      "license": "pexels",
+      "id": 16878274,
+      "page": "https://www.pexels.com/photo/16878274/",
+      "used": "虎头图"
+    },
+    {
+      "file": "hero-chimpanzee.jpg",
+      "license": "pexels",
+      "id": 22589266,
+      "page": "https://www.pexels.com/photo/22589266/",
+      "used": "黑猩猩头图"
+    },
+    {
+      "file": "hero-black-rhino.jpg",
+      "license": "pexels",
+      "id": 16045070,
+      "page": "https://www.pexels.com/photo/16045070/",
+      "used": "黑犀牛头图"
+    }
   ],
   "generated": [
-    { "file": "cmp-snow-leopard.png", "license": "generated", "used": "雪豹体型对比" },
-    { "file": "cmp-elephant.png", "license": "generated", "used": "草原象体型对比" },
-    { "file": "cmp-orca.png", "license": "generated", "used": "虎鲸体型对比" },
-    { "file": "cmp-polar-bear.png", "license": "generated", "used": "北极熊体型对比" },
-    { "file": "cmp-giant-panda.png", "license": "generated", "used": "大熊猫体型对比" },
-    { "file": "cmp-tiger.png", "license": "generated", "used": "虎体型对比" },
-    { "file": "cmp-chimpanzee.png", "license": "generated", "used": "黑猩猩体型对比" }
+    {
+      "file": "cmp-snow-leopard.png",
+      "license": "generated",
+      "used": "雪豹体型对比"
+    },
+    {
+      "file": "cmp-elephant.png",
+      "license": "generated",
+      "used": "草原象体型对比"
+    },
+    {
+      "file": "cmp-orca.png",
+      "license": "generated",
+      "used": "虎鲸体型对比"
+    },
+    {
+      "file": "cmp-polar-bear.png",
+      "license": "generated",
+      "used": "北极熊体型对比"
+    },
+    {
+      "file": "cmp-giant-panda.png",
+      "license": "generated",
+      "used": "大熊猫体型对比"
+    },
+    {
+      "file": "cmp-tiger.png",
+      "license": "generated",
+      "used": "虎体型对比"
+    },
+    {
+      "file": "cmp-chimpanzee.png",
+      "license": "generated",
+      "used": "黑猩猩体型对比"
+    },
+    {
+      "file": "cmp-black-rhino.png",
+      "license": "generated",
+      "used": "黑犀牛体型对比"
+    }
   ],
   "basemap": [
-    { "file": "world-land.svg", "license": "naturalearth", "used": "分布图底图，仅海岸线" }
+    {
+      "file": "world-land.svg",
+      "license": "naturalearth",
+      "used": "分布图底图，仅海岸线"
+    }
   ]
 }
