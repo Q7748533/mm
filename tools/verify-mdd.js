@@ -49,10 +49,10 @@ function norm(s) {
 const KNOWN = {
   'african-bush-elephant': {
     onlyMdd: [
-      'benin', 'burkina faso', "côte d'ivoire", 'eswatini', 'ghana', 'guinea',
+      'benin', 'burkina faso', "côte d'ivoire", 'ghana', 'guinea',
       'guinea-bissau', 'liberia', 'niger', 'senegal', 'sierra leone', 'togo'
     ],
-    why: 'IUCN 只计 resident（22）；布基纳法索仅为 passage、埃斯瓦蒂尼为重引入、西非诸国未列为 resident'
+    why: '页面按 resident + 重引入（23）；MDD 多出的是仅 passage 的布基纳法索与未列为 resident 的西非诸国'
   },
   tiger: {
     onlyMdd: ['laos'],

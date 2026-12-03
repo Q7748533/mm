@@ -83,13 +83,18 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 
 | 物种 | 页面（IUCN） | MDD | 差异与原因 |
 |---|---|---|---|
-| 草原象 | 22 国 | 34 国 | MDD 多 12 国：Benin、Burkina Faso、Côte d'Ivoire、Eswatini、Ghana、Guinea、Guinea-Bissau、Liberia、Niger、Senegal、Sierra Leone、Togo。IUCN 评估里这 22 国是 **Extant (resident)**；Burkina Faso 只列在 **Extant (passage)**，Eswatini 列在 **Extant & Reintroduced**，其余西非国家根本未列为 resident（评估正文称该物种在西非大部分地区已被清除） |
+| 草原象 | 23 国 | 34 国 | 页面 = IUCN 的 **Extant (resident) 22 国** + **Extant & Reintroduced 1 国**（Eswatini）。MDD 多出 11 国：Benin、Burkina Faso、Côte d'Ivoire、Ghana、Guinea、Guinea-Bissau、Liberia、Niger、Senegal、Sierra Leone、Togo。Burkina Faso 在 IUCN 只列 **Extant (passage)**，其余西非国家根本未列为 resident |
 | 虎 | 10 国 | 11 国 | MDD 多 Laos。IUCN 评估把老挝列在 **Extinct** 名单里，不是「未列」也不是「疑似」——两者对同一事实的判断不同 |
 | 黑猩猩 | 21 国 | 20 国 | 页面多 Angola。IUCN 评估把安哥拉列为 **Extant (resident)**；MDD 完全没有这个国家。另外 Benin、Burkina Faso、Togo 在 IUCN 属 **Possibly Extinct**，页面已在分布说明里写明 |
 
 **处理原则**：以 IUCN 为主源（保护状态与分布的权威），页面跟 IUCN，三处均在物种页的分布说明里写明，不静默取舍。
 
-**口径不一致（已知，未改）**：草原象的 22 只算 resident，重引入的 Eswatini 不计；黑犀牛的 12 国则把 5 个重引入国算进去了。两页各自说明了口径，但站内尚未统一。改草原象为 23 国会牵动标题、FAQ、正文与地图，暂缓。
+**口径（已统一）**：页面一律按「resident + 重引入」计数，passage 不计。
+
+- 草原象 23 = 22 resident + Eswatini（重引入）；Burkina Faso 仅 passage，不计
+- 黑犀牛 12 = 7 resident + 5 重引入
+
+两页的分布说明都写明了这条规则。
 
 **校验**：`verify-mdd.js` 里 `KNOWN` 表登记了这三处，命中只提示不报警；出现新的国家差异仍会报警（已用注入假国家的方式验证）。
 

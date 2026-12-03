@@ -445,7 +445,7 @@
         },
         {
           "id": "range",
-          "a": "Twenty-two countries south of the Sahara, from the Sahel to the Cape — but the range is no longer continuous. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya, while much of West Africa holds only small, isolated herds that no longer connect to their neighbours.",
+          "a": "Twenty-three countries south of the Sahara, from the Sahel to the Cape — but the range is no longer continuous. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya, while much of West Africa holds only small, isolated herds that no longer connect to their neighbours.",
           "src": [
             3
           ]
@@ -498,7 +498,7 @@
         }
       ],
       "range": {
-        "headline": "22 countries south of the Sahara",
+        "headline": "23 countries south of the Sahara",
         "countries": [
           "Angola",
           "Botswana",
@@ -507,6 +507,7 @@
           "Chad",
           "DR Congo",
           "Eritrea",
+          "Eswatini",
           "Ethiopia",
           "Kenya",
           "Malawi",
@@ -523,7 +524,7 @@
           "Zambia",
           "Zimbabwe"
         ],
-        "note": "Found in savanna, bushveld and forest edge from the Sahel to the Cape. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya. The species has been extirpated from much of West Africa, where surviving herds are small, isolated and in several cases no longer genetically connected to their neighbours. The figure of 22 is the number of countries with resident populations in the 2021 assessment. Eswatini carries a reintroduced population and Burkina Faso records passage only, so neither is counted; historically the range was considerably wider.",
+        "note": "Found in savanna, bushveld and forest edge from the Sahel to the Cape. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya. The species has been extirpated from much of West Africa, where surviving herds are small, isolated and in several cases no longer genetically connected to their neighbours. The figure of 23 counts the countries with resident populations in the 2021 assessment, plus Eswatini, where the species was reintroduced. Burkina Faso records passage only and is not counted; historically the range was considerably wider.",
         "points": [
           {
             "lat": -22.0,
@@ -588,7 +589,7 @@
           "id": "overview",
           "title": "Overview",
           "paras": [
-            "The African bush elephant is the largest living land animal. A mature male weighs several tonnes; the heaviest recorded individuals far exceed that. It occupies open savanna, bushveld and forest margins across 22 countries south of the Sahara.",
+            "The African bush elephant is the largest living land animal. A mature male weighs several tonnes; the heaviest recorded individuals far exceed that. It occupies open savanna, bushveld and forest margins across 23 countries south of the Sahara.",
             "The 2016 Great Elephant Census counted roughly 352,000 savanna elephants — a decline of about 30 per cent in seven years, driven almost entirely by poaching. Estimates for the species as a whole now sit near 415,000. It was reclassified from Vulnerable to Endangered in 2021, in the same assessment that listed the forest elephant as Critically Endangered.",
             "Elephants are among the few large mammals that modify their own habitat at scale. They push over trees, dig for water in dry riverbeds, and maintain the short-grass patches that grazing species depend on. Remove them and the savanna closes into scrub within a couple of decades — a change that is difficult and expensive to reverse."
           ]
