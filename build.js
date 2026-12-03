@@ -1158,3 +1158,18 @@ ${data.species
 fs.writeFileSync(path.join(DIST, 'llms.txt'), llms);
 
 console.log(`\nbuilt: ${outputs.length} pages`);
+
+// 构建结束打印当前规模。文档（README / PROJECT-SUMMARY）里的这些数字是手写的，
+// 加物种后容易忘改——照着这行抄就行。
+{
+  const wordCounts = data.species.map((s) =>
+    (s.sections || []).reduce(
+      (n, sec) => n + (sec.paras || []).reduce((m, p) => m + p.split(/\s+/).filter(Boolean).length, 0),
+      0
+    )
+  );
+  const avg = Math.round(wordCounts.reduce((a, b) => a + b, 0) / wordCounts.length);
+  console.log(
+    `规模：${data.species.length} 物种 / ${outputs.length} 页 / ${urls.length} 条可索引 URL / 平均 ${avg.toLocaleString('en-US')} 词`
+  );
+}
