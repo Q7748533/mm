@@ -88,6 +88,19 @@ const COMPARE = {
   }
 }
 
+// 分享卡的路径是 share-card.js 在浏览器里按 slug 拼出来的，构建过程看不到它。
+// 少一张只会静默 404，所以在这里拦。OG 卡不用单独守——SEO 闸门会检查 og:image 文件是否存在。
+{
+  const missingShare = data.species
+    .map((s) => s.slug)
+    .filter((slug) => !fs.existsSync(path.join(ROOT, 'public', 'assets', 'share', slug + '.jpg')));
+  if (missingShare.length) {
+    console.error(`缺少分享卡片：${missingShare.join(', ')}`);
+    console.error('运行 npm run cards 生成 1080×1350 的 Pinterest 卡。');
+    process.exit(1);
+  }
+}
+
 const HUMAN_MARKUP = `
   <circle cx="0" cy="1.63" r="0.10"/>
   <path d="M-0.19 1.50 L0.19 1.50 L0.15 0.92 L-0.15 0.92 Z"/>

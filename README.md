@@ -2,7 +2,8 @@
 
 英文哺乳动物物种百科站的第一版原型。域名：worldmammals.com
 
-包含 12 个页面：首页、分类索引页、关于页、7 个物种页、以及 404 / sitemap 等。
+包含 14 个页面：首页、分类索引页、关于页、方法页、隐私页、8 个物种页，以及 404 页。
+`sitemap.xml`、`robots.txt`、`llms.txt` 由构建时生成，不手写。
 
 数据核验记录见 `data/DATA-SOURCES.md`，里面记了每个数字的来源、已修正的错误、以及仍不确定的表述。
 
@@ -60,6 +61,9 @@ Age at first birth / Home range / Lifespan / Elevation / Population
     - 人物从已有对比图裁出来（`tools/make_compare_one.py` 会自动找），横向按实测头体长缩放，纵向按合理肩高校正
     - 漏登记会**直接中断构建**，不会再静默少一块——这条守卫是黑犀牛漏图之后加的
     - 图片宽高由构建时读 PNG 头得出，不再依赖 `data/compare.json` 那张手写表
+
+第 9–11 步的产物都有构建期守卫：OG 卡由 SEO 闸门查、分享卡和对比图在 `build.js` 里直接 `exit 1`。
+漏了就构建不过，不会等到线上才发现 404。
 
 **校验**
 
@@ -293,7 +297,7 @@ npm run mobile
 - **`public/_headers`** 控制缓存：图片 30 天、CSS/JS 1 天、HTML 每次校验。改文件名没加 hash，所以没用 `immutable`。
 - **`dist/` 不进仓库**，由构建生成。别用 GitHub Pages 直接托管，它没有 `_headers` 也没有自动构建。
 
-上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成，11 条 URL）。
+上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成，13 条 URL）。
 
 ---
 
