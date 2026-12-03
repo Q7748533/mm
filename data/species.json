@@ -523,7 +523,7 @@
           "Zambia",
           "Zimbabwe"
         ],
-        "note": "Found in savanna, bushveld and forest edge from the Sahel to the Cape. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya. The species has been extirpated from much of West Africa, where surviving herds are small, isolated and in several cases no longer genetically connected to their neighbours. The figure of 22 is the number of countries with extant populations in the 2021 assessment; historically the range was considerably wider.",
+        "note": "Found in savanna, bushveld and forest edge from the Sahel to the Cape. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya. The species has been extirpated from much of West Africa, where surviving herds are small, isolated and in several cases no longer genetically connected to their neighbours. The figure of 22 is the number of countries with resident populations in the 2021 assessment. Eswatini carries a reintroduced population and Burkina Faso records passage only, so neither is counted; historically the range was considerably wider.",
         "points": [
           {
             "lat": -22.0,
@@ -1585,7 +1585,7 @@
           "China",
           "Myanmar"
         ],
-        "note": "The range once ran from Turkey to the Sea of Okhotsk and south through Java and Bali. What remains is a set of isolated populations in India, Sumatra, the Russian Far East and a handful of sites in Southeast Asia. India holds the largest number; Sumatra holds the last of the Sunda tigers. Ten is the count in the assessment. The Mammal Diversity Database lists eleven, keeping Laos, which the assessment no longer counts; where the two disagree, this page follows the assessment.",
+        "note": "The range once ran from Turkey to the Sea of Okhotsk and south through Java and Bali. What remains is a set of isolated populations in India, Sumatra, the Russian Far East and a handful of sites in Southeast Asia. India holds the largest number; Sumatra holds the last of the Sunda tigers. Ten is the count in the assessment. The Mammal Diversity Database lists eleven, keeping Laos, which the assessment lists as extinct for the species; where the two disagree, this page follows the assessment.",
         "points": [
           {
             "lat": 21.0,
@@ -1859,7 +1859,7 @@
           "Rwanda",
           "South Sudan"
         ],
-        "note": "From Senegal east to Uganda and south to Angola, in forest, woodland and forest-savanna mosaic. The range is not continuous: populations are separated by farmland, roads and rivers, and the western subspecies is the most isolated. Three countries — Benin, Burkina Faso and Togo — list the species as possibly extinct. The assessment counts twenty-one countries, Angola among them. The Mammal Diversity Database lists twenty and leaves Angola out; where the two disagree, this page follows the assessment.",
+        "note": "From Senegal east to Uganda and south to Angola, in forest, woodland and forest-savanna mosaic. The range is not continuous: populations are separated by farmland, roads and rivers, and the western subspecies is the most isolated. Three countries — Benin, Burkina Faso and Togo — list the species as possibly extinct. The assessment counts twenty-one countries and lists Angola as extant. The Mammal Diversity Database lists twenty and omits Angola entirely; where the two disagree, this page follows the assessment.",
         "points": [
           {
             "lat": 4.0,

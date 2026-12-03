@@ -43,6 +43,33 @@ function norm(s) {
   return ALIAS[k] || k;
 }
 
+// 已核实的分歧：IUCN 评估与 MDD 的国家名单不同，页面一律跟 IUCN。
+// 命中这里只做提示，不报警；出现新的国家差异照样报警。
+// 原因见 data/DATA-SOURCES.md「分布国家分歧」。
+const KNOWN = {
+  'african-bush-elephant': {
+    onlyMdd: [
+      'benin', 'burkina faso', "côte d'ivoire", 'eswatini', 'ghana', 'guinea',
+      'guinea-bissau', 'liberia', 'niger', 'senegal', 'sierra leone', 'togo'
+    ],
+    why: 'IUCN 只计 resident（22）；布基纳法索仅为 passage、埃斯瓦蒂尼为重引入、西非诸国未列为 resident'
+  },
+  tiger: {
+    onlyMdd: ['laos'],
+    why: 'IUCN 把老挝列为 Extinct，MDD 仍计为确认分布'
+  },
+  chimpanzee: {
+    onlyPage: ['angola'],
+    why: 'IUCN 把安哥拉列为 extant resident，MDD 未列该国家'
+  }
+};
+
+function sameSet(a, b) {
+  if (a.length !== b.length) return false;
+  const s = new Set(b);
+  return a.every((x) => s.has(x));
+}
+
 data.species.forEach((s) => {
   const ref = rows[s.slug];
   if (!ref) {
@@ -77,14 +104,25 @@ data.species.forEach((s) => {
     const onlyPage = [...pageSet].filter((c) => !mddSet.has(c));
     const onlyMdd = [...mddSet].filter((c) => !pageSet.has(c));
     if (onlyPage.length || onlyMdd.length) {
-      warnings.push({
-        where: s.slug,
-        msg: `国家列表与 MDD 有分歧（页面 ${pageSet.size} / MDD ${mddSet.size}）：${
-          onlyPage.length ? '仅页面有 ' + onlyPage.slice(0, 3).join(', ') : ''
-        }${onlyPage.length && onlyMdd.length ? '；' : ''}${
-          onlyMdd.length ? '仅 MDD 有 ' + onlyMdd.slice(0, 3).join(', ') : ''
-        }`
-      });
+      const known = KNOWN[s.slug];
+      const same =
+        known &&
+        sameSet(onlyPage, known.onlyPage || []) &&
+        sameSet(onlyMdd, known.onlyMdd || []);
+
+      if (same) {
+        // 已核实过的分歧。每跑一次都报，久了就没人看了，新分歧反而会被忽略。
+        console.log(`  · [${s.slug}] 已知分歧（${onlyPage.length + onlyMdd.length} 国）：${known.why}`);
+      } else {
+        warnings.push({
+          where: s.slug,
+          msg: `国家列表与 MDD 有分歧（页面 ${pageSet.size} / MDD ${mddSet.size}）：${
+            onlyPage.length ? '仅页面有 ' + onlyPage.slice(0, 3).join(', ') : ''
+          }${onlyPage.length && onlyMdd.length ? '；' : ''}${
+            onlyMdd.length ? '仅 MDD 有 ' + onlyMdd.slice(0, 3).join(', ') : ''
+          }`
+        });
+      }
     }
   }
 });

@@ -79,15 +79,19 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 
 **雪豹确认**：MDD v2.5 用 `Panthera uncia`，`Uncia` 降为亚属（`genus: Panthera, subgenus: Uncia`）。与 2017 年分类修订一致。
 
-### 分布国家分歧（3 处，均为数据源差异而非错误）
+### 分布国家分歧（3 处，均已核对 IUCN 评估原文）
 
-| 物种 | 页面（IUCN） | MDD | 差异 |
+| 物种 | 页面（IUCN） | MDD | 差异与原因 |
 |---|---|---|---|
-| 草原象 | 22 国 | 34 国 | MDD 多出 Benin、Burkina Faso、Côte d'Ivoire 等西非国家，可能含历史分布 |
-| 虎 | 10 国 | 11 国 | MDD 多出 Laos，IUCN 2021 评估已移除（老挝老虎可能功能性灭绝） |
-| 黑猩猩 | 21 国 | 20 国 | 页面多出 Angola，MDD 未列 |
+| 草原象 | 22 国 | 34 国 | MDD 多 12 国：Benin、Burkina Faso、Côte d'Ivoire、Eswatini、Ghana、Guinea、Guinea-Bissau、Liberia、Niger、Senegal、Sierra Leone、Togo。IUCN 评估里这 22 国是 **Extant (resident)**；Burkina Faso 只列在 **Extant (passage)**，Eswatini 列在 **Extant & Reintroduced**，其余西非国家根本未列为 resident（评估正文称该物种在西非大部分地区已被清除） |
+| 虎 | 10 国 | 11 国 | MDD 多 Laos。IUCN 评估把老挝列在 **Extinct** 名单里，不是「未列」也不是「疑似」——两者对同一事实的判断不同 |
+| 黑猩猩 | 21 国 | 20 国 | 页面多 Angola。IUCN 评估把安哥拉列为 **Extant (resident)**；MDD 完全没有这个国家。另外 Benin、Burkina Faso、Togo 在 IUCN 属 **Possibly Extinct**，页面已在分布说明里写明 |
 
-**处理原则**：以 IUCN 为主源（保护状态与分布的权威），MDD 的分歧记录在案，不修改页面。
+**处理原则**：以 IUCN 为主源（保护状态与分布的权威），页面跟 IUCN，三处均在物种页的分布说明里写明，不静默取舍。
+
+**口径不一致（已知，未改）**：草原象的 22 只算 resident，重引入的 Eswatini 不计；黑犀牛的 12 国则把 5 个重引入国算进去了。两页各自说明了口径，但站内尚未统一。改草原象为 23 国会牵动标题、FAQ、正文与地图，暂缓。
+
+**校验**：`verify-mdd.js` 里 `KNOWN` 表登记了这三处，命中只提示不报警；出现新的国家差异仍会报警（已用注入假国家的方式验证）。
 
 ### 亚种数据（已结构化）
 
