@@ -215,6 +215,65 @@
       ],
       "countriesUncertain": []
     },
+    "black-rhinoceros": {
+      "sciName": "Diceros bicornis",
+      "order": "Perissodactyla",
+      "family": "Rhinocerotidae",
+      "genus": "Diceros",
+      "iucn": "CR",
+      "subspecies": [
+        {
+          "name": "D. b. bicornis",
+          "author": "Linnaeus, 1758",
+          "fossil": false
+        },
+        {
+          "name": "D. b. brucii",
+          "author": "Lesson, 1842",
+          "fossil": false
+        },
+        {
+          "name": "D. b. chobiensis",
+          "author": "",
+          "fossil": false
+        },
+        {
+          "name": "D. b. keitloa",
+          "author": "Smith, 1836",
+          "fossil": false
+        },
+        {
+          "name": "D. b. ladoensis",
+          "author": "",
+          "fossil": false
+        },
+        {
+          "name": "D. b. longipes",
+          "author": "",
+          "fossil": false
+        },
+        {
+          "name": "D. b. michaeli",
+          "author": "",
+          "fossil": false
+        }
+      ],
+      "countriesConfirmed": [
+        "Angola",
+        "Botswana",
+        "Eswatini",
+        "Kenya",
+        "Malawi",
+        "Mozambique",
+        "Namibia",
+        "Rwanda",
+        "South Africa",
+        "Tanzania",
+        "Zambia",
+        "Zimbabwe"
+      ],
+      "countriesUncertain": []
+    },
     "orca": {
       "sciName": "Orcinus orca",
       "order": "Artiodactyla",

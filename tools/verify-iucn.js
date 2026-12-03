@@ -68,7 +68,9 @@ function compare(s, quiet) {
 
   if (ref.countriesExtant && Array.isArray(s.range && s.range.countries)) {
     const pageSet = new Set(s.range.countries.map(norm));
-    const iucnSet = new Set(ref.countriesExtant.map(norm));
+    // 重引入种群也算当前分布。IUCN 分开标注，页面上合并列出。
+    const iucnAll = [...ref.countriesExtant, ...(ref.countriesReintroduced || [])];
+    const iucnSet = new Set(iucnAll.map(norm));
     const onlyPage = [...pageSet].filter((c) => !iucnSet.has(c));
     const onlyIucn = [...iucnSet].filter((c) => !pageSet.has(c));
     if (onlyPage.length) {
@@ -78,7 +80,10 @@ function compare(s, quiet) {
       warnings.push({ where: s.slug, msg: `IUCN 有但页面漏掉的国家：${onlyIucn.join(', ')}` });
     }
     if (!onlyPage.length && !onlyIucn.length) {
-      say(`  ✓ ${s.slug}: 分布国家与 IUCN 完全一致（${iucnSet.size} 个）`);
+      const re = (ref.countriesReintroduced || []).length;
+      say(
+        `  ✓ ${s.slug}: 分布国家与 IUCN 完全一致（${iucnSet.size} 个${re ? `，其中 ${re} 个为重引入` : ''}）`
+      );
     }
   } else if (ref.countriesNote) {
     say(`  · ${s.slug}: ${ref.countriesNote}`);

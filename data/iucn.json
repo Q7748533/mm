@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-03",
   "source": "https://www.iucnredlist.org",
   "note": "官方 API 需 token（Cloudflare 拦截匿名请求）。此文件为官方物种页的人工抓取快照，用于构建时比对。设置 IUCN_TOKEN 环境变量后可改用 API 实时拉取。",
   "species": {
@@ -14,8 +14,18 @@
       "generationLength": 7.54,
       "trend": "Decreasing",
       "countriesExtant": [
-        "Afghanistan", "Bhutan", "China", "India", "Kazakhstan", "Kyrgyzstan",
-        "Mongolia", "Nepal", "Pakistan", "Russian Federation", "Tajikistan", "Uzbekistan"
+        "Afghanistan",
+        "Bhutan",
+        "China",
+        "India",
+        "Kazakhstan",
+        "Kyrgyzstan",
+        "Mongolia",
+        "Nepal",
+        "Pakistan",
+        "Russian Federation",
+        "Tajikistan",
+        "Uzbekistan"
       ]
     },
     "african-bush-elephant": {
@@ -29,11 +39,28 @@
       "generationLength": 25,
       "trend": "Decreasing",
       "countriesExtant": [
-        "Angola", "Botswana", "Cameroon", "Central African Republic", "Chad",
-        "Congo, The Democratic Republic of the", "Eritrea", "Ethiopia", "Kenya",
-        "Malawi", "Mali", "Mozambique", "Namibia", "Nigeria", "Rwanda", "Somalia",
-        "South Africa", "South Sudan", "Tanzania, United Republic of", "Uganda",
-        "Zambia", "Zimbabwe"
+        "Angola",
+        "Botswana",
+        "Cameroon",
+        "Central African Republic",
+        "Chad",
+        "Congo, The Democratic Republic of the",
+        "Eritrea",
+        "Ethiopia",
+        "Kenya",
+        "Malawi",
+        "Mali",
+        "Mozambique",
+        "Namibia",
+        "Nigeria",
+        "Rwanda",
+        "Somalia",
+        "South Africa",
+        "South Sudan",
+        "Tanzania, United Republic of",
+        "Uganda",
+        "Zambia",
+        "Zimbabwe"
       ]
     },
     "orca": {
@@ -59,7 +86,14 @@
       "matureIndividuals": null,
       "generationLength": 11.5,
       "trend": "Unknown",
-      "countriesExtant": ["Canada", "Greenland", "Norway", "Russian Federation", "Svalbard and Jan Mayen", "United States"]
+      "countriesExtant": [
+        "Canada",
+        "Greenland",
+        "Norway",
+        "Russian Federation",
+        "Svalbard and Jan Mayen",
+        "United States"
+      ]
     },
     "giant-panda": {
       "url": "https://www.iucnredlist.org/species/712/121745669",
@@ -84,7 +118,18 @@
       "matureIndividuals": "2608-3905",
       "generationLength": null,
       "trend": "Decreasing",
-      "countriesExtant": ["Bangladesh", "Bhutan", "China", "India", "Indonesia", "Malaysia", "Myanmar", "Nepal", "Russian Federation", "Thailand"]
+      "countriesExtant": [
+        "Bangladesh",
+        "Bhutan",
+        "China",
+        "India",
+        "Indonesia",
+        "Malaysia",
+        "Myanmar",
+        "Nepal",
+        "Russian Federation",
+        "Thailand"
+      ]
     },
     "chimpanzee": {
       "url": "https://www.iucnredlist.org/species/15933/129038584",
@@ -96,7 +141,74 @@
       "matureIndividuals": null,
       "generationLength": 25,
       "trend": "Decreasing",
-      "countriesExtant": ["Angola", "Burundi", "Cameroon", "Central African Republic", "Congo", "Congo, The Democratic Republic of the", "Côte d'Ivoire", "Equatorial Guinea", "Gabon", "Ghana", "Guinea", "Guinea-Bissau", "Liberia", "Mali", "Nigeria", "Rwanda", "Senegal", "Sierra Leone", "South Sudan", "Tanzania, United Republic of", "Uganda"]
+      "countriesExtant": [
+        "Angola",
+        "Burundi",
+        "Cameroon",
+        "Central African Republic",
+        "Congo",
+        "Congo, The Democratic Republic of the",
+        "Côte d'Ivoire",
+        "Equatorial Guinea",
+        "Gabon",
+        "Ghana",
+        "Guinea",
+        "Guinea-Bissau",
+        "Liberia",
+        "Mali",
+        "Nigeria",
+        "Rwanda",
+        "Senegal",
+        "Sierra Leone",
+        "South Sudan",
+        "Tanzania, United Republic of",
+        "Uganda"
+      ]
+    },
+    "black-rhinoceros": {
+      "url": "https://www.iucnredlist.org/species/6557/152728945",
+      "category": "CR",
+      "categoryLabel": "Critically Endangered",
+      "criteria": "A2abd+4abd",
+      "assessed": "2020-01-14",
+      "published": 2020,
+      "matureIndividuals": "3,142",
+      "generationLength": 14.96,
+      "trend": "Increasing",
+      "countriesExtant": [
+        "Angola",
+        "Kenya",
+        "Mozambique",
+        "Namibia",
+        "South Africa",
+        "Tanzania",
+        "Zimbabwe"
+      ],
+      "countriesReintroduced": [
+        "Botswana",
+        "Eswatini",
+        "Malawi",
+        "Rwanda",
+        "Zambia"
+      ],
+      "countriesExtinct": [
+        "Benin",
+        "Burkina Faso",
+        "Cameroon",
+        "Central African Republic",
+        "Chad",
+        "Congo, The Democratic Republic of the",
+        "Eritrea",
+        "Ethiopia",
+        "Niger",
+        "Nigeria",
+        "Somalia",
+        "South Sudan",
+        "Sudan",
+        "Togo",
+        "Uganda"
+      ],
+      "countriesNote": "IUCN 把 12 个国家分成 extant resident（7）与 extant & reintroduced（5）两类，页面两者都列，因为重引入种群也是当前分布的一部分。"
     }
   }
 }

@@ -8,39 +8,129 @@
       "email": "hello@worldmammals.com"
     },
     "stats": [
-      { "value": "6,904", "label": "Species recognised" },
-      { "value": "27", "label": "Living orders" },
-      { "value": "25%", "label": "Threatened with extinction" }
+      {
+        "value": "6,904",
+        "label": "Species recognised"
+      },
+      {
+        "value": "27",
+        "label": "Living orders"
+      },
+      {
+        "value": "25%",
+        "label": "Threatened with extinction"
+      }
     ]
   },
   "orders": [
-    { "latin": "Afrosoricida", "common": "Tenrecs and golden moles" },
-    { "latin": "Artiodactyla", "common": "Even-toed ungulates, including whales" },
-    { "latin": "Carnivora", "common": "Carnivorans" },
-    { "latin": "Chiroptera", "common": "Bats" },
-    { "latin": "Cingulata", "common": "Armadillos" },
-    { "latin": "Dasyuromorphia", "common": "Carnivorous marsupials" },
-    { "latin": "Dermoptera", "common": "Colugos" },
-    { "latin": "Didelphimorphia", "common": "Opossums" },
-    { "latin": "Diprotodontia", "common": "Kangaroos, koalas, wombats" },
-    { "latin": "Eulipotyphla", "common": "Shrews, moles, hedgehogs" },
-    { "latin": "Hyracoidea", "common": "Hyraxes" },
-    { "latin": "Lagomorpha", "common": "Rabbits, hares, pikas" },
-    { "latin": "Macroscelidea", "common": "Elephant shrews" },
-    { "latin": "Microbiotheria", "common": "Monito del monte" },
-    { "latin": "Monotremata", "common": "Platypus and echidnas" },
-    { "latin": "Notoryctemorphia", "common": "Marsupial moles" },
-    { "latin": "Paucituberculata", "common": "Shrew opossums" },
-    { "latin": "Peramelemorphia", "common": "Bandicoots and bilbies" },
-    { "latin": "Perissodactyla", "common": "Odd-toed ungulates" },
-    { "latin": "Pholidota", "common": "Pangolins" },
-    { "latin": "Pilosa", "common": "Anteaters and sloths" },
-    { "latin": "Primates", "common": "Primates" },
-    { "latin": "Proboscidea", "common": "Elephants" },
-    { "latin": "Rodentia", "common": "Rodents" },
-    { "latin": "Scandentia", "common": "Treeshrews" },
-    { "latin": "Sirenia", "common": "Dugong and manatees" },
-    { "latin": "Tubulidentata", "common": "Aardvark" }
+    {
+      "latin": "Afrosoricida",
+      "common": "Tenrecs and golden moles"
+    },
+    {
+      "latin": "Artiodactyla",
+      "common": "Even-toed ungulates, including whales"
+    },
+    {
+      "latin": "Carnivora",
+      "common": "Carnivorans"
+    },
+    {
+      "latin": "Chiroptera",
+      "common": "Bats"
+    },
+    {
+      "latin": "Cingulata",
+      "common": "Armadillos"
+    },
+    {
+      "latin": "Dasyuromorphia",
+      "common": "Carnivorous marsupials"
+    },
+    {
+      "latin": "Dermoptera",
+      "common": "Colugos"
+    },
+    {
+      "latin": "Didelphimorphia",
+      "common": "Opossums"
+    },
+    {
+      "latin": "Diprotodontia",
+      "common": "Kangaroos, koalas, wombats"
+    },
+    {
+      "latin": "Eulipotyphla",
+      "common": "Shrews, moles, hedgehogs"
+    },
+    {
+      "latin": "Hyracoidea",
+      "common": "Hyraxes"
+    },
+    {
+      "latin": "Lagomorpha",
+      "common": "Rabbits, hares, pikas"
+    },
+    {
+      "latin": "Macroscelidea",
+      "common": "Elephant shrews"
+    },
+    {
+      "latin": "Microbiotheria",
+      "common": "Monito del monte"
+    },
+    {
+      "latin": "Monotremata",
+      "common": "Platypus and echidnas"
+    },
+    {
+      "latin": "Notoryctemorphia",
+      "common": "Marsupial moles"
+    },
+    {
+      "latin": "Paucituberculata",
+      "common": "Shrew opossums"
+    },
+    {
+      "latin": "Peramelemorphia",
+      "common": "Bandicoots and bilbies"
+    },
+    {
+      "latin": "Perissodactyla",
+      "common": "Odd-toed ungulates"
+    },
+    {
+      "latin": "Pholidota",
+      "common": "Pangolins"
+    },
+    {
+      "latin": "Pilosa",
+      "common": "Anteaters and sloths"
+    },
+    {
+      "latin": "Primates",
+      "common": "Primates"
+    },
+    {
+      "latin": "Proboscidea",
+      "common": "Elephants"
+    },
+    {
+      "latin": "Rodentia",
+      "common": "Rodents"
+    },
+    {
+      "latin": "Scandentia",
+      "common": "Treeshrews"
+    },
+    {
+      "latin": "Sirenia",
+      "common": "Dugong and manatees"
+    },
+    {
+      "latin": "Tubulidentata",
+      "common": "Aardvark"
+    }
   ],
   "species": [
     {
@@ -66,52 +156,131 @@
         {
           "id": "size",
           "a": "Adults average about 33 kg, in a body about 1.15 m long. The average hides a wide spread — a large male can be twice the mass of a small female.",
-          "src": [2]
+          "src": [
+            2
+          ]
         },
         {
           "id": "status",
           "a": "Vulnerable — one category below Endangered, and the trend is still downward. The assessment behind that listing was published in 2017 and has not been revised since.",
-          "src": [3]
+          "src": [
+            3
+          ]
         },
         {
           "id": "range",
           "a": "Twelve countries, but not one continuous range. Snow leopards live as isolated populations on mountain islands — the Hindu Kush, Pamir, Tian Shan, Karakoram, Himalaya and the Tibetan Plateau — separated by valleys too low and too warm to cross. The altitudinal range runs from 500 m to 5,800 m, though most records sit high.",
-          "src": [3]
+          "src": [
+            3
+          ]
         },
         {
           "q": "Why can't snow leopards roar?",
           "a": "Because the hyoid apparatus in the throat is partially ossified, so it cannot be stretched into the shape that produces a roar. The snow leopard chuffs, mews and wails instead. It is a Panthera by descent but not by voice.",
-          "src": [2]
+          "src": [
+            2
+          ]
         },
         {
           "q": "How high do snow leopards live?",
           "a": "The recorded altitudinal range runs from 500 m to 5,800 m, though most animals are found high in the alpine zone, above the tree line and below the permanent snow.",
-          "src": [3]
+          "src": [
+            3
+          ]
         }
       ],
       "facts": [
-        { "label": "Body mass", "value": "about 33 kg", "src": 5 },
-        { "label": "Head-body length", "value": "about 1.15 m", "src": 5 },
-        { "label": "Gestation", "value": "about 101 days", "src": 5 },
-        { "label": "Litter size", "value": "about 2", "src": 5 },
-        { "label": "Home range", "value": "about 23 km²", "src": 5 },
-        { "label": "Lifespan", "value": "up to 18 yrs", "src": 5 },
-        { "label": "Elevation", "value": "500–5,800 m", "src": 3 },
-        { "label": "Population", "value": "4,000–6,500", "src": 3 }
+        {
+          "label": "Body mass",
+          "value": "about 33 kg",
+          "src": 5
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 1.15 m",
+          "src": 5
+        },
+        {
+          "label": "Gestation",
+          "value": "about 101 days",
+          "src": 5
+        },
+        {
+          "label": "Litter size",
+          "value": "about 2",
+          "src": 5
+        },
+        {
+          "label": "Home range",
+          "value": "about 23 km²",
+          "src": 5
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 18 yrs",
+          "src": 5
+        },
+        {
+          "label": "Elevation",
+          "value": "500–5,800 m",
+          "src": 3
+        },
+        {
+          "label": "Population",
+          "value": "4,000–6,500",
+          "src": 3
+        }
       ],
       "range": {
         "headline": "Twelve countries across High Asia",
-        "countries": ["Afghanistan", "Bhutan", "China", "India", "Kazakhstan", "Kyrgyzstan", "Mongolia", "Nepal", "Pakistan", "Russia", "Tajikistan", "Uzbekistan"],
+        "countries": [
+          "Afghanistan",
+          "Bhutan",
+          "China",
+          "India",
+          "Kazakhstan",
+          "Kyrgyzstan",
+          "Mongolia",
+          "Nepal",
+          "Pakistan",
+          "Russia",
+          "Tajikistan",
+          "Uzbekistan"
+        ],
         "note": "Occupies the Hindu Kush, Pamir, Tian Shan, Karakoram, Himalaya and the Tibetan Plateau. Almost all records are above 3,000 m; animals have been photographed at 5,500 m. The population is not continuous — it survives as a set of isolated mountain archipelagos separated by valleys too low and too warm to cross.",
         "points": [
-          { "lat": 42.0, "lon": 80.0 },
-          { "lat": 38.5, "lon": 73.0 },
-          { "lat": 34.0, "lon": 88.0 },
-          { "lat": 29.0, "lon": 85.0 },
-          { "lat": 48.5, "lon": 89.0 },
-          { "lat": 35.5, "lon": 70.0 },
-          { "lat": 46.5, "lon": 94.0 },
-          { "lat": 39.5, "lon": 71.0 }
+          {
+            "lat": 42.0,
+            "lon": 80.0
+          },
+          {
+            "lat": 38.5,
+            "lon": 73.0
+          },
+          {
+            "lat": 34.0,
+            "lon": 88.0
+          },
+          {
+            "lat": 29.0,
+            "lon": 85.0
+          },
+          {
+            "lat": 48.5,
+            "lon": 89.0
+          },
+          {
+            "lat": 35.5,
+            "lon": 70.0
+          },
+          {
+            "lat": 46.5,
+            "lon": 94.0
+          },
+          {
+            "lat": 39.5,
+            "lon": 71.0
+          }
         ]
       },
       "sections": [
@@ -192,20 +361,53 @@
         "title": "How to tell it apart",
         "intro": "Three cats overlap with the snow leopard in range or in search results. The first is a genuine confusion risk; the other two are not, but they are frequently mistaken for it in photographs.",
         "rows": [
-          { "name": "Common leopard", "sci": "Panthera pardus", "key": "Larger and longer-legged; tail about half body length; large rosettes with pale centres; occupies lower elevations and forest." },
-          { "name": "Clouded leopard", "sci": "Neofelis nebulosa", "key": "Much smaller; huge cloud-shaped blotches with dark borders; Southeast Asian forest, never above the snow line." },
-          { "name": "Pallas's cat", "sci": "Otocolobus manul", "key": "Small and round-bodied; low, wide-set ears; uniform grey with faint bars; Central Asian steppe at lower altitude." }
+          {
+            "name": "Common leopard",
+            "sci": "Panthera pardus",
+            "key": "Larger and longer-legged; tail about half body length; large rosettes with pale centres; occupies lower elevations and forest."
+          },
+          {
+            "name": "Clouded leopard",
+            "sci": "Neofelis nebulosa",
+            "key": "Much smaller; huge cloud-shaped blotches with dark borders; Southeast Asian forest, never above the snow line."
+          },
+          {
+            "name": "Pallas's cat",
+            "sci": "Otocolobus manul",
+            "key": "Small and round-bodied; low, wide-set ears; uniform grey with faint bars; Central Asian steppe at lower altitude."
+          }
         ]
       },
       "references": [
-        { "text": "Kitchener, A. C. et al. (2017). A revised taxonomy of the Felidae. Cat News, Special Issue 11: 1–80. IUCN/SSC Cat Specialist Group.", "url": "" },
-        { "text": "Janečka, J. E. et al. (2017). Range-wide snow leopard phylogeography supports three subspecies. Journal of Heredity 108(6): 584–597.", "url": "https://doi.org/10.1093/jhered/esx044" },
-        { "text": "McCarthy, T. & Mallon, D. (eds.) (2016). Snow Leopards: Biodiversity of the World. Academic Press. ISBN 978-0-12-802213-9.", "url": "https://www.sciencedirect.com/book/9780128022139" },
-        { "text": "IUCN (2017). Panthera uncia. The IUCN Red List of Threatened Species.", "url": "https://www.iucnredlist.org/species/22732/50664030" },
-        { "text": "GSLEP (2013). Bishkek Declaration on the Conservation of the Snow Leopard. Global Snow Leopard Forum, Bishkek.", "url": "https://globalsnowleopard.org/bishkek-declaration/" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Kitchener, A. C. et al. (2017). A revised taxonomy of the Felidae. Cat News, Special Issue 11: 1–80. IUCN/SSC Cat Specialist Group.",
+          "url": ""
+        },
+        {
+          "text": "Janečka, J. E. et al. (2017). Range-wide snow leopard phylogeography supports three subspecies. Journal of Heredity 108(6): 584–597.",
+          "url": "https://doi.org/10.1093/jhered/esx044"
+        },
+        {
+          "text": "McCarthy, T. & Mallon, D. (eds.) (2016). Snow Leopards: Biodiversity of the World. Academic Press. ISBN 978-0-12-802213-9.",
+          "url": "https://www.sciencedirect.com/book/9780128022139"
+        },
+        {
+          "text": "IUCN (2017). Panthera uncia. The IUCN Red List of Threatened Species.",
+          "url": "https://www.iucnredlist.org/species/22732/50664030"
+        },
+        {
+          "text": "GSLEP (2013). Bishkek Declaration on the Conservation of the Snow Leopard. Global Snow Leopard Forum, Bishkek.",
+          "url": "https://globalsnowleopard.org/bishkek-declaration/"
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
-      "related": ["african-bush-elephant", "orca"]
+      "related": [
+        "african-bush-elephant",
+        "orca"
+      ]
     },
     {
       "slug": "african-bush-elephant",
@@ -230,56 +432,155 @@
         {
           "id": "size",
           "a": "Adults average about 3,800 kg. The heaviest individuals are well over twice that, but such animals are rare and hard to weigh.",
-          "src": [3]
+          "src": [
+            3
+          ]
         },
         {
           "id": "status",
           "a": "Endangered, and the direction has not changed. The listing was published in 2021, after the 2016 census found that savanna elephant numbers had fallen by about 30 per cent in seven years.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "id": "range",
           "a": "Twenty-two countries south of the Sahara, from the Sahel to the Cape — but the range is no longer continuous. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya, while much of West Africa holds only small, isolated herds that no longer connect to their neighbours.",
-          "src": [3]
+          "src": [
+            3
+          ]
         },
         {
           "q": "How is a bush elephant different from a forest elephant?",
           "a": "The forest elephant is roughly half the height, with rounder ears, straighter tusks pointing downward, and a longer narrower skull. It lives under canopy in the Congo Basin and is listed as Critically Endangered; the bush elephant lives in open savanna and is Endangered.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "Why do elephants have big ears?",
           "a": "Heat. The ears are thin, densely supplied with blood vessels, and fanned deliberately when the animal is hot, dumping heat from the blood into the air. An elephant's ear is a radiator.",
-          "src": [3]
+          "src": [
+            3
+          ]
         }
       ],
       "facts": [
-        { "label": "Body mass", "value": "about 3,800 kg", "src": 5 },
-        { "label": "Gestation", "value": "about 660 days", "src": 5 },
-        { "label": "Age at first birth", "value": "about 9.5 yrs", "src": 5 },
-        { "label": "Home range", "value": "about 590 km²", "src": 5 },
-        { "label": "Lifespan", "value": "up to 80 yrs", "src": 5 },
-        { "label": "Population", "value": "~415,000", "src": 2 }
+        {
+          "label": "Body mass",
+          "value": "about 3,800 kg",
+          "src": 5
+        },
+        {
+          "label": "Gestation",
+          "value": "about 660 days",
+          "src": 5
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 9.5 yrs",
+          "src": 5
+        },
+        {
+          "label": "Home range",
+          "value": "about 590 km²",
+          "src": 5
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 80 yrs",
+          "src": 5
+        },
+        {
+          "label": "Population",
+          "value": "~415,000",
+          "src": 2
+        }
       ],
       "range": {
         "headline": "22 countries south of the Sahara",
-        "countries": ["Angola", "Botswana", "Cameroon", "Central African Republic", "Chad", "DR Congo", "Eritrea", "Ethiopia", "Kenya", "Malawi", "Mali", "Mozambique", "Namibia", "Nigeria", "Rwanda", "Somalia", "South Africa", "South Sudan", "Tanzania", "Uganda", "Zambia", "Zimbabwe"],
+        "countries": [
+          "Angola",
+          "Botswana",
+          "Cameroon",
+          "Central African Republic",
+          "Chad",
+          "DR Congo",
+          "Eritrea",
+          "Ethiopia",
+          "Kenya",
+          "Malawi",
+          "Mali",
+          "Mozambique",
+          "Namibia",
+          "Nigeria",
+          "Rwanda",
+          "Somalia",
+          "South Africa",
+          "South Sudan",
+          "Tanzania",
+          "Uganda",
+          "Zambia",
+          "Zimbabwe"
+        ],
         "note": "Found in savanna, bushveld and forest edge from the Sahel to the Cape. The largest populations are in Botswana, Zimbabwe, Tanzania and Kenya. The species has been extirpated from much of West Africa, where surviving herds are small, isolated and in several cases no longer genetically connected to their neighbours. The figure of 22 is the number of countries with extant populations in the 2021 assessment; historically the range was considerably wider.",
         "points": [
-          { "lat": -22.0, "lon": 24.0 },
-          { "lat": -6.0, "lon": 35.0 },
-          { "lat": 2.0, "lon": 38.0 },
-          { "lat": -28.0, "lon": 26.0 },
-          { "lat": -14.0, "lon": 27.0 },
-          { "lat": -19.0, "lon": 29.0 },
-          { "lat": -22.0, "lon": 17.0 },
-          { "lat": 0.0, "lon": 12.0 },
-          { "lat": 0.0, "lon": 23.0 },
-          { "lat": 12.0, "lon": 18.0 },
-          { "lat": 14.0, "lon": -4.0 },
-          { "lat": 9.0, "lon": 40.0 },
-          { "lat": -18.0, "lon": 35.0 },
-          { "lat": 1.0, "lon": 32.0 }
+          {
+            "lat": -22.0,
+            "lon": 24.0
+          },
+          {
+            "lat": -6.0,
+            "lon": 35.0
+          },
+          {
+            "lat": 2.0,
+            "lon": 38.0
+          },
+          {
+            "lat": -28.0,
+            "lon": 26.0
+          },
+          {
+            "lat": -14.0,
+            "lon": 27.0
+          },
+          {
+            "lat": -19.0,
+            "lon": 29.0
+          },
+          {
+            "lat": -22.0,
+            "lon": 17.0
+          },
+          {
+            "lat": 0.0,
+            "lon": 12.0
+          },
+          {
+            "lat": 0.0,
+            "lon": 23.0
+          },
+          {
+            "lat": 12.0,
+            "lon": 18.0
+          },
+          {
+            "lat": 14.0,
+            "lon": -4.0
+          },
+          {
+            "lat": 9.0,
+            "lon": 40.0
+          },
+          {
+            "lat": -18.0,
+            "lon": 35.0
+          },
+          {
+            "lat": 1.0,
+            "lon": 32.0
+          }
         ]
       },
       "sections": [
@@ -369,19 +670,52 @@
         "title": "How to tell it apart",
         "intro": "Two other elephant species exist, and both are frequently confused with the bush elephant in photographs and in range maps.",
         "rows": [
-          { "name": "Forest elephant", "sci": "Loxodonta cyclotis", "key": "Smaller, rounder ears, straighter downward tusks, longer narrower skull; Congo Basin forest; Critically Endangered." },
-          { "name": "Asian elephant", "sci": "Elephas maximus", "key": "Smaller, twin-domed head, smaller ears, only some males carry tusks; South and Southeast Asia, never Africa." }
+          {
+            "name": "Forest elephant",
+            "sci": "Loxodonta cyclotis",
+            "key": "Smaller, rounder ears, straighter downward tusks, longer narrower skull; Congo Basin forest; Critically Endangered."
+          },
+          {
+            "name": "Asian elephant",
+            "sci": "Elephas maximus",
+            "key": "Smaller, twin-domed head, smaller ears, only some males carry tusks; South and Southeast Asia, never Africa."
+          }
         ]
       },
       "references": [
-        { "text": "Roca, A. L. et al. (2001). Genetic evidence for two species of elephant in Africa. Science 293: 1473–1477.", "url": "https://doi.org/10.1126/science.1059936" },
-        { "text": "Chase, M. J. et al. (2016). Continent-wide survey reveals massive decline in African savannah elephants. PeerJ 4: e2354.", "url": "https://doi.org/10.7717/peerj.2354", "supports": ["352000", "30"] },
-        { "text": "Thouless, C. R. et al. (2016). African Elephant Status Report 2016. IUCN Species Survival Commission.", "url": "" },
-        { "text": "Gobush, K. S. et al. (2021). Loxodonta africana. The IUCN Red List of Threatened Species.", "url": "https://www.iucnredlist.org/species/181008073/223031019" },
-        { "text": "Gravett, N. et al. (2017). Inactivity and sleep in two wild free-roaming African elephant matriarchs. PLoS ONE 12(3): e0171903.", "url": "https://doi.org/10.1371/journal.pone.0171903" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Roca, A. L. et al. (2001). Genetic evidence for two species of elephant in Africa. Science 293: 1473–1477.",
+          "url": "https://doi.org/10.1126/science.1059936"
+        },
+        {
+          "text": "Chase, M. J. et al. (2016). Continent-wide survey reveals massive decline in African savannah elephants. PeerJ 4: e2354.",
+          "url": "https://doi.org/10.7717/peerj.2354",
+          "supports": [
+            "352000",
+            "30"
+          ]
+        },
+        {
+          "text": "Thouless, C. R. et al. (2016). African Elephant Status Report 2016. IUCN Species Survival Commission.",
+          "url": ""
+        },
+        {
+          "text": "Gobush, K. S. et al. (2021). Loxodonta africana. The IUCN Red List of Threatened Species.",
+          "url": "https://www.iucnredlist.org/species/181008073/223031019"
+        },
+        {
+          "text": "Gravett, N. et al. (2017). Inactivity and sleep in two wild free-roaming African elephant matriarchs. PLoS ONE 12(3): e0171903.",
+          "url": "https://doi.org/10.1371/journal.pone.0171903"
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
-      "related": ["snow-leopard", "orca"]
+      "related": [
+        "snow-leopard",
+        "orca"
+      ]
     },
     {
       "slug": "orca",
@@ -406,56 +740,141 @@
         {
           "id": "size",
           "a": "Adults average about 8.7 metres and 5,600 kilograms, with males larger than females and carrying a much taller dorsal fin.",
-          "src": [2]
+          "src": [
+            2
+          ]
         },
         {
           "id": "status",
           "a": "Data Deficient, which sounds like a clean bill of health and is not. The global population has never been assessed as one unit, and some regional populations — the Southern Residents among them — are in serious decline.",
-          "src": [3]
+          "src": [
+            3
+          ]
         },
         {
           "id": "range",
           "a": "Every ocean on Earth, from the edge of the Arctic pack ice to the Southern Ocean — absent only from the Baltic and Black Seas and from the Arctic north of the pack ice. Density is highest in cold, productive coastal water: Norway, Iceland, British Columbia, Patagonia and the Antarctic Peninsula.",
-          "src": [3]
+          "src": [
+            3
+          ]
         },
         {
           "q": "Are killer whales whales or dolphins?",
           "a": "Dolphins. Orcinus orca sits in the family Delphinidae, alongside bottlenose dolphins and pilot whales. It is the largest member of that family, which is why the older name 'killer whale' persists.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "How do orcas hunt?",
           "a": "It depends entirely on the ecotype. Fish-eaters herd prey into tight balls and slap them with their tails. Mammal-eaters hunt in silence and take seals at the waterline. Some individuals specialise in extracting the liver of a great white shark, leaving the rest of the carcass untouched.",
-          "src": [2]
+          "src": [
+            2
+          ]
         }
       ],
       "facts": [
-        { "label": "Body mass", "value": "about 5,600 kg", "src": 4 },
-        { "label": "Head-body length", "value": "about 8.7 m", "src": 4 },
-        { "label": "Gestation", "value": "about 15 months", "src": 4 },
-        { "label": "Litter size", "value": "1", "src": 4 },
-        { "label": "Age at first birth", "value": "about 15 yrs", "src": 4 },
-        { "label": "Home range", "value": "about 79,000 km²", "src": 4 },
-        { "label": "Lifespan", "value": "up to 100 yrs", "src": 4 },
-        { "label": "Population", "value": "at least 50,000", "src": 3 }
+        {
+          "label": "Body mass",
+          "value": "about 5,600 kg",
+          "src": 4
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 8.7 m",
+          "src": 4
+        },
+        {
+          "label": "Gestation",
+          "value": "about 15 months",
+          "src": 4
+        },
+        {
+          "label": "Litter size",
+          "value": "1",
+          "src": 4
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 15 yrs",
+          "src": 4
+        },
+        {
+          "label": "Home range",
+          "value": "about 79,000 km²",
+          "src": 4
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 100 yrs",
+          "src": 4
+        },
+        {
+          "label": "Population",
+          "value": "at least 50,000",
+          "src": 3
+        }
       ],
       "range": {
         "headline": "Every ocean on the planet",
-        "countries": ["Arctic", "North Atlantic", "North Pacific", "Southern Ocean", "Indian Ocean", "Mediterranean"],
+        "countries": [
+          "Arctic",
+          "North Atlantic",
+          "North Pacific",
+          "Southern Ocean",
+          "Indian Ocean",
+          "Mediterranean"
+        ],
         "note": "Absent only from the Baltic and Black Seas and from the Arctic Ocean north of the pack ice. Densest in cold, productive coastal water — Norway, Iceland, British Columbia, Patagonia and the Antarctic Peninsula. Distribution is patchy within that range: an orca in the North Atlantic and an orca in the North Pacific belong to populations that have not exchanged individuals in thousands of years.",
         "points": [
-          { "lat": 68.0, "lon": 12.0 },
-          { "lat": 65.0, "lon": -18.0 },
-          { "lat": 50.0, "lon": -127.0 },
-          { "lat": -45.0, "lon": -66.0 },
-          { "lat": -63.0, "lon": -60.0 },
-          { "lat": 43.0, "lon": 145.0 },
-          { "lat": -45.0, "lon": 170.0 },
-          { "lat": -34.0, "lon": 18.0 },
-          { "lat": 58.0, "lon": -152.0 },
-          { "lat": 58.0, "lon": -5.0 },
-          { "lat": 34.0, "lon": -120.0 },
-          { "lat": 65.0, "lon": -170.0 }
+          {
+            "lat": 68.0,
+            "lon": 12.0
+          },
+          {
+            "lat": 65.0,
+            "lon": -18.0
+          },
+          {
+            "lat": 50.0,
+            "lon": -127.0
+          },
+          {
+            "lat": -45.0,
+            "lon": -66.0
+          },
+          {
+            "lat": -63.0,
+            "lon": -60.0
+          },
+          {
+            "lat": 43.0,
+            "lon": 145.0
+          },
+          {
+            "lat": -45.0,
+            "lon": 170.0
+          },
+          {
+            "lat": -34.0,
+            "lon": 18.0
+          },
+          {
+            "lat": 58.0,
+            "lon": -152.0
+          },
+          {
+            "lat": 58.0,
+            "lon": -5.0
+          },
+          {
+            "lat": 34.0,
+            "lon": -120.0
+          },
+          {
+            "lat": 65.0,
+            "lon": -170.0
+          }
         ]
       },
       "sections": [
@@ -546,19 +965,49 @@
         "title": "How to tell it apart",
         "intro": "At a distance, three other large black-and-white cetaceans are regularly reported as orcas.",
         "rows": [
-          { "name": "False killer whale", "sci": "Pseudorca crassidens", "key": "All dark, no white patch; rounded head; much smaller dorsal fin; tropical and temperate waters." },
-          { "name": "Long-finned pilot whale", "sci": "Globicephala melas", "key": "All black with a blunt melon; long pectoral fins; taller bushier blow; mass strandings common." },
-          { "name": "Dall's porpoise", "sci": "Phocoenoides dalli", "key": "Much smaller; white flank patch rather than an eye patch; rooster-tail splash when swimming fast." }
+          {
+            "name": "False killer whale",
+            "sci": "Pseudorca crassidens",
+            "key": "All dark, no white patch; rounded head; much smaller dorsal fin; tropical and temperate waters."
+          },
+          {
+            "name": "Long-finned pilot whale",
+            "sci": "Globicephala melas",
+            "key": "All black with a blunt melon; long pectoral fins; taller bushier blow; mass strandings common."
+          },
+          {
+            "name": "Dall's porpoise",
+            "sci": "Phocoenoides dalli",
+            "key": "Much smaller; white flank patch rather than an eye patch; rooster-tail splash when swimming fast."
+          }
         ]
       },
       "references": [
-        { "text": "Morin, P. A. et al. (2024). Revised taxonomy of eastern North Pacific killer whales. Royal Society Open Science 11: 231368.", "url": "https://doi.org/10.1098/rsos.231368" },
-        { "text": "Desforges, J.-P. et al. (2018). Predicting global killer whale population collapse from PCB pollution. Science 361: 1373–1376.", "url": "https://doi.org/10.1126/science.aat1953" },
-        { "text": "Ford, J. K. B. (2019). Killer Whale: Orcinus orca. Encyclopedia of Marine Mammals, 3rd ed.", "url": "" },
-        { "text": "Reeves, R., Pitman, R. L. & Ford, J. K. B. (2017). Orcinus orca. The IUCN Red List of Threatened Species.", "url": "https://www.iucnredlist.org/species/15421/50368125" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Morin, P. A. et al. (2024). Revised taxonomy of eastern North Pacific killer whales. Royal Society Open Science 11: 231368.",
+          "url": "https://doi.org/10.1098/rsos.231368"
+        },
+        {
+          "text": "Desforges, J.-P. et al. (2018). Predicting global killer whale population collapse from PCB pollution. Science 361: 1373–1376.",
+          "url": "https://doi.org/10.1126/science.aat1953"
+        },
+        {
+          "text": "Ford, J. K. B. (2019). Killer Whale: Orcinus orca. Encyclopedia of Marine Mammals, 3rd ed.",
+          "url": ""
+        },
+        {
+          "text": "Reeves, R., Pitman, R. L. & Ford, J. K. B. (2017). Orcinus orca. The IUCN Red List of Threatened Species.",
+          "url": "https://www.iucnredlist.org/species/15421/50368125"
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
-      "related": ["snow-leopard", "african-bush-elephant"]
+      "related": [
+        "snow-leopard",
+        "african-bush-elephant"
+      ]
     },
     {
       "slug": "polar-bear",
@@ -580,27 +1029,86 @@
       "summary": "A seal hunter that depends on sea ice as a hunting platform, now losing that platform across most of its range.",
       "diet": "Ringed seals are the main prey, with bearded seals taken where they are large enough. A bear may eat a fifth of its body weight in one sitting, then fast for days.",
       "facts": [
-        { "label": "Body mass", "value": "about 370 kg", "src": 4 },
-        { "label": "Head-body length", "value": "about 2 m", "src": 4 },
-        { "label": "Litter size", "value": "1–2, usually 2", "src": 4 },
-        { "label": "Age at first birth", "value": "about 5 yrs", "src": 4 },
-        { "label": "Home range", "value": "up to 77,000 km²", "src": 4 },
-        { "label": "Lifespan", "value": "up to 38 yrs", "src": 4 },
-        { "label": "Population", "value": "22,000–31,000", "src": 0 }
+        {
+          "label": "Body mass",
+          "value": "about 370 kg",
+          "src": 4
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 2 m",
+          "src": 4
+        },
+        {
+          "label": "Litter size",
+          "value": "1–2, usually 2",
+          "src": 4
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 5 yrs",
+          "src": 4
+        },
+        {
+          "label": "Home range",
+          "value": "up to 77,000 km²",
+          "src": 4
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 38 yrs",
+          "src": 4
+        },
+        {
+          "label": "Population",
+          "value": "22,000–31,000",
+          "src": 0
+        }
       ],
       "range": {
         "headline": "A ring around the Arctic Ocean",
-        "countries": ["Canada", "Greenland", "Norway", "Russia", "Svalbard", "United States"],
+        "countries": [
+          "Canada",
+          "Greenland",
+          "Norway",
+          "Russia",
+          "Svalbard",
+          "United States"
+        ],
         "note": "Nineteen recognised subpopulations across the circumpolar Arctic. The southern limit of the range tracks the winter maximum of the pack ice; the northern limit is open water. Only a few subpopulations have been counted well enough to establish a trend.",
         "points": [
-          { "lat": 71.0, "lon": -156.0 },
-          { "lat": 68.0, "lon": -95.0 },
-          { "lat": 64.0, "lon": -65.0 },
-          { "lat": 70.0, "lon": -22.0 },
-          { "lat": 78.0, "lon": 16.0 },
-          { "lat": 74.0, "lon": 60.0 },
-          { "lat": 73.0, "lon": 110.0 },
-          { "lat": 70.0, "lon": -170.0 }
+          {
+            "lat": 71.0,
+            "lon": -156.0
+          },
+          {
+            "lat": 68.0,
+            "lon": -95.0
+          },
+          {
+            "lat": 64.0,
+            "lon": -65.0
+          },
+          {
+            "lat": 70.0,
+            "lon": -22.0
+          },
+          {
+            "lat": 78.0,
+            "lon": 16.0
+          },
+          {
+            "lat": 74.0,
+            "lon": 60.0
+          },
+          {
+            "lat": 73.0,
+            "lon": 110.0
+          },
+          {
+            "lat": 70.0,
+            "lon": -170.0
+          }
         ]
       },
       "sections": [
@@ -684,45 +1192,81 @@
         "title": "How to tell it apart",
         "intro": "Two other bears overlap with the polar bear in range or in search results.",
         "rows": [
-          { "name": "Brown bear", "sci": "Ursus arctos", "key": "Smaller and brown; pronounced shoulder hump; claws for digging; terrestrial, does not hunt seals." },
-          { "name": "Giant panda", "sci": "Ailuropoda melanoleuca", "key": "Much smaller; black and white; eats bamboo; mountains of central China, no overlap in range." }
+          {
+            "name": "Brown bear",
+            "sci": "Ursus arctos",
+            "key": "Smaller and brown; pronounced shoulder hump; claws for digging; terrestrial, does not hunt seals."
+          },
+          {
+            "name": "Giant panda",
+            "sci": "Ailuropoda melanoleuca",
+            "key": "Much smaller; black and white; eats bamboo; mountains of central China, no overlap in range."
+          }
         ]
       },
       "references": [
-        { "text": "Wiig, Ø. et al. (2015). Ursus maritimus. The IUCN Red List of Threatened Species 2015: e.T22823A14871490.", "url": "https://www.iucnredlist.org/species/22823/14871490" },
-        { "text": "Stirling, I. (2011). Polar Bears: A Complete Guide to Their Biology and Behavior. Johns Hopkins University Press.", "url": "" },
-        { "text": "Derocher, A. E., Lunn, N. J. & Stirling, I. (2004). Polar bears in a warming climate. Integrative and Comparative Biology 44: 163–176.", "url": "https://doi.org/10.1093/icb/44.2.163" },
-        { "text": "Rode, K. D. et al. (2014). Variation in the response of an Arctic top predator experiencing habitat loss. Ecological Applications 24: 332–346.", "url": "" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Wiig, Ø. et al. (2015). Ursus maritimus. The IUCN Red List of Threatened Species 2015: e.T22823A14871490.",
+          "url": "https://www.iucnredlist.org/species/22823/14871490"
+        },
+        {
+          "text": "Stirling, I. (2011). Polar Bears: A Complete Guide to Their Biology and Behavior. Johns Hopkins University Press.",
+          "url": ""
+        },
+        {
+          "text": "Derocher, A. E., Lunn, N. J. & Stirling, I. (2004). Polar bears in a warming climate. Integrative and Comparative Biology 44: 163–176.",
+          "url": "https://doi.org/10.1093/icb/44.2.163"
+        },
+        {
+          "text": "Rode, K. D. et al. (2014). Variation in the response of an Arctic top predator experiencing habitat loss. Ecological Applications 24: 332–346.",
+          "url": ""
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
       "faq": [
         {
           "id": "size",
           "a": "Adults average about 2 m from nose to tail and 370 kg, with large males considerably heavier than females.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "id": "status",
           "a": "Vulnerable — but the listing rests on projection, not measurement. The 2015 assessment modelled sea-ice loss over three generations and concluded the species qualified. Several subpopulations are stable; the Southern Beaufort Sea one has fallen sharply.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "Do polar bears hibernate?",
           "a": "Not in the way a brown bear does. Pregnant females den for the winter and give birth in the den, but other bears stay active through the dark months. Where the ice retreats in summer, they fast on land rather than sleep through it.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "q": "Are polar bears dangerous to humans?",
           "a": "Yes. They are large, curious and treat anything unfamiliar as potential food. Attacks are rare relative to the number of people working in the Arctic, but they are the expected behaviour of a predator with no natural fear of humans.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "q": "How many polar bears are left?",
           "a": "The 2015 assessment put the global total at 22,000 to 31,000. That figure has a wide margin and only a few regional populations are surveyed well enough to detect a trend.",
-          "src": [0]
+          "src": [
+            0
+          ]
         }
       ],
-      "related": ["snow-leopard", "giant-panda"]
+      "related": [
+        "snow-leopard",
+        "giant-panda"
+      ]
     },
     {
       "slug": "giant-panda",
@@ -744,25 +1288,75 @@
       "summary": "A carnivore's gut running on bamboo, confined to six mountain ranges in central China — and the rare large mammal that has moved off the endangered list.",
       "diet": "Bamboo, almost exclusively — 12 to 38 kg a day across a handful of species. Occasionally small mammals, carrion or cultivated plants.",
       "facts": [
-        { "label": "Body mass", "value": "about 118 kg", "src": 4 },
-        { "label": "Head-body length", "value": "about 1.35 m", "src": 4 },
-        { "label": "Gestation", "value": "about 135 days", "src": 4 },
-        { "label": "Litter size", "value": "1–2", "src": 4 },
-        { "label": "Home range", "value": "about 3.5 km²", "src": 4 },
-        { "label": "Lifespan", "value": "up to 30 yrs", "src": 4 },
-        { "label": "Population", "value": "1,864 wild", "src": 3 }
+        {
+          "label": "Body mass",
+          "value": "about 118 kg",
+          "src": 4
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 1.35 m",
+          "src": 4
+        },
+        {
+          "label": "Gestation",
+          "value": "about 135 days",
+          "src": 4
+        },
+        {
+          "label": "Litter size",
+          "value": "1–2",
+          "src": 4
+        },
+        {
+          "label": "Home range",
+          "value": "about 3.5 km²",
+          "src": 4
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 30 yrs",
+          "src": 4
+        },
+        {
+          "label": "Population",
+          "value": "1,864 wild",
+          "src": 3
+        }
       ],
       "range": {
         "headline": "Six mountain ranges in central China",
-        "countries": ["Sichuan", "Shaanxi", "Gansu"],
+        "countries": [
+          "Sichuan",
+          "Shaanxi",
+          "Gansu"
+        ],
         "note": "Confined to the eastern edge of the Tibetan Plateau, between 1,200 and 3,400 metres. The range is split into dozens of isolated blocks separated by roads, farmland and rivers; the 2014 survey found evidence of movement between only a few of them.",
         "points": [
-          { "lat": 31.0, "lon": 103.5 },
-          { "lat": 32.5, "lon": 104.5 },
-          { "lat": 33.3, "lon": 104.0 },
-          { "lat": 33.6, "lon": 107.5 },
-          { "lat": 30.5, "lon": 102.8 },
-          { "lat": 32.0, "lon": 105.8 }
+          {
+            "lat": 31.0,
+            "lon": 103.5
+          },
+          {
+            "lat": 32.5,
+            "lon": 104.5
+          },
+          {
+            "lat": 33.3,
+            "lon": 104.0
+          },
+          {
+            "lat": 33.6,
+            "lon": 107.5
+          },
+          {
+            "lat": 30.5,
+            "lon": 102.8
+          },
+          {
+            "lat": 32.0,
+            "lon": 105.8
+          }
         ]
       },
       "sections": [
@@ -847,40 +1441,74 @@
         "title": "How to tell it apart",
         "intro": "Two other animals are routinely confused with the giant panda.",
         "rows": [
-          { "name": "Red panda", "sci": "Ailurus fulgens", "key": "Much smaller; reddish-brown with a ringed tail; not a bear; also eats bamboo, in the same forests." },
-          { "name": "Asiatic black bear", "sci": "Ursus thibetanus", "key": "All black with a white chest crescent; omnivorous; much wider range across Asia, including panda habitat." }
+          {
+            "name": "Red panda",
+            "sci": "Ailurus fulgens",
+            "key": "Much smaller; reddish-brown with a ringed tail; not a bear; also eats bamboo, in the same forests."
+          },
+          {
+            "name": "Asiatic black bear",
+            "sci": "Ursus thibetanus",
+            "key": "All black with a white chest crescent; omnivorous; much wider range across Asia, including panda habitat."
+          }
         ]
       },
       "references": [
-        { "text": "Swaisgood, R., Wang, D. & Wei, F. (2016). Ailuropoda melanoleuca. The IUCN Red List of Threatened Species 2016: e.T712A121745669.", "url": "https://www.iucnredlist.org/species/712/121745669" },
-        { "text": "Hu, Y. et al. (2017). Comparative genomics reveals convergent evolution between the bamboo-eating giant and red pandas. PNAS 114: 1081–1086.", "url": "https://doi.org/10.1073/pnas.1613870114" },
-        { "text": "Wei, F., Swaisgood, R., Hu, Y. et al. (2015). Progress in the ecology and conservation of giant pandas. Conservation Biology 29: 1497–1507.", "url": "" },
-        { "text": "State Forestry Administration (2015). Results of the Fourth National Giant Panda Survey. Beijing.", "url": "" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Swaisgood, R., Wang, D. & Wei, F. (2016). Ailuropoda melanoleuca. The IUCN Red List of Threatened Species 2016: e.T712A121745669.",
+          "url": "https://www.iucnredlist.org/species/712/121745669"
+        },
+        {
+          "text": "Hu, Y. et al. (2017). Comparative genomics reveals convergent evolution between the bamboo-eating giant and red pandas. PNAS 114: 1081–1086.",
+          "url": "https://doi.org/10.1073/pnas.1613870114"
+        },
+        {
+          "text": "Wei, F., Swaisgood, R., Hu, Y. et al. (2015). Progress in the ecology and conservation of giant pandas. Conservation Biology 29: 1497–1507.",
+          "url": ""
+        },
+        {
+          "text": "State Forestry Administration (2015). Results of the Fourth National Giant Panda Survey. Beijing.",
+          "url": ""
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
       "faq": [
         {
           "id": "size",
           "a": "Adults average about 1.35 m from nose to tail and 118 kg.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "id": "status",
           "a": "Vulnerable, down from Endangered in 2016. The wild population was counted at 1,864 in 2014, up from far fewer in the 1980s. Some researchers disputed the downgrade because the habitat is still fragmenting.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "Why is the giant panda black and white?",
           "a": "No one knows for certain. The leading hypotheses are that the pattern breaks up the outline in dappled bamboo forest, and that the eye patches and ears signal individual identity. The two are not mutually exclusive.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "q": "How many giant pandas are left?",
           "a": "1,864 in the wild, according to the 2014 national survey. The IUCN put mature individuals at 500 to 1,000, a narrower figure because not all of the 1,864 are breeding adults.",
-          "src": [3]
+          "src": [
+            3
+          ]
         }
       ],
-      "related": ["polar-bear", "snow-leopard"]
+      "related": [
+        "polar-bear",
+        "snow-leopard"
+      ]
     },
     {
       "slug": "tiger",
@@ -902,27 +1530,91 @@
       "summary": "The biggest of the big cats, now confined to isolated populations across Asia — and dependent on intensive protection to survive outside reserves.",
       "diet": "Deer and wild boar above all, with gaur, buffalo and smaller prey where they are available. A large kill may last several days.",
       "facts": [
-        { "label": "Body mass", "value": "about 162 kg", "src": 4 },
-        { "label": "Head-body length", "value": "about 1.8 m", "src": 4 },
-        { "label": "Gestation", "value": "about 105 days", "src": 4 },
-        { "label": "Litter size", "value": "2–3", "src": 4 },
-        { "label": "Age at first birth", "value": "about 3.3 yrs", "src": 4 },
-        { "label": "Home range", "value": "about 65 km²", "src": 4 },
-        { "label": "Lifespan", "value": "up to 26 yrs", "src": 4 },
-        { "label": "Population", "value": "2,608–3,905", "src": 0 }
+        {
+          "label": "Body mass",
+          "value": "about 162 kg",
+          "src": 4
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 1.8 m",
+          "src": 4
+        },
+        {
+          "label": "Gestation",
+          "value": "about 105 days",
+          "src": 4
+        },
+        {
+          "label": "Litter size",
+          "value": "2–3",
+          "src": 4
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 3.3 yrs",
+          "src": 4
+        },
+        {
+          "label": "Home range",
+          "value": "about 65 km²",
+          "src": 4
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 26 yrs",
+          "src": 4
+        },
+        {
+          "label": "Population",
+          "value": "2,608–3,905",
+          "src": 0
+        }
       ],
       "range": {
         "headline": "Ten countries, in fragments",
-        "countries": ["India", "Russia", "Indonesia", "Malaysia", "Nepal", "Thailand", "Bangladesh", "Bhutan", "China", "Myanmar"],
+        "countries": [
+          "India",
+          "Russia",
+          "Indonesia",
+          "Malaysia",
+          "Nepal",
+          "Thailand",
+          "Bangladesh",
+          "Bhutan",
+          "China",
+          "Myanmar"
+        ],
         "note": "The range once ran from Turkey to the Sea of Okhotsk and south through Java and Bali. What remains is a set of isolated populations in India, Sumatra, the Russian Far East and a handful of sites in Southeast Asia. India holds the largest number; Sumatra holds the last of the Sunda tigers.",
         "points": [
-          { "lat": 21.0, "lon": 79.0 },
-          { "lat": 26.0, "lon": 87.0 },
-          { "lat": 45.0, "lon": 135.0 },
-          { "lat": 0.5, "lon": 101.5 },
-          { "lat": 15.0, "lon": 101.0 },
-          { "lat": 27.5, "lon": 90.5 },
-          { "lat": 23.0, "lon": 90.0 }
+          {
+            "lat": 21.0,
+            "lon": 79.0
+          },
+          {
+            "lat": 26.0,
+            "lon": 87.0
+          },
+          {
+            "lat": 45.0,
+            "lon": 135.0
+          },
+          {
+            "lat": 0.5,
+            "lon": 101.5
+          },
+          {
+            "lat": 15.0,
+            "lon": 101.0
+          },
+          {
+            "lat": 27.5,
+            "lon": 90.5
+          },
+          {
+            "lat": 23.0,
+            "lon": 90.0
+          }
         ]
       },
       "sections": [
@@ -1005,46 +1697,86 @@
         "title": "How to tell it apart",
         "intro": "Three other big cats are regularly confused with the tiger in photographs or in range maps.",
         "rows": [
-          { "name": "Lion", "sci": "Panthera leo", "key": "Plain tawny coat without stripes; males maned; social, lives in prides; Africa and a single population in India." },
-          { "name": "Leopard", "sci": "Panthera pardus", "key": "Much smaller; rosettes rather than stripes; climbs and caches kills in trees; far wider range across Africa and Asia." },
-          { "name": "Snow leopard", "sci": "Panthera uncia", "key": "Smoke-grey with rosettes; much longer tail; high mountains of Central Asia, no overlap in habitat." }
+          {
+            "name": "Lion",
+            "sci": "Panthera leo",
+            "key": "Plain tawny coat without stripes; males maned; social, lives in prides; Africa and a single population in India."
+          },
+          {
+            "name": "Leopard",
+            "sci": "Panthera pardus",
+            "key": "Much smaller; rosettes rather than stripes; climbs and caches kills in trees; far wider range across Africa and Asia."
+          },
+          {
+            "name": "Snow leopard",
+            "sci": "Panthera uncia",
+            "key": "Smoke-grey with rosettes; much longer tail; high mountains of Central Asia, no overlap in habitat."
+          }
         ]
       },
       "references": [
-        { "text": "Goodrich, J. et al. (2022). Panthera tigris. The IUCN Red List of Threatened Species 2022: e.T15955A214862019.", "url": "https://www.iucnredlist.org/species/15955/214862019" },
-        { "text": "Kitchener, A. C. et al. (2017). A revised taxonomy of the Felidae. Cat News, Special Issue 11: 1–80. IUCN/SSC Cat Specialist Group.", "url": "" },
-        { "text": "Wilting, A. et al. (2015). Planning tiger recovery: understanding intraspecific variation for effective conservation. Science Advances 1: e1400175.", "url": "https://doi.org/10.1126/sciadv.1400175" },
-        { "text": "Walston, J. et al. (2010). Bringing the tiger back from the brink — the six percent solution. PLoS Biology 8: e1000485.", "url": "https://doi.org/10.1371/journal.pbio.1000485" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Goodrich, J. et al. (2022). Panthera tigris. The IUCN Red List of Threatened Species 2022: e.T15955A214862019.",
+          "url": "https://www.iucnredlist.org/species/15955/214862019"
+        },
+        {
+          "text": "Kitchener, A. C. et al. (2017). A revised taxonomy of the Felidae. Cat News, Special Issue 11: 1–80. IUCN/SSC Cat Specialist Group.",
+          "url": ""
+        },
+        {
+          "text": "Wilting, A. et al. (2015). Planning tiger recovery: understanding intraspecific variation for effective conservation. Science Advances 1: e1400175.",
+          "url": "https://doi.org/10.1126/sciadv.1400175"
+        },
+        {
+          "text": "Walston, J. et al. (2010). Bringing the tiger back from the brink — the six percent solution. PLoS Biology 8: e1000485.",
+          "url": "https://doi.org/10.1371/journal.pbio.1000485"
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
       "faq": [
         {
           "id": "size",
           "a": "Adults average about 162 kg and 1.8 m from nose to tail, with large males considerably heavier. The tiger is the largest living cat, though the Amur population runs larger than the Sumatran one.",
-          "src": [4]
+          "src": [
+            4
+          ]
         },
         {
           "id": "status",
           "a": "Endangered. The 2021 assessment put mature individuals at 2,608 to 3,905, and the trend is still downward — though a few national populations have risen under protection.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "How many subspecies of tiger are there?",
           "a": "Two living subspecies: the mainland tiger, which covers every population from India to the Russian Far East, and the Sunda tiger, which survives only on Sumatra. The Bali, Javan and Caspian tigers are extinct, and the South China tiger persists only in captivity.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "q": "Why are tigers endangered?",
           "a": "Three pressures, in order of importance: loss of habitat and prey, direct poaching for skins and bones, and the fragmentation of what remains into populations too small to be secure. Protection works where it is enforced — India and the Russian Far East both reversed declines — but most tiger range sits outside effective protection.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "How long do tigers live?",
           "a": "Up to about 26 years in the wild. Females can breed from around three years of age and produce a litter roughly every two years, which is fast for a large carnivore but far too slow to offset the current rate of loss.",
-          "src": [4]
+          "src": [
+            4
+          ]
         }
       ],
-      "related": ["snow-leopard", "chimpanzee"]
+      "related": [
+        "snow-leopard",
+        "chimpanzee"
+      ]
     },
     {
       "slug": "chimpanzee",
@@ -1066,27 +1798,101 @@
       "summary": "Our closest living relative, confined to the forests and savannas of equatorial Africa, declining across most of its range.",
       "diet": "Fruit above all, supplemented by leaves, seeds, insects and — in some populations — meat from monkeys and small antelopes.",
       "facts": [
-        { "label": "Body mass", "value": "about 45 kg", "src": 4 },
-        { "label": "Head-body length", "value": "about 0.8 m", "src": 4 },
-        { "label": "Gestation", "value": "about 231 days", "src": 4 },
-        { "label": "Litter size", "value": "1", "src": 4 },
-        { "label": "Age at first birth", "value": "about 14 yrs", "src": 4 },
-        { "label": "Home range", "value": "about 11 km²", "src": 4 },
-        { "label": "Lifespan", "value": "up to 60 yrs", "src": 4 }
+        {
+          "label": "Body mass",
+          "value": "about 45 kg",
+          "src": 4
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 0.8 m",
+          "src": 4
+        },
+        {
+          "label": "Gestation",
+          "value": "about 231 days",
+          "src": 4
+        },
+        {
+          "label": "Litter size",
+          "value": "1",
+          "src": 4
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 14 yrs",
+          "src": 4
+        },
+        {
+          "label": "Home range",
+          "value": "about 11 km²",
+          "src": 4
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 60 yrs",
+          "src": 4
+        }
       ],
       "range": {
         "headline": "Twenty-one countries in equatorial Africa",
-        "countries": ["Cameroon", "Congo", "DR Congo", "Gabon", "Uganda", "Tanzania", "Côte d'Ivoire", "Ghana", "Guinea", "Liberia", "Nigeria", "Senegal", "Sierra Leone", "Angola", "Burundi", "Central African Republic", "Equatorial Guinea", "Guinea-Bissau", "Mali", "Rwanda", "South Sudan"],
+        "countries": [
+          "Cameroon",
+          "Congo",
+          "DR Congo",
+          "Gabon",
+          "Uganda",
+          "Tanzania",
+          "Côte d'Ivoire",
+          "Ghana",
+          "Guinea",
+          "Liberia",
+          "Nigeria",
+          "Senegal",
+          "Sierra Leone",
+          "Angola",
+          "Burundi",
+          "Central African Republic",
+          "Equatorial Guinea",
+          "Guinea-Bissau",
+          "Mali",
+          "Rwanda",
+          "South Sudan"
+        ],
         "note": "From Senegal east to Uganda and south to Angola, in forest, woodland and forest-savanna mosaic. The range is not continuous: populations are separated by farmland, roads and rivers, and the western subspecies is the most isolated. Three countries — Benin, Burkina Faso and Togo — list the species as possibly extinct.",
         "points": [
-          { "lat": 4.0, "lon": 12.0 },
-          { "lat": -1.0, "lon": 15.0 },
-          { "lat": 1.5, "lon": 28.0 },
-          { "lat": -3.0, "lon": 29.5 },
-          { "lat": 7.5, "lon": -6.0 },
-          { "lat": 6.5, "lon": -1.5 },
-          { "lat": 9.0, "lon": 8.0 },
-          { "lat": 3.0, "lon": 18.0 }
+          {
+            "lat": 4.0,
+            "lon": 12.0
+          },
+          {
+            "lat": -1.0,
+            "lon": 15.0
+          },
+          {
+            "lat": 1.5,
+            "lon": 28.0
+          },
+          {
+            "lat": -3.0,
+            "lon": 29.5
+          },
+          {
+            "lat": 7.5,
+            "lon": -6.0
+          },
+          {
+            "lat": 6.5,
+            "lon": -1.5
+          },
+          {
+            "lat": 9.0,
+            "lon": 8.0
+          },
+          {
+            "lat": 3.0,
+            "lon": 18.0
+          }
         ]
       },
       "sections": [
@@ -1173,40 +1979,382 @@
         "title": "How to tell it apart",
         "intro": "Two other great apes overlap with the chimpanzee in range or in search results.",
         "rows": [
-          { "name": "Bonobo", "sci": "Pan paniscus", "key": "Slimmer, with a black face and parted hair; lives only south of the Congo River; female-dominated society." },
-          { "name": "Western gorilla", "sci": "Gorilla gorilla", "key": "Much larger and heavier; broad chest, sagittal crest, silverback males; knuckle-walks but does not use tools." }
+          {
+            "name": "Bonobo",
+            "sci": "Pan paniscus",
+            "key": "Slimmer, with a black face and parted hair; lives only south of the Congo River; female-dominated society."
+          },
+          {
+            "name": "Western gorilla",
+            "sci": "Gorilla gorilla",
+            "key": "Much larger and heavier; broad chest, sagittal crest, silverback males; knuckle-walks but does not use tools."
+          }
         ]
       },
       "references": [
-        { "text": "Humle, T., Maisels, F., Oates, J. F., Plumptre, A. & Williamson, E. A. (2016). Pan troglodytes. The IUCN Red List of Threatened Species 2016: e.T15933A129038584.", "url": "https://www.iucnredlist.org/species/15933/129038584" },
-        { "text": "Goodall, J. (1986). The Chimpanzees of Gombe: Patterns of Behavior. Harvard University Press.", "url": "" },
-        { "text": "Whiten, A. et al. (1999). Cultures in chimpanzees. Nature 399: 682–685.", "url": "https://doi.org/10.1038/21415" },
-        { "text": "Mitani, J. C., Watts, D. P. & Amsler, S. J. (2010). Lethal intergroup aggression leads to territorial expansion in wild chimpanzees. Current Biology 20: 1206–1209.", "url": "https://doi.org/10.1016/j.cub.2010.04.021" },
-        { "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.", "url": "https://doi.org/10.1890/08-1494.1" }
+        {
+          "text": "Humle, T., Maisels, F., Oates, J. F., Plumptre, A. & Williamson, E. A. (2016). Pan troglodytes. The IUCN Red List of Threatened Species 2016: e.T15933A129038584.",
+          "url": "https://www.iucnredlist.org/species/15933/129038584"
+        },
+        {
+          "text": "Goodall, J. (1986). The Chimpanzees of Gombe: Patterns of Behavior. Harvard University Press.",
+          "url": ""
+        },
+        {
+          "text": "Whiten, A. et al. (1999). Cultures in chimpanzees. Nature 399: 682–685.",
+          "url": "https://doi.org/10.1038/21415"
+        },
+        {
+          "text": "Mitani, J. C., Watts, D. P. & Amsler, S. J. (2010). Lethal intergroup aggression leads to territorial expansion in wild chimpanzees. Current Biology 20: 1206–1209.",
+          "url": "https://doi.org/10.1016/j.cub.2010.04.021"
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
       ],
       "faq": [
         {
           "id": "size",
           "a": "Adults average about 45 kg and 0.8 m from head to body, standing perhaps 1.2 m when upright. Males are larger than females, and the arms are longer than the legs.",
-          "src": [4]
+          "src": [
+            4
+          ]
         },
         {
           "id": "status",
           "a": "Endangered, assessed in 2016 on a projected decline across three generations. No reliable global population figure exists — the range is fragmented and counts are local.",
-          "src": [0]
+          "src": [
+            0
+          ]
         },
         {
           "q": "How closely related are chimpanzees to humans?",
           "a": "The two lineages separated roughly six to seven million years ago, and humans share more than ninety-eight per cent of their DNA with both chimpanzees and bonobos. The chimpanzee's closest relative is the bonobo, not the gorilla.",
-          "src": [1]
+          "src": [
+            1
+          ]
         },
         {
           "q": "Do chimpanzees use tools?",
           "a": "Yes, and the tools differ by community. Some fish for termites with grass stems, some crack nuts with stone hammers, some use leaves as sponges. The techniques are learned from the mother, which is why they differ between communities rather than being uniform across the species.",
-          "src": [2]
+          "src": [
+            2
+          ]
         }
       ],
-      "related": ["giant-panda", "tiger"]
+      "related": [
+        "giant-panda",
+        "tiger"
+      ]
+    },
+    {
+      "slug": "black-rhinoceros",
+      "name": "Black rhinoceros",
+      "scientific": "Diceros bicornis",
+      "authority": "Linnaeus, 1758",
+      "order": "Perissodactyla",
+      "family": "Rhinocerotidae",
+      "genus": "Diceros",
+      "iucn": "CR",
+      "iucnLabel": "Critically Endangered",
+      "iucnYear": 2020,
+      "hero": "hero-black-rhino.jpg",
+      "heroAlt": "A black rhinoceros standing in profile on open grassland, head lowered, both horns visible",
+      "heroPos": "20% 46%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-03",
+      "tagline": "A browser of African thicket, carrying two horns and a lip built to strip twigs.",
+      "summary": "The smaller African rhino and the only one that browses: a solitary thicket animal cut to a few thousand by horn poaching, and climbing back since.",
+      "diet": "Leaves, twigs, shoots and bark from shrubs and low trees, acacia and euphorbia taken heavily where they occur, pulled with a prehensile upper lip rather than grazed from the ground.",
+      "facts": [
+        {
+          "label": "Body mass",
+          "value": "about 1,000 kg",
+          "src": 5
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 285 cm",
+          "src": 5
+        },
+        {
+          "label": "Gestation",
+          "value": "about 466 days",
+          "src": 5
+        },
+        {
+          "label": "Litter size",
+          "value": "1 calf",
+          "src": 5
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 5.6 yrs",
+          "src": 5
+        },
+        {
+          "label": "Home range",
+          "value": "about 11.5 km²",
+          "src": 5
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 47 yrs",
+          "src": 5
+        },
+        {
+          "label": "Population",
+          "value": "3,142",
+          "src": 0
+        }
+      ],
+      "range": {
+        "headline": "12 countries, 5 of them reintroduced",
+        "countries": [
+          "Angola",
+          "Botswana",
+          "Eswatini",
+          "Kenya",
+          "Malawi",
+          "Mozambique",
+          "Namibia",
+          "Rwanda",
+          "South Africa",
+          "Tanzania",
+          "Zambia",
+          "Zimbabwe"
+        ],
+        "note": "Patchy across southern and eastern Africa, from the desert edge of Namibia through the Okavango and the Zambezi valley to the Kenyan highlands. Seven countries hold resident populations; five more carry animals moved in after local extinction. The 2020 assessment records 126 locations in total, and lists fifteen countries where the species has been lost.",
+        "points": [
+          {
+            "lat": -19.0,
+            "lon": 15.5
+          },
+          {
+            "lat": -22.5,
+            "lon": 17.5
+          },
+          {
+            "lat": -19.5,
+            "lon": 22.5
+          },
+          {
+            "lat": -28.5,
+            "lon": 31.5
+          },
+          {
+            "lat": -26.5,
+            "lon": 31.5
+          },
+          {
+            "lat": -19.0,
+            "lon": 29.5
+          },
+          {
+            "lat": -18.5,
+            "lon": 35.0
+          },
+          {
+            "lat": -15.0,
+            "lon": 27.0
+          },
+          {
+            "lat": -13.5,
+            "lon": 34.0
+          },
+          {
+            "lat": -13.0,
+            "lon": 15.0
+          },
+          {
+            "lat": -2.5,
+            "lon": 34.8
+          },
+          {
+            "lat": 0.2,
+            "lon": 37.0
+          },
+          {
+            "lat": -1.9,
+            "lon": 30.7
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "A browser, not a grazer",
+          "paras": [
+            "The black rhinoceros is the browser of the two African rhinos. Where the white rhinoceros takes grass from the ground with a broad square mouth, this one works at bushes — pulling leaves, twigs and shoots with an upper lip that curls and grips. Adults reach about 1,000 kg and 285 cm from the nose to the base of the tail, with two horns on the snout and the front one usually the longer.",
+            "It is a solitary animal of thicket and scrub, and it survives in fragments. The 2020 assessment counts 3,142 mature individuals across 126 locations, in seven countries with resident populations and five more where animals have been moved in.",
+            "The species is listed as Critically Endangered and the population trend is increasing, which is unusual for a listing at that level. The criteria record a reduction that has already happened, not one still under way."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Where it sits",
+          "paras": [
+            "Diceros bicornis was described by Linnaeus in 1758, as Rhinoceros bicornis, and has been the only species in its genus since. It belongs to Rhinocerotidae, the family that also holds the white rhinoceros of Africa and the Indian, Javan and Sumatran rhinoceroses of Asia, and to Perissodactyla, the odd-toed ungulates — a group that also contains horses, asses, zebras and tapirs.",
+            "Four subspecies are recognised, and the assessment treats them as separate management units: D. b. bicornis in the south-west, D. b. minor across the south-central range, D. b. michaeli in the east, and D. b. longipes in the west, which no longer survives. Conservation is organised around those units rather than the species as a whole, because the genetic differences between them are the reason animals are moved between populations at all."
+          ]
+        },
+        {
+          "id": "naming",
+          "title": "The names are about lips",
+          "paras": [
+            "Both African rhinos are grey, and neither common name describes a colour. The distinction that holds is the mouth: the white rhinoceros grazes, and its lips are wide and square; the black rhinoceros browses, and its upper lip narrows to a point that can be wrapped around a stem. Older English accounts call it the browse rhinoceros or the hook-lipped rhinoceros, which is more informative than the colour word.",
+            "Where black and white came from has been examined more than once in the taxonomic literature, most recently by Rookmaaker, and the usual explanation is not as secure as it is often presented. This page does not settle the etymology. The species epithet is not in doubt: bicornis, two horns."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "Telling it from a white rhinoceros",
+          "paras": [
+            "Three features separate the two at distance. The head is carried low, so the animal reads as nose-down even when standing still. There is no shoulder hump: the back rises in a single curve from the neck to the hips, where a white rhinoceros shows a distinct swell behind the shoulder. And the front horn sits above a pointed, prehensile lip rather than a square mouth.",
+            "The horns are not bone. They are compacted keratin, the same material as hair and nails, growing from the skin of the snout. The front horn is normally the longer and the rear one shorter and thicker; both are worn down by use and regrow.",
+            "Body size is the weakest of the field marks. A black rhinoceros is smaller and lighter than a white one, but an adult of either species seen alone, without a reference, is hard to place from size alone."
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Solitary, and heavily scent-marked",
+          "paras": [
+            "Adults rarely travel together, though a female is usually accompanied by her most recent calf and animals gather at water and at mineral licks. Home ranges are small by the standards of large herbivores — about 11.5 km² in the PanTHERIA record — though published estimates vary widely with the method used to measure them, which is why the same animal can be assigned very different ranges in different studies.",
+            "Scent does most of the work of communication. Dung is deposited in shared middens and kicked apart, urine is sprayed backwards onto bushes, and the same routes are followed until they are worn into visible paths. Eyesight is poor; hearing and smell are not. An animal that detects a person usually moves off upwind, and occasionally charges instead."
+          ]
+        },
+        {
+          "id": "diet",
+          "title": "What the lip is for",
+          "paras": [
+            "The diet is leaves, twigs, shoots and bark from shrubs and low trees, with acacia and euphorbia taken heavily where they occur. The lip is the tool: it curls around a branch, holds it, and the animal strips the growth off with a sideways movement of the head.",
+            "PanTHERIA records a diet breadth of two, which in that database means a narrow plant diet relative to the range of foods recorded across mammals. The assessment records the species from savanna, shrubland and desert, and in the driest parts of the range it persists only where there is something green to eat."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "One calf, slowly",
+          "paras": [
+            "Gestation runs about 466 days — fifteen months, one of the longer pregnancies among mammals of this size. A single calf is born, and the interval between calves is roughly three years, so a female that starts at about 5.6 years will produce a handful of offspring in a lifetime that can reach 47 years in the record.",
+            "The calf stays with the mother for years rather than months. Weaning is late, and a young animal may remain in her range after the next calf is born. Males are solitary once mature and meet mainly around females."
+          ]
+        },
+        {
+          "id": "habitat",
+          "title": "Thicket, scrub and desert edge",
+          "paras": [
+            "The assessment records the species from savanna, shrubland and desert, which is a wide brief for an animal that eats leaves. What the three share is structure: something woody to browse. Dense thicket suits it, and so does the scrub that follows disturbance; open grassland offers a browser very little unless there is bush along the drainage lines.",
+            "The four spatial units used in the assessment follow the historic range of the four subspecies rather than present borders, and populations of one subspecies now sit inside the historic range of another where the original animals were lost. That matters for management: an animal moved to fill a gap is not necessarily the subspecies that was there before."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "What the listing records",
+          "paras": [
+            "The 2020 assessment lists the black rhinoceros as Critically Endangered under criteria A2abd+4abd. Both criteria concern a reduction in numbers: A2 measures one already observed across three generations, and A4 extends the window to causes that may not have ceased or may not be reversible. At the stated generation length of 14.96 years, three generations is about forty-five years.",
+            "What the listing does not say is that the decline is continuing. The trend is recorded as increasing, the number of mature individuals as 3,142, and the assessment notes that the population is not severely fragmented and that mature individuals are not in continuing decline.",
+            "The pressure is the horn: keratin, the same material as hair, traded across borders for ornament and for medicine. The trade is transnational and organised, and the assessment lists hunting and trapping as the primary threat, with civil unrest and military activity alongside it. More than nine-tenths of the population is inside protected areas.",
+            "Use is recorded in four forms: horn in medicine, trophies from sport hunting, meat, and worked horn in handicrafts. The assessment records national-level use in all four categories, and international trade controls in place for the species and its parts.",
+            "Fifteen countries in the assessment's extinct list no longer hold the species, and five more have received animals from elsewhere. That is the shape of the recovery: not a species spreading back across a continent, but a set of populations held in place by protection and moved between reserves by managers.",
+            "The management the assessment describes is a metapopulation one. Populations are held below carrying capacity so that they keep growing, animals are moved between reserves to stand in for the dispersal that fragmented habitat no longer allows, and a founder group placed in empty range is expected to be reinforced within a generation. Dispersal between populations is meant to happen at least once per generation, which for this species is about fifteen years."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Three animals are confused with it in photographs, in track counts and in range maps.",
+        "rows": [
+          {
+            "name": "White rhinoceros",
+            "sci": "Ceratotherium simum",
+            "key": "Larger, square-lipped grazer, head carried low but with a shoulder hump; southern and eastern Africa, mostly in fenced reserves."
+          },
+          {
+            "name": "Indian rhinoceros",
+            "sci": "Rhinoceros unicornis",
+            "key": "One horn, armour-like skin folds, prehensile lip; Indian subcontinent only, never Africa."
+          },
+          {
+            "name": "Malayan tapir",
+            "sci": "Tapirus indicus",
+            "key": "Same order, very different animal: short trunk-like snout, no horns, forest of Southeast Asia."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "id": "weight",
+          "q": "How much does a black rhinoceros weigh?",
+          "a": "Adults average about 1,000 kg, with a head-body length of about 285 cm. Females are generally heavier than males, which is the reverse of the pattern in most large mammals.",
+          "src": [
+            5
+          ]
+        },
+        {
+          "id": "left",
+          "q": "How many black rhinos are left?",
+          "a": "The 2020 assessment counts 3,142 mature individuals, spread across 126 locations in twelve countries. The trend is recorded as increasing, which is why a species listed as Critically Endangered can still be recovering.",
+          "src": [
+            0
+          ]
+        },
+        {
+          "id": "white",
+          "q": "What is the difference between a black and a white rhinoceros?",
+          "a": "The lip and the back. A black rhinoceros browses with a narrow prehensile upper lip and has no shoulder hump; a white rhinoceros grazes with a wide square mouth and carries a distinct swell behind the shoulder. Neither is named for its colour.",
+          "src": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "pregnancy",
+          "q": "How long is a black rhinoceros pregnant?",
+          "a": "About 466 days, roughly fifteen months, after which a single calf is born. Calves are weaned late and stay with the mother for years, which is part of why the species recovers slowly.",
+          "src": [
+            5
+          ]
+        },
+        {
+          "id": "horn",
+          "q": "What is the horn made of?",
+          "a": "Keratin — compacted the same way hair and fingernails are, and growing from the skin of the snout rather than from bone. It is not attached to the skull, and it regrows if removed.",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "text": "Emslie, R. (2020). Diceros bicornis. The IUCN Red List of Threatened Species 2020: e.T6557A152728945.",
+          "url": "https://doi.org/10.2305/IUCN.UK.2020-1.RLTS.T6557A152728945.en"
+        },
+        {
+          "text": "Rookmaaker, K. (2019). Debunked: the name of the White rhinoceros. Pachyderm 60: 131–132.",
+          "url": "https://doi.org/10.69649/pachyderm.v60i.47"
+        },
+        {
+          "text": "Kingdon, J., Hoffmann, M., Happold, D. & Butynski, T. (eds.) (2013). Mammals of Africa, Volume V: Carnivores, Pangolins, Equids and Rhinoceroses. Bloomsbury.",
+          "url": "https://doi.org/10.5040/9781472926951"
+        },
+        {
+          "text": "Plotz, R. D., Grecian, W. J., Kerley, G. I. H. & Linklater, W. L. (2016). Standardising home range studies for improved management of the Critically Endangered black rhinoceros. PLOS ONE 11(3): e0150571.",
+          "url": "https://doi.org/10.1371/journal.pone.0150571"
+        },
+        {
+          "text": "Hübschle, A. (2016). Security coordination in an illegal market: the transnational trade in rhinoceros horn. Politikon 43(2): 193–214.",
+          "url": "https://doi.org/10.1080/02589346.2016.1201377"
+        },
+        {
+          "text": "Jones, K. E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
+      ],
+      "related": [
+        "african-bush-elephant",
+        "tiger"
+      ]
     }
   ]
 }

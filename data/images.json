@@ -23,6 +23,30 @@
       }
     ]
   },
+  "hero-black-rhino.jpg": {
+    "w": 1920,
+    "h": 1280,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1280,
+        "file": "hero-black-rhino.webp",
+        "kb": 416
+      },
+      {
+        "w": 1200,
+        "h": 800,
+        "file": "hero-black-rhino-1200.webp",
+        "kb": 160
+      },
+      {
+        "w": 800,
+        "h": 533,
+        "file": "hero-black-rhino-800.webp",
+        "kb": 70
+      }
+    ]
+  },
   "hero-chimpanzee.jpg": {
     "w": 1920,
     "h": 1365,
