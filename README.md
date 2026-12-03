@@ -56,13 +56,17 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 8. 重跑 `python tools/fetch_mdd.py`。`data/mdd.json` 是预抽取的子集，不重跑 `verify-mdd` 会报「MDD 中没有匹配到该物种」
 9. `npm run og` 生成 1200×630 的 OG 卡（`FOCUS` 里可能要补取景）
 10. `npm run cards` 生成 1080×1350 的 Pinterest 卡（`FOCUS` 里可能要补**横向**取景值）
+11. **尺寸对比图**：`public/assets/img/cmp-<name>.png`，并在 `build.js` 的 `COMPARE` 里登记
+    - 人物从已有对比图裁出来（`tools/make_compare_one.py` 会自动找），横向按实测头体长缩放，纵向按合理肩高校正
+    - 漏登记会**直接中断构建**，不会再静默少一块——这条守卫是黑犀牛漏图之后加的
+    - 图片宽高由构建时读 PNG 头得出，不再依赖 `data/compare.json` 那张手写表
 
 **校验**
 
-11. `npm run build` —— 闸门会拦住越界字段、超长 description、不存在的 og:image
-12. `npm run verify-data`（PanTHERIA 区间）、`npm run verify-iucn`（国家比对）、`npm run verify-mdd`（分类交叉核对）、`npm run verify-refs`（DOI）
-13. `npm run mobile` —— 新页面在三个宽度下不许横向溢出
-14. 部署后 `npm run audit` —— 这一步会抓「分享卡片没生成」这类静态资源缺口，本地闸门查不到
+12. `npm run build` —— 闸门会拦住越界字段、超长 description、不存在的 og:image、漏登记的对比图
+13. `npm run verify-data`（PanTHERIA 区间）、`npm run verify-iucn`（国家比对）、`npm run verify-mdd`（分类交叉核对）、`npm run verify-refs`（DOI）
+14. `npm run mobile` —— 新页面在三个宽度下不许横向溢出
+15. 部署后 `npm run audit` —— 这一步会抓「分享卡片没生成」这类静态资源缺口，本地闸门查不到
 
 **两个容易忘的**：`llms.txt` 和 `sitemap.xml` 由构建自动收录，不用手动改；但 OG 卡和分享卡是预生成文件，不重跑就一直是旧的。
 

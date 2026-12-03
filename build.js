@@ -11,7 +11,7 @@ const DIST = path.join(ROOT, 'dist');
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'species.json'), 'utf8'));
 const images = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'images.json'), 'utf8'));
 const iucnData = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'iucn.json'), 'utf8'));
-const compareSizes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'compare.json'), 'utf8'));
+
 
 const check = validate(data, { imgDir: path.join(ROOT, 'public', 'assets', 'img') });
 const contentCheck = checkContent(data);
@@ -63,14 +63,49 @@ const COMPARE = {
   chimpanzee: {
     file: 'cmp-chimpanzee.png',
     alt: 'A 1.75 m adult man standing beside a chimpanzee, both drawn to scale'
+  },
+  'black-rhinoceros': {
+    file: 'cmp-black-rhino.png',
+    alt: 'A 1.75 m adult man standing beside a black rhinoceros, both drawn to scale'
   }
 };
+
+// 对比图靠这张手写映射表接入，漏一个物种不会报错，只会静默少一块内容。
+// 黑犀牛就是这么漏的，所以这里直接拦。
+{
+  const missing = data.species.filter((s) => !COMPARE[s.slug]);
+  if (missing.length) {
+    console.error(`缺少尺寸对比图配置：${missing.map((s) => s.slug).join(', ')}`);
+    console.error('在 build.js 的 COMPARE 里补一条，并确认 public/assets/img 下有对应文件。');
+    process.exit(1);
+  }
+  const noFile = data.species
+    .map((s) => COMPARE[s.slug].file)
+    .filter((f) => !fs.existsSync(path.join(ROOT, 'public', 'assets', 'img', f)));
+  if (noFile.length) {
+    console.error(`对比图文件不存在：${noFile.join(', ')}`);
+    process.exit(1);
+  }
+}
 
 const HUMAN_MARKUP = `
   <circle cx="0" cy="1.63" r="0.10"/>
   <path d="M-0.19 1.50 L0.19 1.50 L0.15 0.92 L-0.15 0.92 Z"/>
   <rect x="-0.135" y="0" width="0.115" height="0.93" rx="0.02"/>
   <rect x="0.02" y="0" width="0.115" height="0.93" rx="0.02"/>`;
+
+// 读 PNG 头拿宽高（IHDR 在固定偏移），免得再维护一张尺寸表
+function pngSize(file) {
+  try {
+    const b = fs.readFileSync(file);
+    if (b.length > 24 && b.toString('ascii', 12, 16) === 'IHDR') {
+      return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    }
+  } catch (e) {
+    /* 文件不在，交给上面的守卫报错 */
+  }
+  return { w: 1400, h: 600 };
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // 属性值用：esc 不处理引号，标题里一旦出现 " 就会把属性截断
@@ -102,7 +137,9 @@ function sizeChart(s, base) {
   const c = COMPARE[s.slug];
   if (!c) return '';
   const b0 = base || '';
-  const dims = compareSizes[c.file.replace(/\.png$/, '')] || { w: 1400, h: 600 };
+  // 尺寸直接从 PNG 头读。原来靠 data/compare.json 这张手写表，
+  // 新图没登记就退回 1400x600，比例错了会让图片加载时跳一下。
+  const dims = pngSize(path.join(ROOT, 'public', 'assets', 'img', c.file));
 
   const facts = s.facts || [];
   const dim = facts.find((f) => /shoulder/i.test(f.label)) || facts.find((f) => /^length|head.*body/i.test(f.label));
