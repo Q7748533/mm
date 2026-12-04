@@ -37,6 +37,7 @@ data = json.load(open(os.path.join(ROOT, "data", "species.json"), encoding="utf-
 # 主体偏向一侧时必须给横向值，否则会把头切掉。
 FOCUS = {
     "hero-black-rhino.jpg": (0.10, 0.42),
+    "hero-snow-leopard.jpg": (0.15, 0.45),
 }
 
 

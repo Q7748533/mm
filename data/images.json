@@ -169,25 +169,25 @@
   },
   "hero-snow-leopard.jpg": {
     "w": 1920,
-    "h": 1200,
+    "h": 1443,
     "variants": [
       {
         "w": 1920,
-        "h": 1200,
+        "h": 1443,
         "file": "hero-snow-leopard.webp",
-        "kb": 236
+        "kb": 454
       },
       {
         "w": 1200,
-        "h": 750,
+        "h": 902,
         "file": "hero-snow-leopard-1200.webp",
-        "kb": 116
+        "kb": 232
       },
       {
         "w": 800,
-        "h": 500,
+        "h": 601,
         "file": "hero-snow-leopard-800.webp",
-        "kb": 61
+        "kb": 121
       }
     ]
   },

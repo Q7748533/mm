@@ -53,6 +53,8 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 **素材**
 
 6. 头图放 `public/assets/img/hero-<slug>.jpg`（1920 宽），然后 `npm run images` 生成 webp 三档
+   - **必须打开图片确认物种**，不能只看素材站的标题。雪豹那张的来源标题写 Leopard、描述写 Snow leopard，实际是远东豹——错了一个多月才被发现
+   - 判据看形态：毛色、斑纹形状、尾巴粗细、四肢比例、生境。文字元数据不可靠
 7. `heroPos` 决定取景。竖长容器会横向裁掉一大半，主体偏一侧时一定要调——写完先截图看头有没有被切
 8. 重跑 `python tools/fetch_mdd.py`。`data/mdd.json` 是预抽取的子集，不重跑 `verify-mdd` 会报「MDD 中没有匹配到该物种」
 9. `npm run og` 生成 1200×630 的 OG 卡（`FOCUS` 里可能要补取景）
