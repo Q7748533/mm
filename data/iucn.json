@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-03",
+  "fetched": "2026-12-04",
   "source": "https://www.iucnredlist.org",
   "note": "官方 API 需 token（Cloudflare 拦截匿名请求）。此文件为官方物种页的人工抓取快照，用于构建时比对。设置 IUCN_TOKEN 环境变量后可改用 API 实时拉取。",
   "species": {
@@ -212,6 +212,20 @@
         "Uganda"
       ],
       "countriesNote": "IUCN 把 12 个国家分成 extant resident（7）与 extant & reintroduced（5）两类，页面两者都列，因为重引入种群也是当前分布的一部分。"
+    },
+    "platypus": {
+      "url": "https://www.iucnredlist.org/species/40488/21964009",
+      "category": "NT",
+      "categoryLabel": "Near Threatened",
+      "criteria": "",
+      "assessed": "2014-04-22",
+      "published": 2016,
+      "matureIndividuals": "30000-300000 (best estimate: 50000)",
+      "generationLength": "9-12",
+      "trend": "Decreasing",
+      "countriesExtant": [
+        "Australia"
+      ]
     }
   }
 }

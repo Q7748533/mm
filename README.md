@@ -2,7 +2,7 @@
 
 英文哺乳动物物种百科站的第一版原型。域名：worldmammals.com
 
-包含 14 个页面：首页、分类索引页、关于页、方法页、隐私页、8 个物种页，以及 404 页。
+包含 15 个页面：首页、分类索引页、关于页、方法页、隐私页、9 个物种页，以及 404 页。
 `sitemap.xml`、`robots.txt`、`llms.txt` 由构建时生成，不手写。
 
 数据核验记录见 `data/DATA-SOURCES.md`，里面记了每个数字的来源、已修正的错误、以及仍不确定的表述。
@@ -299,7 +299,7 @@ npm run mobile
 - **`public/_headers`** 控制缓存：图片 30 天、CSS/JS 1 天、HTML 每次校验。改文件名没加 hash，所以没用 `immutable`。
 - **`dist/` 不进仓库**，由构建生成。别用 GitHub Pages 直接托管，它没有 `_headers` 也没有自动构建。
 
-上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成，13 条 URL）。
+上线后到 Google Search Console 提交 `sitemap.xml`（已自动生成，14 条 URL）。
 
 ---
 

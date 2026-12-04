@@ -36,13 +36,15 @@ data = json.load(open(os.path.join(ROOT, "data", "species.json"), encoding="utf-
 # 每张图的取景位置。竖版卡片按高度铺满，横向会裁掉很多，
 # 主体偏向一侧时必须给横向值，否则会把头切掉。
 FOCUS = {
-    "hero-black-rhino.jpg": (0.10, 0.42),
-    "hero-snow-leopard.jpg": (0.15, 0.45),
+    "hero-black-rhino.jpg": (0.10, 0.42, 1.0),
+    "hero-snow-leopard.jpg": (0.15, 0.45, 1.0),
+    # 鸭嘴兽在画面下半部，竖版卡片不加缩放会整个落进底部渐变里
+    "hero-platypus.jpg": (0.40, 1.0, 1.35),
 }
 
 
-def cover(img, w, h, fx=0.5, fy=0.42):
-    s = max(w / img.width, h / img.height)
+def cover(img, w, h, fx=0.5, fy=0.42, zoom=1.0):
+    s = max(w / img.width, h / img.height) * zoom
     nw, nh = int(img.width * s + 0.5), int(img.height * s + 0.5)
     img = img.resize((nw, nh), Image.LANCZOS)
     left = int((nw - w) * fx)
@@ -75,8 +77,9 @@ def draw_card(sp):
     hero = os.path.join(IMG_DIR, sp["hero"])
     if os.path.exists(hero):
         im = Image.open(hero).convert("RGB")
-        fx, fy = FOCUS.get(sp["hero"], (0.5, 0.42))
-        canvas.paste(cover(im, W, H, fx, fy), (0, 0))
+        f = FOCUS.get(sp["hero"], (0.5, 0.42, 1.0))
+        fx, fy, zoom = (f + (1.0,))[:3]
+        canvas.paste(cover(im, W, H, fx, fy, zoom), (0, 0))
 
     black = Image.new("RGB", (W, H), (10, 10, 11))
     canvas = Image.composite(black, canvas, MASK)

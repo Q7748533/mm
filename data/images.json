@@ -143,6 +143,30 @@
       }
     ]
   },
+  "hero-platypus.jpg": {
+    "w": 1920,
+    "h": 1280,
+    "variants": [
+      {
+        "w": 1920,
+        "h": 1280,
+        "file": "hero-platypus.webp",
+        "kb": 114
+      },
+      {
+        "w": 1200,
+        "h": 800,
+        "file": "hero-platypus-1200.webp",
+        "kb": 46
+      },
+      {
+        "w": 800,
+        "h": 533,
+        "file": "hero-platypus-800.webp",
+        "kb": 21
+      }
+    ]
+  },
   "hero-polar-bear.jpg": {
     "w": 1920,
     "h": 1280,

@@ -2405,6 +2405,257 @@
         "african-bush-elephant",
         "tiger"
       ]
+    },
+    {
+      "slug": "platypus",
+      "name": "Platypus",
+      "scientific": "Ornithorhynchus anatinus",
+      "authority": "Shaw, 1799",
+      "order": "Monotremata",
+      "family": "Ornithorhynchidae",
+      "genus": "Ornithorhynchus",
+      "iucn": "NT",
+      "iucnLabel": "Near Threatened",
+      "iucnYear": 2016,
+      "hero": "hero-platypus.jpg",
+      "heroAlt": "A platypus swimming on the surface of green water, duck-like bill and flat tail visible",
+      "heroPos": "20% 52%",
+      "heroCredit": "Photograph: <a href=\"https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale_2.jpg\">Charles J. Sharp</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>",
+      "updated": "2026-12-04",
+      "tagline": "Eggs, venom, and a bill that reads electricity.",
+      "summary": "A mammal that lays eggs, carries a venomous spur and finds its prey by electrical sense in Australian freshwater.",
+      "diet": "Bottom-dwelling invertebrates — insect larvae, freshwater shrimp, worms and mussels — sifted from sediment with the bill while the animal swims with its eyes closed.",
+      "facts": [
+        {
+          "label": "Body mass",
+          "value": "about 1.5 kg",
+          "src": 5
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 42 cm",
+          "src": 5
+        },
+        {
+          "label": "Litter size",
+          "value": "about 2 eggs",
+          "src": 5
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 2 yrs",
+          "src": 5
+        },
+        {
+          "label": "Home range",
+          "value": "about 0.07 km²",
+          "src": 5
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 22 yrs",
+          "src": 5
+        },
+        {
+          "label": "Population",
+          "value": "~50,000",
+          "src": 0
+        }
+      ],
+      "range": {
+        "headline": "One country, two landmasses",
+        "countries": [
+          "Australia"
+        ],
+        "note": "Eastern Australia from Queensland to Victoria, plus Tasmania, in rivers, streams and lakes. The assessment records 100 locations and notes that the species has also been introduced to Kangaroo Island. It is absent from the western half of the continent and from the arid interior.",
+        "points": [
+          {
+            "lat": -27.5,
+            "lon": 152.6
+          },
+          {
+            "lat": -33.0,
+            "lon": 151.2
+          },
+          {
+            "lat": -37.6,
+            "lon": 145.4
+          },
+          {
+            "lat": -35.0,
+            "lon": 138.6
+          },
+          {
+            "lat": -42.0,
+            "lon": 146.6
+          },
+          {
+            "lat": -35.7,
+            "lon": 150.2
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "A mammal that breaks the rules",
+          "paras": [
+            "The platypus is a mammal that lays eggs, carries a venomous spur and finds its food by detecting the electrical fields of animals buried in river mud. Adults weigh about 1.5 kg and measure about 42 cm from bill to tail base, with a broad flat tail that stores fat and a bill covered in leathery skin rather than horn.",
+            "It lives only in eastern Australia and Tasmania, in rivers, streams and lakes, and it is listed as Near Threatened. The assessment puts the mature population somewhere between 30,000 and 300,000, with a best estimate of 50,000, and records the trend as decreasing.",
+            "The listing dates from 2014, and the Red List page carries the annotation that it needs updating. The threats it names — dams, water extraction, runoff, drought — are the ones that have not gone away."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Where it sits",
+          "paras": [
+            "Ornithorhynchus anatinus was described by Shaw in 1799. The genus name means bird-snout and the species name means duck-like, which between them describe the animal's most obvious feature and none of its history.",
+            "It is the only living member of the family Ornithorhynchidae and of its genus. With the four echidnas it forms Monotremata, the mammals that lay eggs, a group that separated from the rest of the class before the marsupial and placental lines divided. The platypus keeps features from that deep split — a reptilian shoulder girdle, a single cloaca, egg-laying — alongside mammalian ones: fur, milk, three middle-ear bones.",
+            "The genome, published in 2008, shows the same mixture. Genes that align more closely with birds and reptiles sit beside genes shared with other mammals, which is why the animal is usually described as mosaic rather than intermediate.",
+            "Monotremata holds five living species: the platypus and four echidnas. The platypus line is the more divergent of the two, which shows in the bill, the webbing and the loss of teeth in adults — none of which the echidnas share."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "What it looks like",
+          "paras": [
+            "Four features identify it at a glance. The bill is broad, flat and covered in soft leathery skin, not keratin; it is a sensory organ as much as a mouth. The tail is flat, broad and fat, and it is where the animal stores reserves. The fur is dense and brown above with a paler underside. And the feet are webbed, the front pair large and the hind pair smaller.",
+            "Males carry a spur on each hind leg, connected by a duct to a venom gland in the thigh. Females have a rudimentary spur that does not develop.",
+            "The animal has no nipples. Milk is secreted from patches of skin on the abdomen, and the young lick it from the fur, which is one of the traits that made early naturalists doubt the specimens were real.",
+            "Size is not a field mark on its own. At about 1.5 kg the animal is smaller than a domestic cat, and in water only the head, back and tail show, so most sightings are of a wake rather than of an animal."
+          ]
+        },
+        {
+          "id": "senses",
+          "title": "The bill as an instrument",
+          "paras": [
+            "The bill carries receptors that detect weak electrical fields, so a platypus can locate prey it cannot see. Shrimp, insect larvae and worms working in the bottom sediment give off small potentials as their muscles contract, and the animal picks them out while swimming with its eyes closed and its nostrils shut, sweeping the bill from side to side.",
+            "The same surface carries mechanoreceptors that respond to touch and to the movement of water. Pettigrew and colleagues described the arrangement in 1998 as a sense that combines touch and electricity in one organ, with the receptors packed densely enough that the bill works as a single extended sensory surface.",
+            "The behaviour that follows is consistent with the anatomy: a feeding platypus follows a zigzag path along the bottom, pausing where the signal is strongest, and surfaces to chew.",
+            "The arrangement explains the foraging. In the turbid water of Australian rivers the eyes are of little use, and a bill that reads electricity works at close range in exactly the conditions where vision fails. The receptors sit on the bill rather than spread across the body, which says where the animal expects the signal to come from."
+          ]
+        },
+        {
+          "id": "venom",
+          "title": "Venom, and what it is for",
+          "paras": [
+            "Venom is a male characteristic and a seasonal one. The gland that feeds the spur enlarges before the breeding season and regresses after it, so the animal is dangerous for part of the year and not the rest.",
+            "The venom is a mixture of defensin-like proteins — the same family of molecules that other mammals use against infection, recruited here into a toxin. A strike produces severe pain in humans that can last for days, and there is no specific antivenom; treatment is pain relief.",
+            "Whittington and colleagues showed in 2008 that the platypus venom genes evolved independently of reptile venom genes, from a different starting point. What the venom is for is still argued: defence against predators and competition between males are both supported, and neither excludes the other."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Eggs, milk and ten sex chromosomes",
+          "paras": [
+            "Females lay eggs. A clutch is usually about two, soft-shelled and small, incubated in a burrow the female digs into a river bank. The young hatch, are fed milk from the abdominal patches, and are weaned at around four months by the PanTHERIA record.",
+            "The sex chromosomes are the strangest part of the animal's biology. Instead of the two that most mammals carry, the platypus has ten, arranged in a chain that resolves during sperm formation. Grützner and colleagues showed in 2004 that these chromosomes share genes with the bird Z chromosome and with the mammalian X, which places the system between the two.",
+            "Females reach their first birth at about two years, and the species can live up to 22 years.",
+            "The interval between clutches in the PanTHERIA record is a year, which caps how fast a population can rebuild. A female that lays about two eggs a year and does not start until about two years old cannot replace losses at the rate a bird or a rodent could."
+          ]
+        },
+        {
+          "id": "diet",
+          "title": "Feeding on the bottom",
+          "paras": [
+            "The diet is invertebrates taken from sediment: insect larvae, freshwater shrimp, worms and mussels. Adults have no teeth. Food is ground between horny pads in the bill, which is one reason the animal can process hard-shelled prey without a jaw built for it.",
+            "Feeding is a dive cycle. The animal works along the bottom for a short period, surfaces to breathe and to chew, and repeats. The PanTHERIA home range is about 0.07 km², and the species does not migrate.",
+            "The habitat is freshwater — the assessment records inland wetlands — with banks stable enough to burrow into and water that holds prey through the year. The animal is largely nocturnal and spends the day in a burrow, which is part of why it is difficult to survey."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "What the listing records",
+          "paras": [
+            "The assessment lists the platypus as Near Threatened, without criteria, on an assessment dated 2014 and published in 2016. It records the mature population between 30,000 and 300,000 with a best estimate of 50,000, the trend decreasing, and 100 locations.",
+            "The threats it names are the ones that come with water: dams and water management, agricultural and urban runoff, housing development along rivers, logging in catchments, invasive species, and drought and flooding. Between a fifth and a third of the population sits inside protected areas, which is a low share for a species with this little range.",
+            "The Red List page itself carries a note that the assessment needs updating. That note is the most useful thing on it: the figure of 50,000 describes a 2014 population, estimated with a wide interval, and the page makes no claim beyond that.",
+            "The interval around the estimate is the point. A population described as somewhere between 30,000 and 300,000 cannot support a trend statement of much precision, and the assessment records the direction while leaving the magnitude open. For a species this hard to survey, that is the honest form: the decline is known, its size is not.",
+            "The assessment records one form of use: wearing apparel and accessories, at local and national level, with no international trade listed."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Two animals are confused with it, one because it is the other egg-layer and one because of the tail.",
+        "rows": [
+          {
+            "name": "Short-beaked echidna",
+            "sci": "Tachyglossus aculeatus",
+            "key": "The other common monotreme: spines instead of fur, a long narrow snout instead of a bill, no webbing, and it walks rather than swims."
+          },
+          {
+            "name": "Eurasian beaver",
+            "sci": "Castor fiber",
+            "key": "Rodent, not monotreme: much larger, a scaled flat tail, orange incisors, and it builds dams rather than burrowing into banks."
+          },
+          {
+            "name": "Rakali",
+            "sci": "Hydromys chrysogaster",
+            "key": "Australian native rodent of the same rivers: smaller, white-tipped tail, no bill, and it feeds in open water rather than by electrical sense."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Do platypuses lay eggs?",
+          "a": "Yes. A female lays about two soft-shelled eggs in a burrow and incubates them; the young are then fed milk from patches of skin on her abdomen, since she has no nipples.",
+          "src": [
+            1
+          ]
+        },
+        {
+          "q": "Is the platypus venomous?",
+          "a": "Males are. Each has a spur on the hind leg connected to a gland that enlarges in the breeding season, and the venom causes severe pain in humans that can last for days. Females do not develop a functional spur.",
+          "src": [
+            3
+          ]
+        },
+        {
+          "q": "How long do platypuses live?",
+          "a": "Up to about 22 years. Females reach their first birth at about two years, and a clutch is usually about two eggs.",
+          "src": [
+            5
+          ]
+        },
+        {
+          "q": "Why does the platypus have a duck bill?",
+          "a": "The bill is a sensory organ. It carries receptors for weak electrical fields and for touch, which let the animal find prey in muddy water while swimming with its eyes closed.",
+          "src": [
+            4
+          ]
+        }
+      ],
+      "references": [
+        {
+          "text": "Woinarski, J. & Burbidge, A.A. (2016). Ornithorhynchus anatinus. The IUCN Red List of Threatened Species 2016: e.T40488A21964009.",
+          "url": "https://doi.org/10.2305/IUCN.UK.2016-1.RLTS.T40488A21964009.EN"
+        },
+        {
+          "text": "Warren, W.C. et al. (2008). Genome analysis of the platypus reveals unique signatures of evolution. Nature 453: 175–183.",
+          "url": "https://doi.org/10.1038/nature06936"
+        },
+        {
+          "text": "Grützner, F. et al. (2004). In the platypus a meiotic chain of ten sex chromosomes shares genes with the bird Z and mammal X chromosomes. Nature 432: 913–917.",
+          "url": "https://doi.org/10.1038/nature03021"
+        },
+        {
+          "text": "Whittington, C.M. et al. (2008). Defensins and the convergent evolution of platypus and reptile venom genes. Genome Research 18: 986–994.",
+          "url": "https://doi.org/10.1101/gr.7149808"
+        },
+        {
+          "text": "Pettigrew, J.D., Manger, P.R. & Fine, S.L. (1998). The sensory world of the platypus. Philosophical Transactions of the Royal Society B 353: 1199–1210.",
+          "url": "https://doi.org/10.1098/rstb.1998.0276"
+        },
+        {
+          "text": "Jones, K.E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
+      ],
+      "related": [
+        "snow-leopard",
+        "black-rhinoceros"
+      ]
     }
   ]
 }

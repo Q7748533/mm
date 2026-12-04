@@ -2,6 +2,18 @@
   "version": "2.5",
   "source": "MDD CSV",
   "species": {
+    "platypus": {
+      "sciName": "Ornithorhynchus anatinus",
+      "order": "Monotremata",
+      "family": "Ornithorhynchidae",
+      "genus": "Ornithorhynchus",
+      "iucn": "NT",
+      "subspecies": [],
+      "countriesConfirmed": [
+        "Australia"
+      ],
+      "countriesUncertain": []
+    },
     "african-bush-elephant": {
       "sciName": "Loxodonta africana",
       "order": "Proboscidea",

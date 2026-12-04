@@ -86,7 +86,7 @@ def body_width_px(img):
     return a.shape[1] - tail_base, tail_base
 
 
-def main(src):
+def main(src, body_m=BODY_LENGTH_M, height_m=TARGET_HEIGHT_M, out_name='cmp-black-rhino.png'):
     sil = crisp(alpha_from_black(Image.open(src)))
     bb = sil.split()[3].getbbox()
     sil = sil.crop(bb)
@@ -95,16 +95,17 @@ def main(src):
     px_per_m = human.height / HUMAN_HEIGHT_M
 
     body_px, tail_base = body_width_px(sil)
-    target = BODY_LENGTH_M * px_per_m
+    target = body_m * px_per_m
     scale = target / body_px
     new_w = round(sil.width * scale)
     new_h = round(sil.height * scale)
     sil = crisp(sil.resize((new_w, new_h), Image.LANCZOS))
 
-    # 纵向校正
-    want_h = round(TARGET_HEIGHT_M * px_per_m)
-    if abs(want_h - sil.height) > 4:
-        sil = crisp(sil.resize((sil.width, want_h), Image.LANCZOS))
+    # 纵向校正（height_m 传 0 表示不校正，按剪影自身比例）
+    if height_m:
+        want_h = round(height_m * px_per_m)
+        if abs(want_h - sil.height) > 4:
+            sil = crisp(sil.resize((sil.width, want_h), Image.LANCZOS))
 
     W = human.width + GAP_PX + sil.width
     H = max(human.height, sil.height)
@@ -112,7 +113,7 @@ def main(src):
     canvas.paste(human, (0, H - human.height), human)
     canvas.paste(sil, (human.width + GAP_PX, H - sil.height), sil)
 
-    out = IMG / "cmp-black-rhino.png"
+    out = IMG / out_name
     canvas.save(out, "PNG", optimize=True)
 
     print(f"人物 {human.width}x{human.height} → {px_per_m:.1f} px/m")
@@ -121,4 +122,11 @@ def main(src):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\cc\AppData\Local\Temp\rhino-sil.png")
+    # 用法: make_compare_one.py <剪影图> [体长m] [目标高度m|0] [输出文件名]
+    a = sys.argv
+    main(
+        a[1] if len(a) > 1 else r"C:\Users\cc\AppData\Local\Temp\rhino-sil.png",
+        float(a[2]) if len(a) > 2 else BODY_LENGTH_M,
+        float(a[3]) if len(a) > 3 else TARGET_HEIGHT_M,
+        a[4] if len(a) > 4 else 'cmp-black-rhino.png',
+    )

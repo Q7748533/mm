@@ -67,6 +67,10 @@ const COMPARE = {
   'black-rhinoceros': {
     file: 'cmp-black-rhino.png',
     alt: 'A 1.75 m adult man standing beside a black rhinoceros, both drawn to scale'
+  },
+  platypus: {
+    file: 'cmp-platypus.png',
+    alt: 'A 1.75 m adult man standing beside a platypus, both drawn to scale'
   }
 };
 
@@ -214,7 +218,7 @@ function footer(base) {
     </div>
     <div class="footer-bot">
       <span>&copy; ${new Date().getFullYear()} worldmammals.com</span>
-      <span>Photography via Pexels. Text is original.</span>
+      <span>Photography via Pexels, except where credited. Text is original.</span>
     </div>
   </div>
 </footer>`;
@@ -404,7 +408,7 @@ const home = page({
         </div>
         <div>
           <p style="max-width:46ch;font-size:14.5px;color:var(--dim);line-height:1.85">Every account is assembled from four sources: taxonomy and the species count from the Mammal Diversity Database v2.5 (CC BY 4.0); conservation status and national distribution from the IUCN Red List, captured at the date shown on each page; life-history measurements from PanTHERIA (Jones et al. 2009); and the distribution basemap from Natural Earth (public domain).</p>
-          <p style="max-width:46ch;font-size:14.5px;color:var(--dim);line-height:1.85;margin-top:20px">Each account carries its own reference list, so a number can be traced back to the paper or assessment it came from. Photography is licensed through Pexels.</p>
+          <p style="max-width:46ch;font-size:14.5px;color:var(--dim);line-height:1.85;margin-top:20px">Each account carries its own reference list, so a number can be traced back to the paper or assessment it came from. Photography comes from Pexels, except one image used under CC BY-SA 4.0 from Wikimedia Commons; the credit is shown on the account.</p>
         </div>
       </div>
     </div>
@@ -658,7 +662,7 @@ function speciesPage(s) {
         <div class="iucn" style="color:${color};border-color:${color}">${s.iucn} &middot; ${s.iucnLabel}</div>
       </div>
     </div>
-    <div class="sh-img" style="--pos: ${s.heroPos || '50% 45%'}">${pic(s.hero, { alt: s.heroAlt || s.name, base: '../', sizes: '(max-width: 980px) 100vw, 55vw', priority: true })}</div>
+    <div class="sh-img" style="--pos: ${s.heroPos || '50% 45%'}">${pic(s.hero, { alt: s.heroAlt || s.name, base: '../', sizes: '(max-width: 980px) 100vw, 55vw', priority: true })}${s.heroCredit ? `<span class="hero-credit">${s.heroCredit}</span>` : ''}</div>
   </section>
 
   <div class="wrap">
@@ -932,7 +936,7 @@ const about = page({
           <p>If a figure on this site is wrong, we want to know. Write to <!--email_off--><a href="mailto:${esc(AUTHOR.email)}">${esc(AUTHOR.email)}</a><!--/email_off--> with the page and the source that contradicts it.</p>
 
           <h2 style="margin-top:48px">Photography</h2>
-          <p>Photographs are licensed through Pexels. The size comparison illustrations were generated for this site and are drawn to scale against a 1.75 m adult human.</p>
+          <p>Photographs come from Pexels, except one used under CC BY-SA 4.0 from Wikimedia Commons. The size comparison illustrations were generated for this site and are drawn to scale against a 1.75 m adult human.</p>
         </div>
       </div>
     </div>
@@ -973,7 +977,7 @@ const privacy = page({
       <h2 style="margin-top:44px">Server logs</h2>
       <p>This site is served by Cloudflare, which records standard access logs: IP address, browser type, the page requested and the response status. Cloudflare retains these briefly for security and abuse prevention. We do not combine them with any other data and do not build profiles from them.</p>
       <h2 style="margin-top:44px">Third parties</h2>
-      <p>Photographs are hosted on this site. They were licensed from Pexels, and the photographer is credited on each account. Links in reference lists point to publishers and to the IUCN Red List; those sites have their own privacy policies. We do not embed tracking pixels or third-party scripts.</p>
+      <p>Photographs are hosted on this site. They come from Pexels, or in one case Wikimedia Commons under CC BY-SA 4.0, and the credit is shown on the account. Links in reference lists point to publishers and to the IUCN Red List; those sites have their own privacy policies. We do not embed tracking pixels or third-party scripts.</p>
       <p style="margin-top:20px">Cloudflare may set a short-lived security cookie when it needs to tell a browser apart from an automated client. That cookie is used only for that check — not for advertising, analytics or profiling.</p>
       <h2 style="margin-top:44px">Advertising</h2>
       <p>This site currently carries no advertising. If advertising is introduced, this page will be updated before any ad code is deployed, and the change will be described here.</p>

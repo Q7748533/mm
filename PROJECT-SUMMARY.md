@@ -6,7 +6,7 @@
 
 英文哺乳动物百科站，域名 worldmammals.com。核心机制是**物种页吃长尾搜索**——单个物种页可覆盖 30–80 个查询，靠内容规模而非外链增长。差异化支点是分布地图与按真实比例的尺寸对比图。
 
-当前规模：**8 个物种页 + 6 个功能页 = 14 页**（13 条可索引 URL），物种页平均 1,421 词。
+当前规模：**9 个物种页 + 6 个功能页 = 15 页**（14 条可索引 URL），物种页平均 1,412 词。
 
 这行数字由 `npm run build` 结束时打印，改文档时直接抄，不要手数。
 
@@ -28,6 +28,7 @@
 | 虎 | 8 节 + 5 FAQ | 1,403 |
 | 黑猩猩 | 8 节 + 4 FAQ | 1,361 |
 | 黑犀牛 | 9 节 + 5 FAQ | 1,315 |
+| 鸭嘴兽 | 8 节 + 4 FAQ | 1,341 |
 
 物种页结构：Overview → Taxonomy →〔物种专属节〕→ Identification → Behaviour →〔食性/狩猎等〕→ Reproduction →〔栖息地〕→ Conservation → 相似物种表 → 尺寸对比图 → 分布地图 → Questions → References。
 
@@ -63,10 +64,10 @@ dist/                   产物，推送到 GitHub 后由 Cloudflare Pages 构建
 
 | 产物 | 内容 |
 |---|---|
-| `llms.txt` | 8 个物种条目（学名、命名人、IUCN 等级、摘要）+ 5 个参考页，构建时生成 |
+| `llms.txt` | 9 个物种条目（学名、命名人、IUCN 等级、摘要）+ 5 个参考页，构建时生成 |
 | `robots.txt` | 显式放行 10 个 AI 爬虫，检索类与训练类都放行，并指向 sitemap |
-| JSON-LD | 物种页 Article + Taxon + BreadcrumbList + FAQPage；分类页 CollectionPage + 8 项 ItemList |
-| `sitemap.xml` | 13 条 URL，`lastmod` 用内容真实日期，不用构建日期 |
+| JSON-LD | 物种页 Article + Taxon + BreadcrumbList + FAQPage；分类页 CollectionPage + 9 项 ItemList |
+| `sitemap.xml` | 14 条 URL，`lastmod` 用内容真实日期，不用构建日期 |
 
 `lastmod` 曾经全站写成构建当天。Google 明确说这类字段不可靠时会整体忽略——写错比不写更糟，因为它教会爬虫不要信。
 
@@ -110,7 +111,8 @@ dist/                   产物，推送到 GitHub 后由 Cloudflare Pages 构建
 | 类型 | 数量 | 授权 | 状态 |
 |---|---|---|---|
 | Pexels 照片 | 9 | Pexels License | ✅ 明确允许商用 |
-| AI 生成体型图 | 8 | 本站生成 | ⚠️ 第三方 API 条款未确认 |
+| Wikimedia Commons | 1 | CC BY-SA 4.0 | ✅ 已署名，页面可见 |
+| AI 生成体型图 | 9 | 本站生成 | ⚠️ 第三方 API 条款未确认 |
 | Natural Earth 底图 | 1 | Public domain | ✅ 无限制 |
 
 完整清单见 `data/images-credit.json`。

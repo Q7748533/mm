@@ -80,6 +80,15 @@
       "id": 16045070,
       "page": "https://www.pexels.com/photo/16045070/",
       "used": "黑犀牛头图"
+    },
+    {
+      "file": "hero-platypus.jpg",
+      "license": "cc-by-sa-4.0",
+      "author": "Charles J. Sharp",
+      "page": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale_2.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "used": "鸭嘴兽头图 + 卡片",
+      "note": "已缩放并转 webp，属改编"
     }
   ],
   "generated": [
