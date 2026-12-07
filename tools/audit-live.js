@@ -192,6 +192,28 @@ async function main() {
   const nf = await get(`${BASE}/this-page-does-not-exist-${Date.now()}`);
   if (nf.status !== 404) err('404', `不存在的路径返回 ${nf.status}，应为 404`);
 
+  // ---- 7. 备用域名必须 301 回主域 ----
+  // 两个域名同时 200 会把信号劈成两半，GSC 里表现为「备用网页」。
+  // 这一条靠 Cloudflare 规则维持，规则被删或 DNS 改动都会静默回退。
+  const host = new URL(BASE).host;
+  const altHost = host.startsWith('www.') ? host.slice(4) : 'www.' + host;
+  const altBase = `${new URL(BASE).protocol}//${altHost}`;
+  for (const p of ['/', '/species/tiger']) {
+    const r = await get(altBase + p);
+    if (r.status === 200) {
+      err('备用域名', `${altHost}${p} 返回 200，应 301 到 ${host}${p}——两个域名都在响应`);
+    } else if (r.status >= 300 && r.status < 400) {
+      const loc = (r.location || '').replace(/^https?:\/\//, '');
+      if (loc !== host + p) {
+        warn('备用域名', `${altHost}${p} 跳转到 ${r.location}，期望 ${host}${p}`);
+      } else if (r.status !== 301) {
+        warn('备用域名', `${altHost}${p} 用的是 ${r.status}，建议 301（永久）`);
+      }
+    } else {
+      warn('备用域名', `${altHost}${p} 返回 ${r.status}`);
+    }
+  }
+
   report();
 }
 

@@ -74,6 +74,11 @@ Age at first birth / Home range / Lifespan / Elevation / Population
 14. `npm run mobile` —— 新页面在三个宽度下不许横向溢出
 15. 部署后 `npm run audit` —— 这一步会抓「分享卡片没生成」这类静态资源缺口，本地闸门查不到
 
+**托管层配置（不在仓库里，重装或换账号要重做）**
+
+- Cloudflare 单一重定向：`www.<域名>/*` → `https://<域名>/$1`，301，保留查询字符串
+- 两个域名同时 200 会把信号劈成两半，GSC 里表现为「备用网页（有适当的规范标记）」。`npm run audit` 现在会检测这一条
+
 **两个容易忘的**：`llms.txt` 和 `sitemap.xml` 由构建自动收录，不用手动改；但 OG 卡和分享卡是预生成文件，不重跑就一直是旧的。
 
 ## 离线数据（不进仓库）
