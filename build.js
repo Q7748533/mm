@@ -71,6 +71,10 @@ const COMPARE = {
   platypus: {
     file: 'cmp-platypus.png',
     alt: 'A 1.75 m adult man standing beside a platypus, both drawn to scale'
+  },
+  lion: {
+    file: 'cmp-lion.png',
+    alt: 'A 1.75 m adult man standing beside a lion, both drawn to scale'
   }
 };
 
