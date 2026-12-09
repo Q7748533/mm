@@ -157,6 +157,72 @@
         "Iceland"
       ]
     },
+    "lion": {
+      "sciName": "Panthera leo",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Panthera",
+      "iucn": "VU",
+      "subspecies": [
+        {
+          "name": "P. l. leo",
+          "author": "Linnaeus, 1758",
+          "fossil": false
+        },
+        {
+          "name": "P. l. melanochaita",
+          "author": "Smith, 1842",
+          "fossil": false
+        },
+        {
+          "name": "P. l. sinhaleya",
+          "author": "",
+          "fossil": true
+        },
+        {
+          "name": "P. l. webbiensis",
+          "author": "",
+          "fossil": false
+        }
+      ],
+      "countriesConfirmed": [
+        "Angola",
+        "Benin",
+        "Botswana",
+        "Burkina Faso",
+        "Cameroon",
+        "Central African Republic",
+        "Chad",
+        "Democratic Republic of the Congo",
+        "Eswatini",
+        "Ethiopia",
+        "Guinea-Bissau",
+        "India",
+        "Kenya",
+        "Malawi",
+        "Mozambique",
+        "Namibia",
+        "Niger",
+        "Nigeria",
+        "Senegal",
+        "Somalia",
+        "South Africa",
+        "South Sudan",
+        "Sudan",
+        "Tanzania",
+        "Uganda",
+        "Zambia",
+        "Zimbabwe"
+      ],
+      "countriesUncertain": [
+        "Cote d'Ivoire",
+        "Ghana",
+        "Guinea",
+        "Mali",
+        "Rwanda",
+        "Togo"
+      ]
+    },
     "tiger": {
       "sciName": "Panthera tigris",
       "order": "Carnivora",

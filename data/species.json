@@ -2656,6 +2656,294 @@
         "snow-leopard",
         "black-rhinoceros"
       ]
+    },
+    {
+      "slug": "lion",
+      "name": "Lion",
+      "scientific": "Panthera leo",
+      "authority": "(Linnaeus, 1758)",
+      "order": "Carnivora",
+      "family": "Felidae",
+      "genus": "Panthera",
+      "iucn": "VU",
+      "iucnLabel": "Vulnerable",
+      "iucnYear": 2025,
+      "hero": "hero-lion.jpg",
+      "heroAlt": "An adult male lion with a full dark mane lying in dry savanna grass",
+      "heroPos": "55% 45%",
+      "heroCredit": "Photograph via Pexels",
+      "updated": "2026-12-09",
+      "tagline": "The only cat that lives in groups.",
+      "summary": "The only social cat: related females hold a territory, a coalition of males defends it, and the hunting is done by the smaller sex.",
+      "diet": "Large ungulates — zebra, wildebeest, buffalo, and where available giraffe and young elephant — taken by groups of females at dusk and through the night, with carrion and stolen kills making up the rest.",
+      "facts": [
+        {
+          "label": "Body mass",
+          "value": "about 159 kg",
+          "src": 5
+        },
+        {
+          "label": "Head-body length",
+          "value": "about 1.8 m",
+          "src": 5
+        },
+        {
+          "label": "Gestation",
+          "value": "about 109 days",
+          "src": 5
+        },
+        {
+          "label": "Litter size",
+          "value": "about 3",
+          "src": 5
+        },
+        {
+          "label": "Age at first birth",
+          "value": "about 2.9 yrs",
+          "src": 5
+        },
+        {
+          "label": "Home range",
+          "value": "about 55 km²",
+          "src": 5
+        },
+        {
+          "label": "Lifespan",
+          "value": "up to 30 yrs",
+          "src": 5
+        }
+      ],
+      "range": {
+        "headline": "22 countries, one of them in Asia",
+        "countries": [
+          "Angola",
+          "Benin",
+          "Botswana",
+          "Cameroon",
+          "Central African Republic",
+          "Chad",
+          "DR Congo",
+          "Ethiopia",
+          "India",
+          "Kenya",
+          "Malawi",
+          "Mozambique",
+          "Namibia",
+          "Rwanda",
+          "Senegal",
+          "South Africa",
+          "South Sudan",
+          "Sudan",
+          "Tanzania",
+          "Uganda",
+          "Zambia",
+          "Zimbabwe"
+        ],
+        "note": "Twenty countries hold resident populations and two — Malawi and Rwanda — carry animals reintroduced after local extinction. India is the only Asian country on the list, holding the last Asiatic lions in a single forest in Gujarat. The assessment splits the species into ten spatial units defined by genetic differences and the barriers between populations rather than by borders, and lists 28 countries where the species is now extinct.",
+        "points": [
+          {
+            "lat": -24.5,
+            "lon": 31.5
+          },
+          {
+            "lat": -6.5,
+            "lon": 35.0
+          },
+          {
+            "lat": 0.5,
+            "lon": 37.5
+          },
+          {
+            "lat": -22.0,
+            "lon": 24.5
+          },
+          {
+            "lat": -19.5,
+            "lon": 17.0
+          },
+          {
+            "lat": -13.5,
+            "lon": 27.0
+          },
+          {
+            "lat": -19.0,
+            "lon": 29.5
+          },
+          {
+            "lat": 9.0,
+            "lon": 40.0
+          },
+          {
+            "lat": 14.5,
+            "lon": -14.5
+          },
+          {
+            "lat": 21.1,
+            "lon": 70.8
+          }
+        ]
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "title": "A cat that lives in groups",
+          "paras": [
+            "The lion is the only cat that lives in groups. A pride is a permanent association of related females with their cubs, joined by a small number of adult males who hold the territory against outsiders. Almost everything else about the animal — the size difference between the sexes, the mane, the division of hunting — follows from that arrangement.",
+            "Adults are large. The species averages about 159 kg and about 1.8 m from nose to tail base, with males heavier than females and carrying a mane the females do not have.",
+            "The species is listed as Vulnerable. The assessment published in 2025 records the trend as decreasing and, unusually for an animal this well studied, does not publish an estimate of mature individuals."
+          ]
+        },
+        {
+          "id": "taxonomy",
+          "title": "Where it sits",
+          "paras": [
+            "Panthera leo is one of five living species in Panthera, with the tiger, jaguar, leopard and snow leopard. The genus is defined by the hyoid apparatus: these are the cats that can roar, and a lion's roar carries for kilometres across open ground.",
+            "The subspecies arrangement was rewritten in 2017. Where a dozen names had been in use, two were kept: Panthera leo leo for the Asiatic and West African animals, and Panthera leo melanochaita for those of eastern and southern Africa. The genetic evidence behind the change came from museum specimens as much as from living animals, which is why the split runs along a line that no field observer would have drawn.",
+            "The Asiatic population is the one that survives outside Africa. It is confined to a single forest in Gujarat, and every wild Asiatic lion descends from a population that fell to a few dozen animals a century ago."
+          ]
+        },
+        {
+          "id": "identification",
+          "title": "What it looks like",
+          "paras": [
+            "The mane is the field mark, and it is a male character. It begins to grow at sexual maturity, darkens with age, and varies with climate and condition: males in hot, humid populations carry thinner manes than those in cooler, drier country. A mane is expensive to grow and easy to lose, which is why it works as a signal.",
+            "Size separates the sexes. A male is larger and heavier than a female, and that difference is the reason the hunting is done mostly by females: they are smaller, quicker over the short distances a lion can sustain, and they work in coordinated groups.",
+            "The body is built for a burst rather than a chase — heavy forequarters, a deep chest, a long tail ending in a dark tuft. A lion at full speed covers ground for a short distance and then stops; there is no second effort."
+          ]
+        },
+        {
+          "id": "social",
+          "title": "Prides and takeovers",
+          "paras": [
+            "A pride holds a territory and defends it. Females stay in the pride they were born into. Males leave, and a coalition of brothers or cousins takes over a pride by displacing the resident males.",
+            "Takeovers are violent, and incoming males kill the cubs of their predecessors. Females that lose cubs come into oestrus again within weeks, which is why infanticide works as a reproductive strategy rather than a pathology: it shortens the interval before the new males can father their own young.",
+            "Coalitions matter because a single male cannot hold a territory against a pair. The size of the coalition predicts how long the males keep the pride better than the size of any one of them, and a large coalition will hold several prides at once.",
+            "Females in a pride tend to breed at the same time, and the cubs are raised together. That synchrony is not incidental: a female whose cubs are close in age to a dominant female's is more likely to see them survive, because the older cubs do not have a size advantage over them for long."
+          ]
+        },
+        {
+          "id": "hunting",
+          "title": "How a pride feeds",
+          "paras": [
+            "Lions hunt in groups, though not in the way wild dogs do. Females do most of the killing, often working a flank while others move the herd toward an ambush. Males hunt as well, and a male will take a large kill alone where he can, but the routine work falls to the females.",
+            "The prey is large: zebra, wildebeest, buffalo, and where available giraffe and young elephant. A pride also scavenges, and it steals kills from other predators where it can, which is one reason lions and spotted hyenas are in permanent conflict over the same carcasses.",
+            "Hunting is concentrated at dusk and through the night. A lion that fails for several nights loses condition quickly, and the PanTHERIA home range for the species is about 55 km² — the area a pride has to work to find enough.",
+            "A kill is contested. Males usually feed first, then females, then cubs, and a cub that arrives late may get nothing. The order is not fixed by rank so much as by size, which is why a pride with several adult males can leave younger animals short."
+          ]
+        },
+        {
+          "id": "reproduction",
+          "title": "Cubs and the cost of them",
+          "paras": [
+            "Females give birth after a gestation of about 109 days, to a litter of about three. The cubs are hidden for the first weeks, then brought into the pride, where more than one female will suckle them — a litter-mate's mother feeds another's young, which spreads the cost of a litter across the group.",
+            "Females reach their first birth at about 2.9 years. Cubs are weaned at around six months but stay dependent for much longer, and mortality in the first year is high; a female may lose most of a litter before any of it reaches independence.",
+            "The species can live up to 30 years, though few do. A male that loses a pride usually loses his life within a year or two of losing the territory."
+          ]
+        },
+        {
+          "id": "range",
+          "title": "Where it survives",
+          "paras": [
+            "The lion survives in 22 countries: twenty where it is resident and two — Malawi and Rwanda — where it has been reintroduced after local extinction. One of those countries is India; the rest are in sub-Saharan Africa.",
+            "The assessment divides the species into ten spatial units, defined by genetic differences and by the barriers between populations rather than by political borders. That matters for conservation: a unit is a population that can still exchange animals, and a border between units is a place where genetic exchange has already stopped.",
+            "West Africa is the weakest part of the range. The assessment lists five countries there as possibly extinct and four more as possibly extant, which is a way of saying that the records exist but the animals have not been confirmed.",
+            "Historically the range ran from Greece through the Levant and across North Africa to India. The assessment lists 28 countries where the species is now extinct, several of them — Algeria, Morocco, Tunisia — within the last century."
+          ]
+        },
+        {
+          "id": "conservation",
+          "title": "What the 2025 assessment records",
+          "paras": [
+            "The 2025 assessment lists the lion as Vulnerable under criterion A2c, which measures a reduction that has already happened rather than one projected. It records the trend as decreasing, and it does not publish a mature-individual estimate — the previous assessment did.",
+            "That absence is worth noticing. For a species this well studied, the figure was dropped rather than updated, and the assessment works instead through ten spatial units and the trajectory of each. The picture is not a species in free fall everywhere; it is one declining across most of its range while holding in a few places.",
+            "The threats are the ones that arrive with people and livestock: retaliatory killing after attacks on cattle, depletion of prey by bushmeat hunting, conversion of savanna to farmland, and the fragmentation that follows each of those. The assessment records human-wildlife conflict as the principal driver.",
+            "Conservation works where it is funded. The analysis published by Bauer and colleagues in 2015 found lion populations stable or increasing only in the small number of areas under intensive management, and declining everywhere else — a result that has shaped how lion funding is now directed.",
+            "The Asiatic population illustrates both halves of that finding. It fell to a handful of animals and has recovered under protection in a single Indian state, which is a success; it also remains one outbreak or one fire away from being a failure, because a population in one forest has nowhere to go."
+          ]
+        }
+      ],
+      "similar": {
+        "title": "How to tell it apart",
+        "intro": "Two other big cats share parts of its range, and one scavenger is regularly confused with it at distance.",
+        "rows": [
+          {
+            "name": "Tiger",
+            "sci": "Panthera tigris",
+            "key": "Striped rather than plain, solitary rather than social, and confined to Asia; a male tiger has no mane and is heavier than a male lion."
+          },
+          {
+            "name": "Snow leopard",
+            "sci": "Panthera uncia",
+            "key": "Pale grey with open rosettes, a thick tail nearly as long as the body, and a high-altitude range; it cannot roar."
+          },
+          {
+            "name": "Spotted hyena",
+            "sci": "Crocuta crocuta",
+            "key": "Not a cat: sloping back, rounded ears, a spotted coat, and a bone-cracking jaw. It competes with lions for the same carcasses and is often seen near them."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "How long do lions live?",
+          "a": "Up to about 30 years. Females reach their first birth at about 2.9 years, and a litter is usually about three cubs.",
+          "src": [
+            5
+          ]
+        },
+        {
+          "q": "Why do male lions have manes?",
+          "a": "The mane signals condition. It begins to grow at sexual maturity, darkens with age, and is costly to maintain, so a full dark mane indicates a male in good health. Males in hot, humid populations carry thinner manes than those in cooler, drier country.",
+          "src": [
+            1
+          ]
+        },
+        {
+          "q": "Do lions live in groups?",
+          "a": "They are the only social cat. A pride is a group of related females with their cubs, held by a coalition of adult males who defend the territory against outsiders.",
+          "src": [
+            1
+          ]
+        },
+        {
+          "q": "How many lions are left?",
+          "a": "The 2025 assessment does not publish a mature-individual estimate. It records the trend as decreasing and divides the species into ten spatial units, assessing the trajectory of each rather than giving a single global figure.",
+          "src": [
+            0
+          ]
+        }
+      ],
+      "references": [
+        {
+          "text": "IUCN SSC Cat Specialist Group (2025). Panthera leo. The IUCN Red List of Threatened Species 2025: e.T15951A308498983.",
+          "url": "https://www.iucnredlist.org/species/15951/308498983"
+        },
+        {
+          "text": "Bauer, H., Chapron, G., Nowell, K., Henschel, P., Funston, P., Hunter, L.T.B., Macdonald, D.W. & Packer, C. (2015). Lion (Panthera leo) populations are declining rapidly across Africa, except in intensively managed areas. PNAS 112: 14894–14899.",
+          "url": "https://doi.org/10.1073/pnas.1500664112"
+        },
+        {
+          "text": "Bertola, L.D. et al. (2016). Phylogeographic patterns in Africa and high resolution delineation of genetic clades in the lion (Panthera leo). Scientific Reports 6: 30807.",
+          "url": "https://doi.org/10.1038/srep30807"
+        },
+        {
+          "text": "Kitchener, A.C. et al. (2017). A revised taxonomy of the Felidae. Cat News Special Issue 11.",
+          "url": ""
+        },
+        {
+          "text": "Packer, C. & Pusey, A.E. (1997). Divided we fall: cooperation among lions. Scientific American 276: 52–59.",
+          "url": "https://doi.org/10.1038/scientificamerican0597-52"
+        },
+        {
+          "text": "Jones, K.E. et al. (2009). PanTHERIA: a species-level database of life history, ecology, and geography of extant and recently extinct mammals. Ecology 90: 2648.",
+          "url": "https://doi.org/10.1890/08-1494.1"
+        }
+      ],
+      "related": [
+        "tiger",
+        "snow-leopard"
+      ],
+      "compare": false
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-04",
+  "fetched": "2026-12-09",
   "source": "https://www.iucnredlist.org",
   "note": "官方 API 需 token（Cloudflare 拦截匿名请求）。此文件为官方物种页的人工抓取快照，用于构建时比对。设置 IUCN_TOKEN 环境变量后可改用 API 实时拉取。",
   "species": {
@@ -225,6 +225,43 @@
       "trend": "Decreasing",
       "countriesExtant": [
         "Australia"
+      ]
+    },
+    "lion": {
+      "url": "https://www.iucnredlist.org/species/15951/308498983",
+      "category": "VU",
+      "categoryLabel": "Vulnerable",
+      "criteria": "A2c",
+      "assessed": "2025-05-06",
+      "published": 2025,
+      "matureIndividuals": "",
+      "generationLength": "6.98",
+      "trend": "Decreasing",
+      "countriesExtant": [
+        "Angola",
+        "Benin",
+        "Botswana",
+        "Cameroon",
+        "Central African Republic",
+        "Chad",
+        "Congo, The Democratic Republic of the",
+        "Ethiopia",
+        "India",
+        "Kenya",
+        "Mozambique",
+        "Namibia",
+        "Senegal",
+        "South Africa",
+        "South Sudan",
+        "Sudan",
+        "Tanzania, United Republic of",
+        "Uganda",
+        "Zambia",
+        "Zimbabwe"
+      ],
+      "countriesReintroduced": [
+        "Malawi",
+        "Rwanda"
       ]
     }
   }

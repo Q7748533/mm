@@ -77,13 +77,19 @@ const COMPARE = {
 // 对比图靠这张手写映射表接入，漏一个物种不会报错，只会静默少一块内容。
 // 黑犀牛就是这么漏的，所以这里直接拦。
 {
-  const missing = data.species.filter((s) => !COMPARE[s.slug]);
+  // compare:false 是显式豁免（例如生成剪影的接口不可用）。只允许显式写，不允许漏写。
+  const optedOut = data.species.filter((s) => s.compare === false);
+  if (optedOut.length) {
+    console.warn(`注意：${optedOut.length} 个物种暂无尺寸对比图（compare:false）：${optedOut.map((s) => s.slug).join(', ')}`);
+  }
+  const missing = data.species.filter((s) => !COMPARE[s.slug] && s.compare !== false);
   if (missing.length) {
     console.error(`缺少尺寸对比图配置：${missing.map((s) => s.slug).join(', ')}`);
     console.error('在 build.js 的 COMPARE 里补一条，并确认 public/assets/img 下有对应文件。');
     process.exit(1);
   }
   const noFile = data.species
+    .filter((s) => COMPARE[s.slug])
     .map((s) => COMPARE[s.slug].file)
     .filter((f) => !fs.existsSync(path.join(ROOT, 'public', 'assets', 'img', f)));
   if (noFile.length) {

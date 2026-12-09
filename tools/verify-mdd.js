@@ -61,6 +61,11 @@ const KNOWN = {
   chimpanzee: {
     onlyPage: ['angola'],
     why: 'IUCN 把安哥拉列为 extant resident，MDD 未列该国家'
+  },
+  lion: {
+    onlyPage: ['rwanda'],
+    onlyMdd: ['burkina faso', 'eswatini', 'guinea-bissau', 'niger', 'nigeria', 'somalia'],
+    why: '2025 评估把布基纳法索/尼日尔/索马里列为 possibly extant、几内亚比绍/尼日利亚列为 possibly extinct、埃斯瓦蒂尼列为 extinct；卢旺达为重引入，MDD 未列'
   }
 };
 
