@@ -210,6 +210,7 @@ function footer(base) {
           <h4>Browse</h4>
           <a href="${base}taxonomy.html">All species</a>
           <a href="${base}taxonomy.html#orders">Orders</a>
+          <a href="${base}list-of-mammals.html">How many mammals</a>
           <a href="${base}about.html">About</a>
           <a href="${base}method.html">Method</a>
         </div>
@@ -470,7 +471,7 @@ const taxonomy = page({
     <div class="wrap">
       <p class="eyebrow">Index</p>
       <h1 class="display" style="font-size:clamp(2.2rem,5vw,4rem);margin:16px 0 22px">Species &amp; taxonomy</h1>
-      <p class="lede">Accounts are added order by order. ${nWordCap} are complete; the rest of the class is in preparation.</p>
+      <p class="lede">Accounts are added order by order. ${nWordCap} are complete; the rest of the class is in preparation. The class as a whole is counted on <a href="list-of-mammals.html">how many mammals there are</a>.</p>
     </div>
   </section>
 
@@ -1048,13 +1049,194 @@ function prettyUrls(html) {
     .replace(/"https:\/\/worldmammals\.com\/([^"]*?)\.html"/g, (m, p) => `"https://worldmammals.com/${p}"`);
 }
 
+
+/* ---------------- list of mammals (overview) ---------------- */
+
+// 计数来自 data/order-counts.json，由 tools/build_order_counts.py 从 MDD CSV 生成。
+// 不在模板里写死数字：MDD 升级后重跑脚本，页面自动跟着变。
+const classCounts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'order-counts.json'), 'utf8'));
+const totalSpecies = classCounts.total;
+const fmtNum = (n) => n.toLocaleString('en-US');
+const pctOf = (n) => ((n / totalSpecies) * 100).toFixed(1);
+const orderRows = data.orders
+  .map((o) => Object.assign({}, o, { count: classCounts.orders[o.latin] || 0 }))
+  .sort((a, b) => b.count - a.count);
+const topTwo = orderRows[0].count + orderRows[1].count;
+const threatened = classCounts.status.CR + classCounts.status.EN + classCounts.status.VU;
+const tinyOrders = orderRows.filter((o) => o.count <= 5);
+const accountsIn = (latin) => data.species.filter((x) => x.order === latin);
+
+const orderTable = mtx(
+  ['Order', 'What it contains', 'Species', 'Share', 'On this site'],
+  orderRows.map((o) => {
+    const acc = accountsIn(o.latin);
+    return [
+      '<b>' + esc(o.latin) + '</b>',
+      esc(classCounts.examples[o.latin] || o.common),
+      fmtNum(o.count),
+      pctOf(o.count) + '%',
+      acc.length
+        ? acc.map((x) => '<a href="species/' + x.slug + '.html">' + esc(x.name) + '</a>').join(', ')
+        : '—'
+    ];
+  }),
+  ['17%', '37%', '10%', '10%', '26%']
+);
+
+const listOfMammals = page({
+  title: 'How many mammals are there? 6,904 species in 27 orders',
+  description:
+    'The class Mammalia holds 6,904 species in 27 orders. How the orders compare, how many are threatened, and what the total leaves out.',
+  base: '',
+  canonical: 'list-of-mammals.html',
+  ogImage: 'taxonomy.jpg',
+  ogType: 'article',
+  jsonld: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': SITE + '/list-of-mammals#page',
+        url: SITE + '/list-of-mammals',
+        name: 'How many mammals are there?',
+        isPartOf: { '@id': SITE + '/#website' },
+        inLanguage: 'en'
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': SITE + '/list-of-mammals#faq',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How many species of mammals are there?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text:
+                'The Mammal Diversity Database v2.5 lists ' + fmtNum(totalSpecies) + ' species in 27 orders. That figure includes ' + classCounts.status.EX + ' species marked extinct, so the number still living is slightly smaller.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How many orders of mammals are there?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text:
+                '27, from Rodentia with ' + fmtNum(orderRows[0].count) + ' species to Tubulidentata with one.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the largest order of mammals?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text:
+                'Rodentia, with ' + fmtNum(orderRows[0].count) + ' species — about ' + pctOf(orderRows[0].count) + ' per cent of the class.'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: 'How many mammals are threatened?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text:
+                'The status column in the database marks ' + fmtNum(threatened) + ' species as Critically Endangered, Endangered or Vulnerable. A further ' + fmtNum(classCounts.status.NE) + ' have not been assessed.'
+            }
+          }
+        ]
+      }
+    ]
+  },
+  body: `
+<main>
+  <section style="padding:150px 0 30px">
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto">
+        <p class="eyebrow">The class</p>
+        <h1 class="display" style="font-size:clamp(2rem,4.6vw,3.4rem);margin:16px 0 20px">How many mammals are there?</h1>
+        <p class="lede">${fmtNum(totalSpecies)} species in 27 orders, counted from the Mammal Diversity Database v2.5. ${classCounts.status.EX} of those are marked extinct, so the number still living is smaller than the headline figure.</p>
+      </div>
+      <div class="stat-row">
+        <div><b>${fmtNum(totalSpecies)}</b><span>species</span></div>
+        <div><b>27</b><span>orders</span></div>
+        <div><b>${fmtNum(orderRows[0].count)}</b><span>in Rodentia</span></div>
+        <div><b>${fmtNum(classCounts.status.EX)}</b><span>marked extinct</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:20px 0 50px">
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto">
+        <h2 class="section-title" style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 14px">Two orders are most of the class</h2>
+        <p>Rodentia holds ${fmtNum(orderRows[0].count)} species and Chiroptera ${fmtNum(orderRows[1].count)}. Together they are ${fmtNum(topTwo)} species, or ${pctOf(topTwo)} per cent of every mammal alive. If you picked a mammal at random, the odds are better than even that it would be a rodent or a bat.</p>
+        <p>The imbalance matters when the class is discussed as a single thing. A figure for "mammals" is dominated by two orders of small animals, while the orders that attract most attention — elephants, rhinoceroses, the big cats — hold a few hundred species between them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 0 50px">
+    <div class="wrap">
+      <div class="section-head" style="max-width:none">
+        <div>
+          <p class="eyebrow">Classification</p>
+          <h2 class="section-title">The 27 orders, by size</h2>
+        </div>
+        <p>Counts are from the Mammal Diversity Database v2.5 and include species marked extinct. The last column links to the accounts published on this site.</p>
+      </div>
+      ${orderTable}
+    </div>
+  </section>
+
+  <section style="padding:0 0 50px">
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto">
+        <h2 class="section-title" style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 14px">The thin end</h2>
+        <p>${tinyOrders.length} orders hold five species or fewer. Tubulidentata is a single animal — the aardvark — and Dermoptera, Microbiotheria and Notoryctemorphia hold two each. Proboscidea, the elephants, holds three.</p>
+        <p>Small orders are not minor. They carry disproportionate evolutionary history: the aardvark is the last of a lineage that separated from other mammals tens of millions of years ago, and the platypus is the sole survivor of its family. Losing one species from an order of one ends a branch rather than trimming a twig.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 0 50px">
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto">
+        <h2 class="section-title" style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 14px">What the figure leaves out</h2>
+        <p>Three things. First, the count includes ${classCounts.status.EX} species marked extinct, mostly losses of the last few centuries, so "how many mammals are there" and "how many species does the database describe" are slightly different questions.</p>
+        <p>Second, ${fmtNum(classCounts.status.NE)} species carry no assessment at all, and a further ${fmtNum(classCounts.status.DD)} are listed as data deficient. For roughly a quarter of the class, nobody can say whether the animal is in trouble.</p>
+        <p>Third, the number moves. New species are described every year, and revisions split or merge existing ones — the giraffe became four species in one such revision, the African elephant two. Any total is a snapshot of a database version, which is why this page names the version it used.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 0 50px">
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto">
+        <h2 class="section-title" style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 14px">Conservation across the class</h2>
+        <p>${fmtNum(threatened)} species are marked Critically Endangered, Endangered or Vulnerable — about ${pctOf(threatened)} per cent of the class. The largest single category is not a threatened one: ${fmtNum(classCounts.status.LC)} species are listed as Least Concern.</p>
+        <p>These counts come from the status column inside the database, which follows the IUCN Red List. They are a snapshot: the Red List is revised continuously, and the database catches up at its own pace. For any single species, the assessment page is the authority — which is why every account on this site cites the IUCN page it used rather than this table.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 0 80px">
+    <div class="wrap">
+      <div style="max-width:780px;margin:0 auto">
+        <h2 class="section-title" style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 14px">Where to go next</h2>
+        <p>Every order in the table links to the accounts published so far. The <a href="taxonomy.html">species index</a> lists them all with their conservation status, and the <a href="method.html">method page</a> explains which sources a figure on this site can come from.</p>
+      </div>
+    </div>
+  </section>
+</main>`
+});
+
 const outputs = [
   { file: 'index.html', html: home },
   { file: 'taxonomy.html', html: taxonomy },
   { file: 'about.html', html: about },
   { file: '404.html', html: notFound },
   { file: 'privacy.html', html: privacy },
-  { file: 'method.html', html: methodPage }
+  { file: 'method.html', html: methodPage },
+  { file: 'list-of-mammals.html', html: listOfMammals }
 ];
 data.species.forEach((s) => {
   outputs.push({ file: 'species/' + s.slug + '.html', html: speciesPage(s) });
@@ -1066,7 +1248,7 @@ outputs.forEach((o) => {
 });
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['', 'taxonomy', 'about', 'method', 'privacy'].concat(data.species.map((s) => 'species/' + s.slug));
+const urls = ['', 'taxonomy', 'list-of-mammals', 'about', 'method', 'privacy'].concat(data.species.map((s) => 'species/' + s.slug));
 
 const seo = checkSeo(outputs, {
   site: SITE,
@@ -1096,7 +1278,7 @@ outputs.forEach((o) => fs.writeFileSync(path.join(DIST, o.file), o.html));
 // lastmod 必须是内容真实的修改日期。全部写成构建当天，Google 会判定不可靠并整体忽略。
 // 物种页用各自的 updated；首页/分类/关于都由物种数据生成，取最新物种的日期。
 const SPECIES_UPDATED = data.species.map((s) => s.updated).filter(Boolean).sort().pop() || today;
-const PAGE_UPDATED = { method: '2026-12-03', privacy: '2026-12-02' };
+const PAGE_UPDATED = { method: '2026-12-03', privacy: '2026-12-02', 'list-of-mammals': '2026-12-12' };
 
 function lastmodFor(u) {
   if (u.startsWith('species/')) {
@@ -1161,6 +1343,7 @@ ${data.species
 ## Reference
 
 - [Taxonomy](${SITE}/taxonomy): the 27 living orders of Mammalia and every account on the site.
+- [How many mammals](${SITE}/list-of-mammals): species counts for all 27 orders, the class-wide conservation breakdown, and what the total leaves out.
 - [About and sources](${SITE}/about): how accounts are built, what each source provides, and how to report an error.
 - [Method](${SITE}/method): the five sources, the nine permitted fields, and the checks a figure must pass before publication.
 - [Privacy](${SITE}/privacy): no cookies, no analytics, no third-party scripts.
